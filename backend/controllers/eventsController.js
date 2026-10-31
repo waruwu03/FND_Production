@@ -1,4 +1,5 @@
 import { pool } from '../config/db.js'
+import { createEventWithLocking, updateEventWithLocking, writeBookingLog } from '../utils/bookingTransaction.js'
 import { toPublicUploadUrl } from '../middlewares/upload.js'
 
 // Bug Fix #1: Dideklarasikan di awal agar bisa dipakai oleh semua fungsi di bawah
@@ -120,127 +121,157 @@ export async function createEvent(req, res) {
   }
 
   const clientId = req.user.role === 'client' ? req.user.id : req.body.clientId || req.user.id
-  const connection = await pool.getConnection()
 
   try {
-    await connection.beginTransaction()
+    // Delegasikan seluruh proses booking ke utility yang mengimplementasikan
+    // Pessimistic Locking (SELECT ... FOR UPDATE) dan Database Transaction.
+    const result = await createEventWithLocking(pool, {
+      clientId,
+      name,
+      type,
+      eventDate,
+      location,
+      notes,
+      totalAmount: totalAmount || 0,
+      dpAmount: dpAmount || 0,
+      discountPrice: discountPrice || 0,
+      logisticsPrice: logisticsPrice || 0,
+      referenceImages,
+      equipment,
+      crew,
+    })
 
-    // 1. Check Crew Conflict
-    if (crew.length > 0) {
-      const crewIds = crew.map(m => m.crewId)
-      const [busyCrew] = await connection.query(
-        `SELECT c.name, e.name as event_name 
-         FROM event_crew ec 
-         JOIN crew c ON ec.crew_id = c.id 
-         JOIN events e ON ec.event_id = e.id 
-         WHERE ec.crew_id IN (?) AND e.event_date = ? AND e.status != 'cancel'`,
-        [crewIds, eventDate]
-      )
+    if (!result.success) {
+      // ROLLBACK sudah dilakukan di dalam utility.
+      // Tentukan HTTP status berdasarkan tipe error.
+      const statusCode = result.type === 'EQUIPMENT_NOT_FOUND' ? 404 : 409
+      console.warn(`createEvent: Booking ditolak [${result.type}] — ${result.error}`)
 
-      if (busyCrew.length > 0) {
-        await connection.rollback()
-        return res.status(400).json({ 
-          success: false, 
-          error: `Konflik Jadwal: ${busyCrew[0].name} sudah bertugas di event "${busyCrew[0].event_name}" pada tanggal tersebut.` 
-        })
-      }
+      // Catat percobaan yang ditolak ke booking_logs
+      writeBookingLog(pool, {
+        eventId: null,
+        userId: req.user.id,
+        action: 'create',
+        result: 'conflict',
+        conflictType: result.type,
+        errorMessage: result.error,
+        requestPayload: { name, eventDate, equipmentCount: equipment.length, crewCount: crew.length },
+      })
+
+      return res.status(statusCode).json({
+        success: false,
+        type: result.type,
+        error: result.error,
+      })
     }
 
-    // 2. Check Equipment Stock
-    for (const item of equipment) {
-      if (!item.equipmentId || !item.quantity) continue
-      const [stockRows] = await connection.query(
-        'SELECT name, available_stock FROM equipment WHERE id = ?',
-        [item.equipmentId]
-      )
-      if (stockRows[0] && stockRows[0].available_stock < item.quantity) {
-        await connection.rollback()
-        return res.status(400).json({
-          success: false,
-          error: `Stok Tidak Cukup: ${stockRows[0].name} hanya tersedia ${stockRows[0].available_stock} unit.`
-        })
-      }
-    }
+    console.log(`createEvent: Event ${result.eventId} berhasil dibuat untuk client ${clientId}`)
 
-    const [result] = await connection.query(
-      'INSERT INTO events (name, type, event_date, location, notes, client_id, total_amount, dp_amount, paid_amount, discount_price, logistics_price, reference_images) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      [name, type, eventDate, location, notes, clientId, totalAmount || 0, dpAmount || 0, dpAmount || 0, discountPrice || 0, logisticsPrice || 0, JSON.stringify(referenceImages)],
-    )
+    // Catat booking berhasil ke booking_logs
+    writeBookingLog(pool, {
+      eventId: result.eventId,
+      userId: req.user.id,
+      action: 'create',
+      result: 'success',
+      requestPayload: { name, eventDate, equipmentCount: equipment.length, crewCount: crew.length },
+    })
 
-    const eventId = result.insertId
-
-    for (const item of equipment) {
-      if (!item.equipmentId || !item.quantity) continue
-      await connection.query('INSERT INTO event_equipment (event_id, equipment_id, quantity) VALUES (?, ?, ?)', [eventId, item.equipmentId, item.quantity])
-      await connection.query('UPDATE equipment SET available_stock = GREATEST(available_stock - ?, 0) WHERE id = ?', [item.quantity, item.equipmentId])
-    }
-
-    for (const member of crew) {
-      if (!member.crewId) continue
-      await connection.query('INSERT INTO event_crew (event_id, crew_id, task) VALUES (?, ?, ?)', [eventId, member.crewId, member.task || 'Support'])
-      await connection.query('UPDATE crew SET status = ? WHERE id = ?', ['on_job', member.crewId])
-    }
-
-    await connection.commit()
-    console.log(`createEvent: Event ${eventId} created successfully for client ${clientId}`)
-    res.status(201).json({ success: true, data: { eventId }, message: 'Event created' })
+    res.status(201).json({
+      success: true,
+      data: { eventId: result.eventId },
+      message: 'Event berhasil dibuat',
+    })
   } catch (error) {
-    await connection.rollback()
-    res.status(500).json({ success: false, error: error.message })
-  } finally {
-    connection.release()
+    console.error('createEvent error:', error)
+    writeBookingLog(pool, {
+      eventId: null,
+      userId: req.user.id,
+      action: 'create',
+      result: 'error',
+      errorMessage: error.message,
+    })
+    res.status(500).json({ success: false, error: 'Gagal membuat event. Silakan coba kembali.' })
   }
 }
 
 export async function updateEvent(req, res) {
+  const eventId = Number(req.params.id)
+  const {
+    name, type, eventDate, location, notes, status,
+    totalAmount, dpAmount, discountPrice, logisticsPrice, referenceImages,
+    // equipment & crew bersifat opsional:
+    // - undefined/tidak dikirim → tidak diubah (null diteruskan ke utility)
+    // - [] → hapus semua
+    // - [...] → ganti seluruhnya
+    equipment: newEquipment,
+    crew: newCrew,
+  } = req.body
+
   try {
-    const eventId = Number(req.params.id)
-    const { name, type, eventDate, location, notes, status, totalAmount, dpAmount, discountPrice, logisticsPrice, referenceImages } = req.body
-    const [eventRows] = await pool.query('SELECT * FROM events WHERE id = ?', [eventId])
-    const existing = eventRows[0]
-
-    if (!existing) {
-      return res.status(404).json({ success: false, error: 'Event not found' })
+    // Cek kepemilikan dulu (tanpa lock) sebelum memulai transaksi
+    const [preCheck] = await pool.query('SELECT client_id, status FROM events WHERE id = ?', [eventId])
+    if (!preCheck[0]) {
+      return res.status(404).json({ success: false, error: 'Event tidak ditemukan' })
     }
-
-    if (req.user.role === 'client' && existing.client_id !== req.user.id) {
+    if (req.user.role === 'client' && preCheck[0].client_id !== req.user.id) {
       return res.status(403).json({ success: false, error: 'Forbidden' })
     }
 
-    const updatedStatus = status && statusOrder.includes(status) ? status : existing.status
-    const updatedImages = referenceImages
-      ? JSON.stringify(referenceImages)
-      : (existing.reference_images
-          ? (typeof existing.reference_images === 'string'
-              ? existing.reference_images
-              : JSON.stringify(existing.reference_images))
-          : null)
-
-    await pool.query(
-      'UPDATE events SET name = ?, type = ?, event_date = ?, location = ?, notes = ?, status = ?, total_amount = ?, dp_amount = ?, discount_price = ?, logistics_price = ?, reference_images = ? WHERE id = ?',
-      [
-        name || existing.name,
-        type || existing.type,
-        eventDate || existing.event_date,
-        location || existing.location,
-        notes || existing.notes,
-        updatedStatus,
-        totalAmount !== undefined ? totalAmount : existing.total_amount,
-        dpAmount !== undefined ? dpAmount : existing.dp_amount,
-        discountPrice !== undefined ? discountPrice : existing.discount_price,
-        logisticsPrice !== undefined ? logisticsPrice : existing.logistics_price,
-        updatedImages,
-        eventId
-      ],
+    // Gunakan updateEventWithLocking — menangani locking, swap resource, dan UPDATE
+    // dalam satu transaksi atomik.
+    const result = await updateEventWithLocking(
+      pool,
+      eventId,
+      { name, type, eventDate, location, notes, status, totalAmount, dpAmount, discountPrice, logisticsPrice, referenceImages },
+      // Kirim null jika field tidak disertakan dalam body (tidak mau diubah)
+      newEquipment !== undefined ? newEquipment : null,
+      newCrew      !== undefined ? newCrew      : null,
     )
 
-    if (status === 'selesai' && existing.status !== 'selesai') {
-      await returnEquipmentAndCrew(eventId)
+    if (!result.success) {
+      const statusCode = result.type === 'NOT_FOUND' ? 404 : 409
+      console.warn(`updateEvent: Ditolak [${result.type}] — ${result.error}`)
+
+      writeBookingLog(pool, {
+        eventId,
+        userId: req.user.id,
+        action: 'update',
+        result: 'conflict',
+        conflictType: result.type,
+        errorMessage: result.error,
+        requestPayload: { eventDate, equipmentChanged: newEquipment !== undefined, crewChanged: newCrew !== undefined },
+      })
+
+      return res.status(statusCode).json({ success: false, type: result.type, error: result.error })
     }
 
-    res.json({ success: true, message: 'Event updated' })
+    // Jika status berubah menjadi selesai/cancel, kembalikan resource
+    // (updateEventWithLocking sudah handle equipment swap; ini handle status-only change)
+    if ((status === 'selesai' || status === 'cancel') && !['selesai','cancel'].includes(preCheck[0].status)) {
+      if (newEquipment === undefined && newCrew === undefined) {
+        // Hanya kembalikan jika tidak ada rewrite equipment/crew dalam request ini
+        await returnEquipmentAndCrew(eventId)
+      }
+    }
+
+    writeBookingLog(pool, {
+      eventId,
+      userId: req.user.id,
+      action: 'update',
+      result: 'success',
+      requestPayload: { eventDate, status, equipmentChanged: newEquipment !== undefined, crewChanged: newCrew !== undefined },
+    })
+
+    res.json({ success: true, message: 'Event berhasil diperbarui' })
   } catch (error) {
     console.error('updateEvent error:', error)
+    writeBookingLog(pool, {
+      eventId,
+      userId: req.user.id,
+      action: 'update',
+      result: 'error',
+      errorMessage: error.message,
+    })
     res.status(500).json({ success: false, error: 'Gagal memperbarui event' })
   }
 }

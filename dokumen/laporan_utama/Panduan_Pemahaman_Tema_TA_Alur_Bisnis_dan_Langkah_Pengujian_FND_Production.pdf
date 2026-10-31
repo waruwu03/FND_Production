@@ -1,0 +1,1135 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 8159
+>>
+stream
+0.5670000000000001 w
+0 G
+0.12 0.23 0.37 rg
+0. 841.8899999999999864 595.2799999999999727 -96.3779527559055254 re
+f
+BT
+/F2 13.5 Tf
+15.5249999999999986 TL
+1. g
+99.4599999999999511 807.8742519685039269 Td
+(PANDUAN PEMAHAMAN TEMA TUGAS AKHIR, ALUR BISNIS,) Tj
+ET
+BT
+/F2 13.5 Tf
+15.5249999999999986 TL
+1. g
+146.2374999999999545 788.0317322834645211 Td
+(DAN LANGKAH PENGUJIAN SISTEM APLIKASI) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.863 0.922 0.98 rg
+83.3675000000000637 765.3545669291338527 Td
+(Studi Kasus: PT Fortuna Nusa Dream \(FND Production\) — Program Studi Teknik Informatika UNDIRA) Tj
+ET
+0.95 0.96 0.98 rg
+0.71 0.33 0.04 RG
+1.4173228346456694 w
+51.0236220472441033 725.6695275590550409 m
+544.2563779527558836 725.6695275590550409 l
+547.3874411014028283 725.6695275590550409 549.9256692913385223 723.1312993691193469 549.9256692913385223 720.0002362204724022 c
+549.9256692913385223 680.3151968503937042 l
+549.9256692913385223 677.1841337017466458 546.7946061426914639 674.6459055118109518 544.2563779527558836 674.6459055118109518 c
+51.0236220472441033 674.6459055118109518 l
+47.8925588985970805 674.6459055118109518 45.354330708661422 677.7769686604580102 45.354330708661422 680.3151968503937042 c
+45.354330708661422 720.0002362204724022 l
+45.354330708661422 723.1312993691193469 48.4853938573084378 725.6695275590550409 51.0236220472441033 725.6695275590550409 c
+h
+B
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+56.6929133858267775 707.2443307086614368 Td
+(Judul TA: "Implementasi Validasi Ketersediaan Peralatan Berbasis Tanggal pada Siklus Pemesanan Event) Tj
+T* (dengan Database Transaction dan Pessimistic Locking \(Studi Kasus: PT Fortuna Nusa Dream\)") Tj
+ET
+0.12 0.23 0.37 rg
+49.6062992125984294 657.6380314960629221 m
+545.673700787401458 657.6380314960629221 l
+548.0219981488867234 657.6380314960629221 549.9256692913385223 655.7343603536112369 549.9256692913385223 653.3860629921259715 c
+549.9256692913385223 636.3781889763779418 l
+549.9256692913385223 634.0298916148926764 547.5773719298532569 632.1262204724408775 545.673700787401458 632.1262204724408775 c
+49.6062992125984294 632.1262204724408775 l
+47.2580018511131641 632.1262204724408775 45.354330708661422 634.4745178339261429 45.354330708661422 636.3781889763779418 c
+45.354330708661422 653.3860629921259715 l
+45.354330708661422 655.7343603536112369 47.7026280701466874 657.6380314960629221 49.6062992125984294 657.6380314960629221 c
+h
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+1. g
+56.6929133858267775 640.0632283464566399 Td
+(1. APA MAKSUD DARI TEMA TUGAS AKHIR TERSEBUT?) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 620.7876377952754865 Td
+(A. Mengapa Perlu "Validasi Ketersediaan Peralatan Berbasis Tanggal"?) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+45.354330708661422 605.1970866141732586 Td
+(Berbeda dengan toko jual-beli ritel biasa \(seperti e-commerce di mana barang yang dibeli stoknya habis secara) Tj
+T* (permanen\), bisnis PT Fortuna Nusa Dream \(FND Production\) bergerak di bidang penyewaan peralatan produksi event) Tj
+T* (\(lighting, sound system, rigging, multimedia, serta penugasan kru\). Artinya, satu peralatan fisik yang sama dapat disewa) Tj
+T* (berulang kali oleh banyak klien pada jadwal tanggal acara \(event_date\) yang berbeda.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 546.4065354330707578 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 546.4065354330707578 Td
+(Contoh Kasus Nyata: Perusahaan memiliki stok fisik total 5 unit lampu Moving Head Beam. Klien A menyewa 3 unit) Tj
+T* (untuk acara tanggal 10 November 2026. Maka untuk tanggal 10 November 2026, sisa kuota yang boleh dipesan) Tj
+T* (Klien B hanya 2 unit \(5 - 3 = 2 unit\). Namun untuk tanggal 12 November 2026 \(saat acara Klien A sudah selesai\),) Tj
+T* (ke-5 unit tersebut masih utuh tersedia.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 488.579763779527525 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 488.579763779527525 Td
+(Rumus Kuota Tanggal: Sistem menghitung sisa ketersediaan peralatan \(sisa\(a, t\)\) dari selisih kapasitas stok fisik) Tj
+T* (\(available_stock\) dikurangi total unit yang sedang terikat pada event aktif \(status: pending, survey, deal, running;) Tj
+T* (tidak termasuk selesai atau cancel\) pada tanggal acara yang sama.) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 443.7923622047243839 Td
+(B. Apa Masalahnya Jika Hanya Pakai Pengecekan Biasa \(Race Condition & Overbooking\)?) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+45.354330708661422 428.2018110236219854 Td
+(Bayangkan sisa lampu Moving Head Beam untuk tanggal 10 November 2026 tinggal 3 unit. Pada detik dan milidetik) Tj
+T* (yang persis bersamaan \(misalnya pukul 10:00:00.050\), Klien B memesan 3 unit dan Klien C juga memesan 3 unit untuk) Tj
+T* (tanggal 10 November 2026 melalui aplikasi:) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 382.3372440944881419 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 382.3372440944881419 Td
+(1. Tanpa Penguncian Baris \(SELECT Biasa\): Pada tingkat isolasi standar MySQL InnoDB \(REPEATABLE READ\),) Tj
+T* (kueri SELECT biasa bersifat non-blocking snapshot read. Permintaan Klien B dan Klien C masuk bersamaan dan) Tj
+T* (sama-sama membaca sisa stok masih 3 unit karena belum ada yang selesai menyimpan \(INSERT\).) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 337.5498425196849439 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 337.5498425196849439 Td
+(2. Terjadinya Overbooking: Kedua transaksi sama-sama dinyatakan lolos validasi dan sama-sama menyimpan) Tj
+T* (pesanan. Akibatnya terpesan 6 unit \(3 + 3\) padahal stok fisik hanya tersisa 3 unit! Celah jeda waktu baca-lalu-tulis) Tj
+T* (\(check-then-act\) inilah yang disebut Race Condition dan berdampak pada Overbooking \(bentrok jadwal peralatan &) Tj
+T* (kru di hari pelaksanaan event\).) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 279.7230708661415974 Td
+(C. Bagaimana Solusi Database Transaction & Pessimistic Locking Bekerja?) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+45.354330708661422 264.1325196850392558 Td
+(Pada kode backend \(file backend/utils/bookingTransaction.js\), sistem menerapkan tiga mekanisme pengamanan) Tj
+T* (sekaligus di tingkat mesin penyimpanan MySQL InnoDB:) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 231.193937007873842 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 231.193937007873842 Td
+(1. Database Transaction \(BEGIN, COMMIT, ROLLBACK\): Membungkus seluruh rangkaian proses booking \(kunci) Tj
+T* (baris -> cek stok fisik -> cek konflik tanggal alat -> cek konflik jadwal kru -> simpan event -> alokasi alat & kru\) ke) Tj
+T* (dalam satu kesatuan atomik \(ACID\). Jika ada satu saja item yang tidak mencukupi kuotanya, sistem menjalankan) Tj
+T* (connection.rollback\(\) sehingga seluruh transaksi dibatalkan secara bersih.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 173.3671653543304956 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 173.3671653543304956 Td
+(2. Pessimistic Locking \(SELECT ... FOR UPDATE\): Saat transaksi Klien B dimulai, MySQL mengunci baris induk) Tj
+T* (peralatan \(SELECT id, name, available_stock FROM equipment WHERE id IN \(...\) FOR UPDATE\) dan baris kru) Tj
+T* (secara eksklusif. Permintaan Klien C yang masuk pada milidetik yang sama dipaksa mengantre \(blocked\) hingga) Tj
+T* (transaksi Klien B selesai \(COMMIT\). Ketika giliran Klien C dibuka, sisa stok telah berubah menjadi 0 unit sehingga) Tj
+T* (pesanan Klien C otomatis ditolak \(HTTP 409 Conflict\).) Tj
+ET
+BT
+/F3 8 Tf
+9.1999999999999993 TL
+0.471 g
+120.3600000000000847 22.6771653543306684 Td
+(Panduan Pemahaman Tema TA & Pengujian Aplikasi — PT Fortuna Nusa Dream | Halaman 1 dari 3) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 12446
+>>
+stream
+1.4173228346456694 w
+0.71 0.33 0.04 RG
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 790.8663779527558972 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 790.8663779527558972 Td
+(3. Ascending ID Sorting \(Pencegahan Deadlock\): Sebelum mengeksekusi FOR UPDATE, daftar ID peralatan dan) Tj
+T* (kru diurutkan dari terkecil ke terbesar \([...new Set\(ids\)].sort\(\(a, b\) => a - b\)\). Hal ini memastikan jika dua transaksi) Tj
+T* (paralel memesan kombinasi alat [ID #5, ID #2] dan [ID #2, ID #5], keduanya selalu mengunci ID #2 terlebih dahulu) Tj
+T* (baru ID #5, sehingga mustahil terjadi saling tunggu melingkar \(Circular Wait Deadlock = 0\).) Tj
+ET
+0.12 0.23 0.37 rg
+49.6062992125984294 733.0396062992126645 m
+545.673700787401458 733.0396062992126645 l
+548.0219981488867234 733.0396062992126645 549.9256692913385223 731.1359351567607519 549.9256692913385223 728.7876377952756002 c
+549.9256692913385223 711.7797637795274568 l
+549.9256692913385223 709.4314664180423051 547.5773719298532569 707.5277952755905062 545.673700787401458 707.5277952755905062 c
+49.6062992125984294 707.5277952755905062 l
+47.2580018511131641 707.5277952755905062 45.354330708661422 709.8760926370757716 45.354330708661422 711.7797637795274568 c
+45.354330708661422 728.7876377952756002 l
+45.354330708661422 731.1359351567607519 47.7026280701466874 733.0396062992126645 49.6062992125984294 733.0396062992126645 c
+h
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+1. g
+56.6929133858267775 715.4648031496062686 Td
+(2. HASIL YANG SEHARUSNYA TERJADI PADA SISTEM SESUAI ALUR BISNIS) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+45.354330708661422 696.1892125984252289 Td
+(Tabel berikut merangkum perilaku dan keluaran \(output\) yang wajib dihasilkan oleh sistem aplikasi PT Fortuna Nusa) Tj
+T* (Dream pada setiap skenario alur bisnis:) Tj
+ET
+0.71 0.33 0.04 RG
+1.4173228346456694 w
+0.71 0.33 0.04 RG
+1.4173228346456694 w
+0.12 0.23 0.37 rg
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+0.12 0.23 0.37 rg
+45.354330708661422 663.2506299212598151 28.3464566929133888 -23.9482283464566947 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+53.8750590551181148 648.9390157480314656 Td
+(No) Tj
+ET
+0.12 0.23 0.37 rg
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+0.12 0.23 0.37 rg
+73.7007874015748143 663.2506299212598151 192.7559055118110507 -23.9482283464566947 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+91.3262401574803278 648.9390157480314656 Td
+(Skenario Alur Bisnis Pemesanan Event) Tj
+ET
+0.12 0.23 0.37 rg
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+0.12 0.23 0.37 rg
+266.4566929133858366 663.2506299212598151 283.4645669291338663 -23.9482283464566947 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+1. g
+321.1489763779527493 648.9390157480314656 Td
+(Hasil yang Seharusnya Terjadi pada Sistem) Tj
+ET
+0.71 0.33 0.04 RG
+1.4173228346456694 w
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+45.354330708661422 639.3024015748030706 28.3464566929133888 -63.0482283464566962 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+57.1900590551181196 624.9907874015748348 Td
+(1) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+73.7007874015748143 639.3024015748030706 192.7559055118110507 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+80.7874015748031553 624.9907874015748348 Td
+(Pemesanan Normal \(Kuota Mencukupi\)) Tj
+T* (Klien/Admin membuat event pada tanggal T) Tj
+T* (dengan kuantitas alat <= sisa kuota tanggal T) Tj
+T* (dan kru belum bertugas di tanggal T.) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+266.4566929133858366 639.3024015748030706 283.4645669291338663 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+273.5433070866142202 624.9907874015748348 Td
+(• Transaksi dieksekusi hingga COMMIT \(HTTP 201 Created\).) Tj
+T* (• Data tersimpan di tabel events \(status awal: pending\),) Tj
+T* (event_equipment, dan event_crew.) Tj
+T* (• Stok available_stock berkurang dan status kru menjadi on_job.) Tj
+T* (• Tercatat otomatis di tabel booking_logs \(result = "success"\).) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+45.354330708661422 576.2541732283464171 28.3464566929133888 -63.0482283464566962 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+57.1900590551181196 561.9425590551180676 Td
+(2) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+73.7007874015748143 576.2541732283464171 192.7559055118110507 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+80.7874015748031553 561.9425590551180676 Td
+(Stok Fisik Tidak Cukup) Tj
+T* (\(INSUFFICIENT_STOCK\)) Tj
+T* (Klien meminta jumlah unit peralatan melebihi) Tj
+T* (available_stock yang tersedia.) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+266.4566929133858366 576.2541732283464171 283.4645669291338663 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+273.5433070866142202 561.9425590551180676 Td
+(• Transaksi langsung dibatalkan \(ROLLBACK\).) Tj
+T* (• Mengembalikan HTTP 409 Conflict: "Stok Tidak Cukup: [Nama Alat]) Tj
+T* (hanya tersedia X unit, diminta Y unit.") Tj
+T* (• Tercatat di booking_logs \(result = "conflict", conflict_type =) Tj
+T* ("INSUFFICIENT_STOCK"\).) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+45.354330708661422 513.2059448818896499 28.3464566929133888 -72.8232283464566876 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+57.1900590551181196 498.8943307086613572 Td
+(3) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+73.7007874015748143 513.2059448818896499 192.7559055118110507 -72.8232283464566876 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+80.7874015748031553 498.8943307086613572 Td
+(Bentrok Tanggal Peralatan) Tj
+T* (\(EQUIPMENT_SCHEDULE_CONFLICT\)) Tj
+T* (Akumulasi pesanan aktif pada tanggal T) Tj
+T* (membuat sisa kuota peralatan tidak mencukupi) Tj
+T* (permintaan baru.) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+266.4566929133858366 513.2059448818896499 283.4645669291338663 -72.8232283464566876 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+273.5433070866142202 498.8943307086613572 Td
+(• Transaksi dibatalkan \(ROLLBACK\).) Tj
+T* (• Mengembalikan HTTP 409 Conflict: "Konflik Jadwal Peralatan: [Nama) Tj
+T* (Alat] sudah digunakan di event [Nama Event] pada tanggal [T]. Sisa unit) Tj
+T* (tersedia: X.") Tj
+T* (• Tercatat di booking_logs \(conflict_type =) Tj
+T* ("EQUIPMENT_SCHEDULE_CONFLICT"\).) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+45.354330708661422 440.3827165354330759 28.3464566929133888 -63.0482283464566962 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+57.1900590551181196 426.0711023622047833 Td
+(4) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+73.7007874015748143 440.3827165354330759 192.7559055118110507 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+80.7874015748031553 426.0711023622047833 Td
+(Bentrok Jadwal Kru) Tj
+T* (\(CREW_SCHEDULE_CONFLICT\)) Tj
+T* (Kru yang dipilih sudah ditugaskan pada event) Tj
+T* (aktif lain di tanggal T yang sama.) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+266.4566929133858366 440.3827165354330759 283.4645669291338663 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+273.5433070866142202 426.0711023622047833 Td
+(• Transaksi dibatalkan \(ROLLBACK\).) Tj
+T* (• Mengembalikan HTTP 409 Conflict: "Konflik Jadwal Kru: [Nama Kru]) Tj
+T* (sudah bertugas di event [Nama Event] pada tanggal [T].") Tj
+T* (• Tercatat di booking_logs \(conflict_type =) Tj
+T* ("CREW_SCHEDULE_CONFLICT"\).) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+45.354330708661422 377.3344881889763656 28.3464566929133888 -63.0482283464566962 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+57.1900590551181196 363.0228740157480729 Td
+(5) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+73.7007874015748143 377.3344881889763656 192.7559055118110507 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+80.7874015748031553 363.0228740157480729 Td
+(Bentrok Pemesanan Paralel \(Concurrent) Tj
+T* (Booking\)) Tj
+T* (Sisa stok alat 5 unit pada tanggal T, lalu 20 s.d.) Tj
+T* (100 permintaan masuk bersamaan memesan) Tj
+T* (masing-masing 1 unit.) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+266.4566929133858366 377.3344881889763656 283.4645669291338663 -63.0482283464566962 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+273.5433070866142202 363.0228740157480729 Td
+(• Berkat SELECT ... FOR UPDATE, tepat 5 transaksi pertama berhasil) Tj
+T* (\(HTTP 201 Created\).) Tj
+T* (• Seluruh 15 s.d. 95 permintaan berlebih ditolak \(HTTP 409 Conflict\).) Tj
+T* (• Tingkat Overbooking = 0,0% \(0 unit bocor\) dan Deadlock = 0.) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+45.354330708661422 314.2862598425196552 28.3464566929133888 -53.2732283464566976 re
+B
+BT
+/F2 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+57.1900590551181196 299.9746456692913625 Td
+(6) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+73.7007874015748143 314.2862598425196552 192.7559055118110507 -53.2732283464566976 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+80.7874015748031553 299.9746456692913625 Td
+(Perubahan Siklus Status Event & Pemulihan) Tj
+T* (Stok) Tj
+T* (Status event berjalan dari pending -> survey ->) Tj
+T* (deal -> running -> selesai \(atau cancel\).) Tj
+ET
+1. g
+0.78 0.81 0.85 RG
+0.5669291338582678 w
+1. g
+266.4566929133858366 314.2862598425196552 283.4645669291338663 -53.2732283464566976 re
+B
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.098 g
+273.5433070866142202 299.9746456692913625 Td
+(• Saat status diubah menjadi "selesai" atau "cancel", fungsi) Tj
+T* (returnEquipmentAndCrew\(\) otomatis mengembalikan available_stock) Tj
+T* (peralatan dan mengubah status kru kembali menjadi "available".) Tj
+ET
+0.71 0.33 0.04 RG
+1.4173228346456694 w
+0.78 G
+0. w
+0.71 0.33 0.04 RG
+1.4173228346456694 w
+0.71 0.33 0.04 RG
+1.4173228346456694 w
+0.12 0.23 0.37 rg
+49.6062992125984294 238.3358661417322253 m
+545.673700787401458 238.3358661417322253 l
+548.0219981488867234 238.3358661417322253 549.9256692913385223 236.4321949992804548 549.9256692913385223 234.0838976377952179 c
+549.9256692913385223 217.0760236220471882 l
+549.9256692913385223 214.7277262605619228 547.5773719298532569 212.8240551181101807 545.673700787401458 212.8240551181101807 c
+49.6062992125984294 212.8240551181101807 l
+47.2580018511131641 212.8240551181101807 45.354330708661422 215.1723524795954177 45.354330708661422 217.0760236220471882 c
+45.354330708661422 234.0838976377952179 l
+45.354330708661422 236.4321949992804548 47.7026280701466874 238.3358661417322253 49.6062992125984294 238.3358661417322253 c
+h
+f
+BT
+/F2 11 Tf
+12.6499999999999986 TL
+1. g
+56.6929133858267775 220.7610629921259715 Td
+(3. LANGKAH-LANGKAH MENGUJINYA PADA SISTEM APLIKASI) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 201.4854724409448181 Td
+(Langkah 1: Menjalankan Layanan Backend, Database, dan Frontend) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 185.8949212598424765 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 185.8949212598424765 Td
+(1. Jalankan MySQL & Backend API: Buka terminal pada folder backend, jalankan migrasi/seed database bila) Tj
+T* (diperlukan \(npm run migrate\), lalu nyalakan server Express.js dengan perintah: npm run dev) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 154.1468897637795408 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 154.1468897637795408 Td
+(2. Jalankan Aplikasi Web Frontend: Buka terminal kedua pada folder frontend, lalu nyalakan server Next.js/React) Tj
+T* (dengan perintah: npm run dev) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 122.3988582677164914 Td
+(Langkah 2: Menguji Validasi Kuota Tanggal & Konflik Jadwal \(Melalui UI Web / Postman\)) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 106.8083070866140361 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 106.8083070866140361 Td
+(1. Cek Kapasitas Awal Peralatan: Login sebagai Admin, buka menu Equipment, dan catat stok peralatan uji) Tj
+T* (\(misalnya ID = 1 memiliki available_stock = 5 unit\) serta Kru uji \(ID = 1 berstatus available\).) Tj
+ET
+BT
+/F3 8 Tf
+9.1999999999999993 TL
+0.471 g
+120.3600000000000847 22.6771653543306684 Td
+(Panduan Pemahaman Tema TA & Pengujian Aplikasi — PT Fortuna Nusa Dream | Halaman 2 dari 3) Tj
+ET
+endstream
+endobj
+7 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 8 0 R
+>>
+endobj
+8 0 obj
+<<
+/Length 5859
+>>
+stream
+1.4173228346456694 w
+0.71 0.33 0.04 RG
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 790.8663779527558972 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 790.8663779527558972 Td
+(2. Buat Booking Pertama \(Skenario Valid\): Buat pesanan event pertama untuk tanggal 2026-12-20 dengan) Tj
+T* (menyewa 3 unit peralatan ID = 1 dan menugaskan kru ID = 1. Sistem akan menyimpan pesanan \(HTTP 201) Tj
+T* (Created\) dan sisa kuota alat menjadi 2 unit.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 746.0789763779526993 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 746.0789763779526993 Td
+(3. Buat Booking Kedua Melebihi Sisa Kuota di Tanggal Sama \(Uji Penolakan Alat\): Buat pesanan event kedua untuk) Tj
+T* (tanggal 2026-12-20 dengan meminta 3 unit peralatan ID = 1 \(padahal sisa tinggal 2 unit\). Sistem wajib menolak) Tj
+T* (pesanan dengan status HTTP 409 Conflict dan transaksi di-ROLLBACK.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 701.291574803149615 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 701.291574803149615 Td
+(4. Buat Booking Ketiga dengan Kru yang Sama di Tanggal Sama \(Uji Penolakan Kru\): Buat pesanan event untuk) Tj
+T* (tanggal 2026-12-20 dengan jumlah alat yang mencukupi \(misal 1 unit\), tetapi pilih kru ID = 1 yang sudah bertugas di) Tj
+T* (Booking Pertama. Sistem wajib menolak pesanan dengan status HTTP 409 Conflict) Tj
+T* (\(CREW_SCHEDULE_CONFLICT\).) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 643.4648031496062686 Td
+(Langkah 3: Menguji Siklus Status Event & Pengembalian Stok Otomatis) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 627.8742519685039269 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 627.8742519685039269 Td
+(1. Ubah Status Event ke Selesai atau Cancel: Buka halaman Admin Events, pilih Booking Pertama tadi, lalu) Tj
+T* (ubah statusnya menjadi "selesai" atau batalkan \("cancel"\).) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 596.1262204724408775 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 596.1262204724408775 Td
+(2. Verifikasi Pemulihan Sumber Daya: Periksa kembali menu Equipment dan Crew: nilai available_stock peralatan) Tj
+T* (ID = 1 otomatis bertambah kembali sebanyak +3 unit \(menjadi 5 unit\), dan status kru ID = 1 kembali menjadi) Tj
+T* ("available".) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 551.3388188976377933 Td
+(Langkah 4: Menguji Pessimistic Locking terhadap Serbuan Request Paralel \(Race Condition\)) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 535.748267716535338 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 535.748267716535338 Td
+(1. Siapkan Stok Uji 5 Unit: Pastikan peralatan ID = 1 memiliki available_stock = 5 unit untuk tanggal acara) Tj
+T* (target \(misal 2026-12-25\).) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 504.0002362204724022 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 504.0002362204724022 Td
+(2. Kirimkan Permintaan Booking Paralel Serentak: Jalankan skrip uji konkurensi \(menggunakan Promise.allSettled) Tj
+T* (pada Node.js\) yang menembakkan N = 20 \(atau N = 50 s.d. 100\) request POST /api/events pada milidetik yang) Tj
+T* (sama, masing-masing meminta 1 unit peralatan ID = 1.) Tj
+ET
+BT
+/F2 9.5 Tf
+10.9249999999999989 TL
+0.118 0.227 0.373 rg
+48.1889763779527627 459.2128346456692611 Td
+(•) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+62.3622047244094517 459.2128346456692611 Td
+(3. Amati Hasil Penguncian SELECT ... FOR UPDATE: Tepat 5 request pertama berhasil \(HTTP 201 Created\) dan 15) Tj
+T* (request sisanya ditolak secara konsisten \(HTTP 409 Conflict\). Stok akhir di tabel equipment tepat bernilai 0 \(tidak) Tj
+T* (minus dan 0 unit overbooking\).) Tj
+ET
+BT
+/F2 10.5 Tf
+12.0749999999999993 TL
+0.059 0.463 0.431 rg
+45.354330708661422 414.4254330708660632 Td
+(Langkah 5: Memeriksa Bukti Audit Transaksi pada Tabel Database \(booking_logs\)) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.118 g
+45.354330708661422 398.8348818897636647 Td
+(Sebagai bukti forensik kepada dosen penguji bahwa setiap transaksi yang berhasil \(COMMIT\) maupun yang ditolak) Tj
+T* (\(ROLLBACK\) tercatat secara otomatis oleh fungsi writeBookingLog\(\), jalankan kueri SQL berikut di MySQL:) Tj
+ET
+0.95 0.96 0.98 rg
+0.78 0.81 0.85 RG
+49.6062992125984294 365.8962992125983078 m
+545.673700787401458 365.8962992125983078 l
+548.0219981488867234 365.8962992125983078 549.9256692913385223 363.9926280701465657 549.9256692913385223 361.6443307086613004 c
+549.9256692913385223 324.7939370078738648 l
+549.9256692913385223 322.4456396463886563 547.5773719298532569 320.5419685039368574 545.673700787401458 320.5419685039368574 c
+49.6062992125984294 320.5419685039368574 l
+47.2580018511131641 320.5419685039368574 45.354330708661422 322.8902658654221227 45.354330708661422 324.7939370078738648 c
+45.354330708661422 361.6443307086613004 l
+45.354330708661422 363.9926280701465657 47.7026280701466874 365.8962992125983078 49.6062992125984294 365.8962992125983078 c
+h
+B
+BT
+/F6 8.5 Tf
+9.7749999999999986 TL
+0.059 0.09 0.165 rg
+56.6929133858267775 350.3057480314959662 Td
+(SELECT id, event_id, user_id, action, result, conflict_type, error_message, created_at) Tj
+T* (FROM booking_logs) Tj
+T* (ORDER BY id DESC LIMIT 25;) Tj
+ET
+BT
+/F3 8 Tf
+9.1999999999999993 TL
+0.471 g
+120.3600000000000847 22.6771653543306684 Td
+(Panduan Pemahaman Tema TA & Pengujian Aplikasi — PT Fortuna Nusa Dream | Halaman 3 dari 3) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R 7 0 R ]
+/Count 3
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+21 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+22 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 9 0 R
+/F2 10 0 R
+/F3 11 0 R
+/F4 12 0 R
+/F5 13 0 R
+/F6 14 0 R
+/F7 15 0 R
+/F8 16 0 R
+/F9 17 0 R
+/F10 18 0 R
+/F11 19 0 R
+/F12 20 0 R
+/F13 21 0 R
+/F14 22 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+23 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261030021851+07'00')
+>>
+endobj
+24 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000027047 00000 n 
+0000028880 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000008363 00000 n 
+0000008500 00000 n 
+0000020999 00000 n 
+0000021136 00000 n 
+0000027116 00000 n 
+0000027241 00000 n 
+0000027372 00000 n 
+0000027506 00000 n 
+0000027644 00000 n 
+0000027768 00000 n 
+0000027897 00000 n 
+0000028029 00000 n 
+0000028165 00000 n 
+0000028293 00000 n 
+0000028420 00000 n 
+0000028549 00000 n 
+0000028682 00000 n 
+0000028784 00000 n 
+0000029132 00000 n 
+0000029218 00000 n 
+trailer
+<<
+/Size 25
+/Root 24 0 R
+/Info 23 0 R
+/ID [ <EAED442754A81A30ADA02EC6FF72DE37> <EAED442754A81A30ADA02EC6FF72DE37> ]
+>>
+startxref
+29322
+%%EOF

@@ -135,7 +135,32 @@ async function runMigrations() {
     console.log('Created event_checkins')
   }
 
+  // ── Tabel booking_logs ────────────────────────────────────────────────────
+  // Mencatat setiap percobaan booking (create/update) beserta hasilnya.
+  // Berguna sebagai bukti implementasi Pessimistic Locking untuk TA.
+  if (!(await tableExists('booking_logs'))) {
+    await pool.query(`
+      CREATE TABLE booking_logs (
+        id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+        event_id    INT          NULL COMMENT 'NULL jika booking gagal sebelum event dibuat',
+        user_id     INT          NOT NULL COMMENT 'User yang melakukan percobaan booking',
+        action      ENUM('create','update') NOT NULL COMMENT 'Jenis operasi',
+        result      ENUM('success','conflict','error') NOT NULL COMMENT 'Hasil operasi',
+        conflict_type VARCHAR(60) NULL  COMMENT 'Tipe konflik: EQUIPMENT_SCHEDULE_CONFLICT, CREW_SCHEDULE_CONFLICT, INSUFFICIENT_STOCK, dll',
+        error_message TEXT        NULL  COMMENT 'Pesan error lengkap',
+        request_payload JSON      NULL  COMMENT 'Ringkasan payload request (bukan data sensitif)',
+        created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_booking_logs_event  (event_id),
+        INDEX idx_booking_logs_user   (user_id),
+        INDEX idx_booking_logs_result (result),
+        INDEX idx_booking_logs_time   (created_at)
+      ) COMMENT='Log setiap percobaan booking untuk keperluan audit dan penelitian TA'
+    `)
+    console.log('Created booking_logs')
+  }
+
   console.log('Database migrations completed')
+
 }
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)

@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2048 >>
+stream
+BT /F2 13 Tf 50 780 Td (DOKUMEN ARSIP REFERENSI AKADEMIK TUGAS AKHIR \(TI UNDIRA\)) Tj ET
+BT /F1 10 Tf 50 760 Td (Topik TA: Implementasi Validasi Ketersediaan Peralatan Berbasis Tanggal pada Siklus) Tj ET
+BT /F1 10 Tf 50 746 Td (Pemesanan Event dengan Database Transaction dan Pessimistic Locking \(PT Fortuna Nusa Dream\)) Tj ET
+BT /F2 11 Tf 50 724 Td (Nomor Referensi : [11] - Karya Dosen TI UNDIRA \(2/6 - Giri Purnama, S.Pd., M.Kom.\)) Tj ET
+BT /F2 10 Tf 50 706 Td (Kutipan Teks    : \(Purnama, 2024\)) Tj ET
+BT /F2 11 Tf 50 688 Td (1. Sitasi Lengkap \(Format APA 7th Edition\):) Tj ET
+BT /F1 10 Tf 50 672 Td (   Purnama, G. \(2024\). Perancangan sistim informasi permintaan barang dengan prosedur) Tj ET
+BT /F1 10 Tf 50 658 Td (   lelang berbasis metode perancangan UML: Studi kasus UNDIRA. Jurnal Informatika dan) Tj ET
+BT /F1 10 Tf 50 644 Td (   Teknik Elektro Terapan \(JITET\), 12\(2\), 1199-1209.) Tj ET
+BT /F1 10 Tf 50 630 Td (   https://doi.org/10.23960/jitet.v12i2.4162) Tj ET
+BT /F2 11 Tf 50 608 Td (2. Metadata Publikasi Terverifikasi:) Tj ET
+BT /F1 10 Tf 50 592 Td (   Judul : Perancangan Sistim Informasi Permintaan Barang dengan Prosedur Lelang) Tj ET
+BT /F1 10 Tf 50 578 Td (   Berbasis Metode Perancangan UML: Studi Kasus UNDIRA) Tj ET
+BT /F1 10 Tf 50 564 Td (   Penulis : Giri Purnama) Tj ET
+BT /F1 10 Tf 50 550 Td (   Tahun   : 2024) Tj ET
+BT /F1 10 Tf 50 536 Td (   Sumber : Jurnal Informatika dan Teknik Elektro Terapan \(JITET\), Vol. 12, No. 2,) Tj ET
+BT /F1 10 Tf 50 522 Td (   pp. 1199-1209) Tj ET
+BT /F1 10 Tf 50 508 Td (   DOI/URL : https://doi.org/10.23960/jitet.v12i2.4162) Tj ET
+BT /F2 11 Tf 50 486 Td (3. Ringkasan Substansi & Relevansi terhadap Tugas Akhir:) Tj ET
+BT /F1 10 Tf 50 470 Td (   Karya ilmiah dosen Teknik Informatika UNDIRA \(Bapak Giri Purnama, S.Pd., M.Kom.\)) Tj ET
+BT /F1 10 Tf 50 456 Td (   mengenai perancangan sistem informasi pengadaan dan alokasi barang berbasis web) Tj ET
+BT /F1 10 Tf 50 442 Td (   menggunakan Unified Modeling Language \(Use Case, Activity, dan Sequence Diagram\).) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2496
+%%EOF

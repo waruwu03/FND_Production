@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1791 >>
+stream
+BT /F2 13 Tf 50 780 Td (DOKUMEN ARSIP REFERENSI AKADEMIK TUGAS AKHIR \(TI UNDIRA\)) Tj ET
+BT /F1 10 Tf 50 760 Td (Topik TA: Implementasi Validasi Ketersediaan Peralatan Berbasis Tanggal pada Siklus) Tj ET
+BT /F1 10 Tf 50 746 Td (Pemesanan Event dengan Database Transaction dan Pessimistic Locking \(PT Fortuna Nusa Dream\)) Tj ET
+BT /F2 11 Tf 50 724 Td (Nomor Referensi : [1] - Pustaka Teori Dasar \(1/3\)) Tj ET
+BT /F2 10 Tf 50 706 Td (Kutipan Teks    : \(Bernstein et al., 1987\)) Tj ET
+BT /F2 11 Tf 50 688 Td (1. Sitasi Lengkap \(Format APA 7th Edition\):) Tj ET
+BT /F1 10 Tf 50 672 Td (   Bernstein, P. A., Hadzilacos, V., & Goodman, N. \(1987\). Concurrency control and) Tj ET
+BT /F1 10 Tf 50 658 Td (   recovery in database systems. Addison-Wesley.) Tj ET
+BT /F2 11 Tf 50 636 Td (2. Metadata Publikasi Terverifikasi:) Tj ET
+BT /F1 10 Tf 50 620 Td (   Judul : Concurrency Control and Recovery in Database Systems) Tj ET
+BT /F1 10 Tf 50 606 Td (   Penulis : Philip A. Bernstein, Vassos Hadzilacos, Nathan Goodman) Tj ET
+BT /F1 10 Tf 50 592 Td (   Tahun   : 1987) Tj ET
+BT /F1 10 Tf 50 578 Td (   Sumber : Addison-Wesley Publishing Company \(ACM Classic Textbook\)) Tj ET
+BT /F1 10 Tf 50 564 Td (   DOI/URL : https://research.microsoft.com/en-us/people/philbe/ccontrol.aspx) Tj ET
+BT /F2 11 Tf 50 542 Td (3. Ringkasan Substansi & Relevansi terhadap Tugas Akhir:) Tj ET
+BT /F1 10 Tf 50 526 Td (   Buku teks klasik dan rujukan fundamental ilmu komputer yang merumuskan teori) Tj ET
+BT /F1 10 Tf 50 512 Td (   serializability, Two-Phase Locking \(2PL\), penguncian eksklusif \(Write/X-Lock\),) Tj ET
+BT /F1 10 Tf 50 498 Td (   serta pencegahan deadlock melalui pengurutan penguncian sumber daya \(resource) Tj ET
+BT /F1 10 Tf 50 484 Td (   ordering\) pada sistem manajemen basis data.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2239
+%%EOF

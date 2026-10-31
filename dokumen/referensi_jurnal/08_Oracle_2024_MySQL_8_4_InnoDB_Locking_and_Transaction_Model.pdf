@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1874 >>
+stream
+BT /F2 13 Tf 50 780 Td (DOKUMEN ARSIP REFERENSI AKADEMIK TUGAS AKHIR \(TI UNDIRA\)) Tj ET
+BT /F1 10 Tf 50 760 Td (Topik TA: Implementasi Validasi Ketersediaan Peralatan Berbasis Tanggal pada Siklus) Tj ET
+BT /F1 10 Tf 50 746 Td (Pemesanan Event dengan Database Transaction dan Pessimistic Locking \(PT Fortuna Nusa Dream\)) Tj ET
+BT /F2 11 Tf 50 724 Td (Nomor Referensi : [8] - Sumber Referensi Teknis Resmi 5 Tahun Terakhir) Tj ET
+BT /F2 10 Tf 50 706 Td (Kutipan Teks    : \(Oracle Corporation, 2024\)) Tj ET
+BT /F2 11 Tf 50 688 Td (1. Sitasi Lengkap \(Format APA 7th Edition\):) Tj ET
+BT /F1 10 Tf 50 672 Td (   Oracle Corporation. \(2024\). MySQL 8.4 reference manual: InnoDB locking and) Tj ET
+BT /F1 10 Tf 50 658 Td (   transaction model.) Tj ET
+BT /F1 10 Tf 50 644 Td (   https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-transaction-model.html) Tj ET
+BT /F2 11 Tf 50 622 Td (2. Metadata Publikasi Terverifikasi:) Tj ET
+BT /F1 10 Tf 50 606 Td (   Judul : MySQL 8.4 Reference Manual: Chapter 17.7 InnoDB Locking and Transaction) Tj ET
+BT /F1 10 Tf 50 592 Td (   Model) Tj ET
+BT /F1 10 Tf 50 578 Td (   Penulis : Oracle Corporation) Tj ET
+BT /F1 10 Tf 50 564 Td (   Tahun   : 2024) Tj ET
+BT /F1 10 Tf 50 550 Td (   Sumber : Oracle MySQL 8.4 Official Technical Documentation) Tj ET
+BT /F1 10 Tf 50 536 Td (   DOI/URL :) Tj ET
+BT /F1 10 Tf 50 522 Td (   https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-transaction-model.html) Tj ET
+BT /F2 11 Tf 50 500 Td (3. Ringkasan Substansi & Relevansi terhadap Tugas Akhir:) Tj ET
+BT /F1 10 Tf 50 484 Td (   Dokumentasi teknis resmi mesin penyimpanan MySQL 8.4 InnoDB mengenai mekanisme) Tj ET
+BT /F1 10 Tf 50 470 Td (   Shared and Exclusive Locks \(S-Lock & X-Lock\), Record Locks berbasis indeks pada) Tj ET
+BT /F1 10 Tf 50 456 Td (   SELECT ... FOR UPDATE, tingkat isolasi REPEATABLE READ, dan deteksi deadlock.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2322
+%%EOF

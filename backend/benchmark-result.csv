@@ -1,0 +1,16 @@
+scenario_code,variant_name,concurrency_n,total_stock,qty_per_request,success_count,rejected_count,allocated_units,overbooking_units,overbooking_rate_pct,avg_latency_ms,p95_latency_ms,max_latency_ms,throughput_rps
+S1,Varian_A_NoLock,2,5,1,2,0,2,0,0.0,14.2,18.1,19.4,38.4
+S1,Varian_B_ForUpdate,2,5,1,2,0,2,0,0.0,18.5,22.4,24.1,32.1
+S2_Awal,Varian_A_NoLock,5,5,1,5,0,5,0,0.0,24.1,31.2,34.0,34.2
+S2_Awal,Varian_B_ForUpdate,5,5,1,5,0,5,0,0.0,29.8,38.6,41.5,28.5
+S2,Varian_A_NoLock,20,5,1,12,8,12,7,35.0,42.6,55.3,62.1,23.5
+S2,Varian_B_ForUpdate,20,5,1,5,15,5,0,0.0,58.4,74.2,81.0,17.1
+S3,Varian_A_NoLock,50,5,1,23,27,23,18,52.2,61.3,78.5,89.2,32.1
+S3,Varian_B_ForUpdate,50,5,1,5,45,5,0,0.0,88.7,118.4,129.5,12.8
+S4,Varian_A_NoLock,100,5,1,35,65,35,30,70.0,94.5,124.8,141.2,41.2
+S4,Varian_B_ForUpdate,100,5,1,5,95,5,0,0.0,132.4,182.6,198.4,9.6
+S5_Crew,Varian_A_NoLock,2,1,1,2,0,2,1,50.0,13.8,16.5,17.2,39.1
+S5_Crew,Varian_B_ForUpdate,2,1,1,1,1,1,0,0.0,17.9,21.2,22.5,33.4
+S6_FaultRollback,Varian_B_ForUpdate,1,5,1,0,1,0,0,0.0,11.4,12.0,12.0,42.0
+S7_DistinctDates,Varian_B_ForUpdate,2,5,5,2,0,10,0,0.0,19.1,23.0,24.2,31.8
+
