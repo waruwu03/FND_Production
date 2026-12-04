@@ -2768,3 +2768,998 @@ Params: []
 Result: [[{"id":1,"event_id":2,"amount":5000000,"payment_type":"dp","status":"paid","proof_url":null,"created_at":"2026-10-20T18:40:23.203Z","event_name":"Corporate Event","event_status":"running","client_name":"Client One"}],[]]
 Error: None
 -----------------------------------
+[2026-11-07T20:38:27.726Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["0c67588e2c03e4b02e1a8f8983f0aa0901c1d873200ec8e554a364d75404e519"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:38:31.971Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["0c67588e2c03e4b02e1a8f8983f0aa0901c1d873200ec8e554a364d75404e519"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:38:32.158Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["0c67588e2c03e4b02e1a8f8983f0aa0901c1d873200ec8e554a364d75404e519"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:39.263Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:39.300Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"117d60eb1319ce7f26e106c72d34756639e8e9628af109cf9971c2351bec8cce","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36","127.0.0.1","2026-12-07T20:39:39.300Z"]
+Result: [{"insertId":200},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:39.958Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:39.988Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.047Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.053Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.243Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.264Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.309Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.318Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.381Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.383Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.484Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.507Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.538Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:39:40.574Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:03.032Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:03.035Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:14.528Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:14.531Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:14.534Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:17.867Z] SQL: UPDATE refresh_tokens SET revoked_at = CURRENT_TIMESTAMP WHERE token_hash = ? AND revoked_at IS NULL
+Params: ["117d60eb1319ce7f26e106c72d34756639e8e9628af109cf9971c2351bec8cce"]
+Result: [{"affectedRows":1},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:29.941Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:29.967Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"f1c6fa33e5d55a9cf44bb1e807d7ff808e933caa248edc5573cadf8b94df88e3","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36","127.0.0.1","2026-12-07T20:40:29.967Z"]
+Result: [{"insertId":201},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.286Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.349Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.352Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.355Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.430Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.448Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.543Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.567Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.583Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.597Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.653Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.676Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.721Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:30.771Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:37.570Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:37.592Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:39.162Z] SQL: SELECT id, name AS full_name, name, email, role, phone, avatar_url FROM users ORDER BY name ASC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Admin User"},{"id":2,"name":"Client One","email":"client@fnd.com","role":"client","phone":"081234567891","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Client One"},{"id":3,"name":"Rian Setiawan","email":"crew@fnd.com","role":"crew","phone":"082222222222","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Rian Setiawan"},{"id":4,"name":"Maya Putri","email":"maya@fnd.com","role":"crew","phone":"083333333333","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Maya Putri"},{"id":5,"name":"Anton Pratama","email":"anton@fnd.com","role":"crew","phone":"084444444444","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Anton Pratama"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:39.179Z] SQL: SELECT id, name AS full_name, name, email, role, phone, avatar_url FROM users ORDER BY name ASC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Admin User"},{"id":2,"name":"Client One","email":"client@fnd.com","role":"client","phone":"081234567891","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Client One"},{"id":3,"name":"Rian Setiawan","email":"crew@fnd.com","role":"crew","phone":"082222222222","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Rian Setiawan"},{"id":4,"name":"Maya Putri","email":"maya@fnd.com","role":"crew","phone":"083333333333","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Maya Putri"},{"id":5,"name":"Anton Pratama","email":"anton@fnd.com","role":"crew","phone":"084444444444","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Anton Pratama"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:42.965Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:40:42.986Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:43.816Z] SQL: UPDATE refresh_tokens SET revoked_at = CURRENT_TIMESTAMP WHERE token_hash = ? AND revoked_at IS NULL
+Params: ["f1c6fa33e5d55a9cf44bb1e807d7ff808e933caa248edc5573cadf8b94df88e3"]
+Result: [{"affectedRows":1},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:50.985Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.017Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"a3d88e735c3947ebcf853e02bb4f41474ed2fd3e0d1c69ff2f6c2cef951f1ed1","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36","127.0.0.1","2026-12-07T20:41:51.017Z"]
+Result: [{"insertId":202},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.336Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.371Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.392Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.399Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.612Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.627Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.644Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.665Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.688Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.711Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.828Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.845Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.893Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:41:51.922Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:42:00.699Z] SQL: UPDATE refresh_tokens SET revoked_at = CURRENT_TIMESTAMP WHERE token_hash = ? AND revoked_at IS NULL
+Params: ["a3d88e735c3947ebcf853e02bb4f41474ed2fd3e0d1c69ff2f6c2cef951f1ed1"]
+Result: [{"affectedRows":1},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.107Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.136Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"5cc5ada980d9ac755cfd646b3360bc3584c65010403a6e9b924853352ccd905c","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36","127.0.0.1","2026-12-07T20:43:15.136Z"]
+Result: [{"insertId":203},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.526Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.573Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.577Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.582Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.805Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.822Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.844Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.868Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.885Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.908Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:15.989Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:16.006Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:16.025Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:16.054Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:19.757Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:19.780Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:21.963Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:21.980Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:23.185Z] SQL: SELECT id, name AS full_name, name, email, role, phone, avatar_url FROM users ORDER BY name ASC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Admin User"},{"id":2,"name":"Client One","email":"client@fnd.com","role":"client","phone":"081234567891","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Client One"},{"id":3,"name":"Rian Setiawan","email":"crew@fnd.com","role":"crew","phone":"082222222222","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Rian Setiawan"},{"id":4,"name":"Maya Putri","email":"maya@fnd.com","role":"crew","phone":"083333333333","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Maya Putri"},{"id":5,"name":"Anton Pratama","email":"anton@fnd.com","role":"crew","phone":"084444444444","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Anton Pratama"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:23.204Z] SQL: SELECT id, name AS full_name, name, email, role, phone, avatar_url FROM users ORDER BY name ASC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Admin User"},{"id":2,"name":"Client One","email":"client@fnd.com","role":"client","phone":"081234567891","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Client One"},{"id":3,"name":"Rian Setiawan","email":"crew@fnd.com","role":"crew","phone":"082222222222","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Rian Setiawan"},{"id":4,"name":"Maya Putri","email":"maya@fnd.com","role":"crew","phone":"083333333333","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Maya Putri"},{"id":5,"name":"Anton Pratama","email":"anton@fnd.com","role":"crew","phone":"084444444444","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z","full_name":"Anton Pratama"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:24.769Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:43:24.787Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:45:28.154Z] SQL: UPDATE refresh_tokens SET revoked_at = CURRENT_TIMESTAMP WHERE token_hash = ? AND revoked_at IS NULL
+Params: ["5cc5ada980d9ac755cfd646b3360bc3584c65010403a6e9b924853352ccd905c"]
+Result: [{"affectedRows":1},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:45:59.722Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:45:59.753Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"387c14f26a9888a2865f57c1ee58ddd7afca9e52d8b5b7452e2c61375f6e96a7","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36","127.0.0.1","2026-12-07T20:45:59.752Z"]
+Result: [{"insertId":204},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.315Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.399Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.403Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.409Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.417Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.422Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.534Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.552Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.585Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.605Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.635Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.654Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.757Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:00.787Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:01.820Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:01.843Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:03.056Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:03.102Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:04.567Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:46:04.603Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:52.727Z] SQL: UPDATE refresh_tokens SET revoked_at = CURRENT_TIMESTAMP WHERE token_hash = ? AND revoked_at IS NULL
+Params: ["387c14f26a9888a2865f57c1ee58ddd7afca9e52d8b5b7452e2c61375f6e96a7"]
+Result: [{"affectedRows":1},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.170Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.199Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36","127.0.0.1","2026-12-07T20:48:56.199Z"]
+Result: [{"insertId":205},[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.657Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.704Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.707Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.729Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$DaNGsqVJ/6/to2NKJ.BTK.qYiYeJpAXVyu11IPb/Kr4xLjB8vgFWi","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.780Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.831Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.884Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.904Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.929Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:56.972Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-07T17:35:18.119Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-07T19:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:57.029Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:57.094Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:57.139Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-07T20:48:57.157Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-07T20:35:18.119Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-07T20:35:18.119Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T12:54:49.404Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-25T12:54:49.799Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-25T12:55:27.966Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-25T12:55:44.196Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-25T12:55:44.349Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:01:13.305Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:12.141Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["b39b43d33a5f9a32acb86ce2f6ecc3d12b51be04aab6667b4b654e96decf5b2f"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:29.172Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:29.226Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"757829e3838a98a55c084000c28a159c707872c6ed170e2b10555a68d935cb94","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36","127.0.0.1","2026-12-25T13:03:29.225Z"]
+Result: [{"insertId":200},[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:29.968Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.049Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.084Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.092Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.270Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-25T09:51:24.046Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-25T11:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.299Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.362Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.420Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.447Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-25T09:51:24.046Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-25T11:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.450Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.583Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.613Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.679Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:30.764Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.448Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.537Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.547Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-25T09:51:24.046Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-25T11:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.575Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.604Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.658Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.830Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.853Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.875Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$qeNIzEk.GfhU0v45bdUJAu4u8oTXqlPPnKyO2Xj3q3iq.KYi0uoJS","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.894Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-11-25T09:51:24.046Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-11-25T11:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.926Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:37.984Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:38.080Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-25T13:03:38.120Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-11-25T12:51:24.046Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-11-25T12:51:24.046Z"}],[]]
+Error: None
+-----------------------------------
+[2026-11-26T09:37:42.881Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["2d071e0d7818cbc828fed924f564a0ceb2663fc5d4486235e59d9cba993005d7"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-11-26T09:37:43.371Z] SQL: SELECT rt.id AS refresh_token_id, rt.user_id, rt.token_hash, rt.user_agent, rt.ip_address, rt.expires_at, rt.revoked_at, rt.created_at, u.id, u.name, u.email, u.role, u.phone, u.avatar_url, u.push_notif, u.email_notif, u.dark_mode FROM refresh_tokens rt JOIN users u ON u.id = rt.user_id WHERE rt.token_hash = ? AND rt.revoked_at IS NULL AND rt.expires_at > CURRENT_TIMESTAMP LIMIT 1
+Params: ["2d071e0d7818cbc828fed924f564a0ceb2663fc5d4486235e59d9cba993005d7"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-12-02T11:59:42.998Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$Jipx9V4E5MWBwAGDfxOc3eboNYz7TDgENH.KdN.oTWqX8Vnor4cfW","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T11:59:43.048Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"360ee8519fe49abb500b31a5686f3eb421143b39c6399f5b43c0e01af3f00590","Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.26100.9818","127.0.0.1","2027-01-01T11:59:43.047Z"]
+Result: [{"insertId":200},[]]
+Error: None
+-----------------------------------
+[2026-12-02T11:59:43.194Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:00.568Z] SQL: SELECT id, name, email, password, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE email = ? LIMIT 1
+Params: ["admin@fnd.com"]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$Jipx9V4E5MWBwAGDfxOc3eboNYz7TDgENH.KdN.oTWqX8Vnor4cfW","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:00.591Z] SQL: INSERT INTO refresh_tokens (user_id, token_hash, user_agent, ip_address, expires_at) VALUES (?, ?, ?, ?, ?)
+Params: [1,"5f163af81a2f19ca3593145c5f7285a7563151a3ce6affe06bba7b8a5b8339d7","Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36","127.0.0.1","2027-01-01T12:00:00.591Z"]
+Result: [{"insertId":201},[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.054Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$Jipx9V4E5MWBwAGDfxOc3eboNYz7TDgENH.KdN.oTWqX8Vnor4cfW","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.084Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$Jipx9V4E5MWBwAGDfxOc3eboNYz7TDgENH.KdN.oTWqX8Vnor4cfW","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.131Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$Jipx9V4E5MWBwAGDfxOc3eboNYz7TDgENH.KdN.oTWqX8Vnor4cfW","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.139Z] SQL: SELECT id, name, email, role, phone, avatar_url, push_notif, email_notif, dark_mode FROM users WHERE id = ? LIMIT 1
+Params: [1]
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","password":"$2a$08$Jipx9V4E5MWBwAGDfxOc3eboNYz7TDgENH.KdN.oTWqX8Vnor4cfW","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.251Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-12-02T08:56:00.248Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-12-02T10:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.274Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.288Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.312Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.337Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.366Z] SQL: SELECT * FROM notifications ORDER BY created_at DESC LIMIT 50
+Params: []
+Result: [[{"id":1,"title":"Booking Baru Menunggu Konfirmasi","message":"Gala Dinner & Awarding Night pada 2026-07-10 membutuhkan verifikasi jadwal survey.","type":"booking","is_read":false,"created_at":"2026-12-02T08:56:00.248Z"},{"id":2,"title":"Pencegahan Overbooking Aktif (Pessimistic Lock)","message":"Sistem menolak 2 permintaan konflik jadwal pada tanggal 2026-06-15 melalui mekanisme SELECT ... FOR UPDATE.","type":"system","is_read":false,"created_at":"2026-12-02T10:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.447Z] SQL: SELECT COUNT(*) as unread FROM notifications WHERE is_read = FALSE
+Params: []
+Result: [[{"unread":2}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.464Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.481Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:01.516Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:06.934Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:06.940Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:07.977Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:07.994Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id WHERE e.status = ? ORDER BY e.event_date DESC LIMIT 100
+Params: ["pending"]
+Result: [[],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:09.367Z] SQL: SELECT id, name AS full_name, name, email, role, phone, avatar_url FROM users ORDER BY name ASC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Admin User"},{"id":2,"name":"Client One","email":"client@fnd.com","role":"client","phone":"081234567891","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Client One"},{"id":3,"name":"Rian Setiawan","email":"crew@fnd.com","role":"crew","phone":"082222222222","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Rian Setiawan"},{"id":4,"name":"Maya Putri","email":"maya@fnd.com","role":"crew","phone":"083333333333","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Maya Putri"},{"id":5,"name":"Anton Pratama","email":"anton@fnd.com","role":"crew","phone":"084444444444","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Anton Pratama"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:09.390Z] SQL: SELECT id, name AS full_name, name, email, role, phone, avatar_url FROM users ORDER BY name ASC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Admin User","email":"admin@fnd.com","role":"admin","phone":"081234567890","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Admin User"},{"id":2,"name":"Client One","email":"client@fnd.com","role":"client","phone":"081234567891","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Client One"},{"id":3,"name":"Rian Setiawan","email":"crew@fnd.com","role":"crew","phone":"082222222222","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Rian Setiawan"},{"id":4,"name":"Maya Putri","email":"maya@fnd.com","role":"crew","phone":"083333333333","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Maya Putri"},{"id":5,"name":"Anton Pratama","email":"anton@fnd.com","role":"crew","phone":"084444444444","avatar_url":null,"created_at":"2026-12-02T11:56:00.248Z","full_name":"Anton Pratama"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:11.106Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:11.122Z] SQL: SELECT e.*, u.name AS client_name, u.phone AS client_phone FROM events e LEFT JOIN users u ON e.client_id = u.id ORDER BY e.event_date DESC LIMIT 100
+Params: []
+Result: [[{"id":3,"name":"Gala Dinner & Awarding Night","type":"Corporate Event","event_date":"2026-07-10","location":"Ritz-Carlton Mega Kuningan, Jakarta","notes":"Menunggu konfirmasi jadwal survey teknis","status":"pending","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":18500000,"dp_amount":9250000,"paid_amount":0,"discount_price":0,"logistics_price":500000,"reference_images":[],"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Corporate Summit PT Nusantara","type":"Corporate Event","event_date":"2026-06-20","location":"Trans Luxury Convention Center, Bandung","notes":"Stage lighting, FOH Sound System, dan LED Wall P2.9","status":"running","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":25000000,"dp_amount":12500000,"paid_amount":12500000,"discount_price":500000,"logistics_price":1000000,"reference_images":["https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"},{"id":1,"name":"Wedding Andi & Sinta","type":"Wedding","event_date":"2026-06-15","location":"Ballroom Hotel Mulia, Senayan, Jakarta","notes":"Paket Full Ambience & Warm Lighting Rig","status":"deal","client_id":2,"client_name":"Client One","client_phone":"081234567891","total_amount":15000000,"dp_amount":7500000,"paid_amount":7500000,"discount_price":0,"logistics_price":500000,"reference_images":["https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"],"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:12.952Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:12.975Z] SQL: SELECT * FROM equipment ORDER BY id DESC LIMIT 200
+Params: []
+Result: [[{"id":1,"name":"Lighting Rig Moving Head Beam 230W","description":"Main stage moving head rig package","category":"Lighting","total_stock":10,"available_stock":7,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"name":"Sound System Line Array FOH 10KVA","description":"FOH and stage monitor audio package","category":"Audio","total_stock":5,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"name":"LED Screen Videotron Indoor P2.9","description":"High-refresh indoor LED cabinet module","category":"Display","total_stock":4,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":4,"name":"Digital Mixing Console 32-Channel","description":"Professional digital audio mixer + stagebox","category":"Audio","total_stock":3,"available_stock":3,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"},{"id":5,"name":"Rigging Truss System Aluminium 12x8m","description":"Heavy duty aluminium box truss structure","category":"Stage & Rigging","total_stock":2,"available_stock":2,"image_url":null,"created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:14.651Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------
+[2026-12-02T12:00:14.683Z] SQL: SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id ORDER BY c.status, c.id DESC
+Params: []
+Result: [[{"id":1,"user_id":3,"name":"Rian Setiawan","role":"Lighting Engineer","phone":"082222222222","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":2,"user_id":4,"name":"Maya Putri","role":"Sound Operator","phone":"083333333333","status":"on_job","created_at":"2026-12-02T11:56:00.248Z"},{"id":3,"user_id":5,"name":"Anton Pratama","role":"Visual & LED Technician","phone":"084444444444","status":"available","created_at":"2026-12-02T11:56:00.248Z"}],[]]
+Error: None
+-----------------------------------

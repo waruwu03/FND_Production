@@ -198,9 +198,9 @@ export const DokumentasiScreen = ({ route, navigation }: any) => {
                 <TouchableOpacity 
                   key={`${uri}-${index}`} 
                   className="mb-1 overflow-hidden rounded-xl bg-slate-100 border border-slate-100" 
-                  style={{ width: '30.8%', aspectRatio: 1 }}
+                  style={{ width: '30.8%', aspectRatio: 1, borderRadius: 12, overflow: 'hidden', backgroundColor: '#E2E8F0' }}
                 >
-                  <Image source={{ uri }} className="h-full w-full" resizeMode="cover" />
+                  <Image source={{ uri }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
                 </TouchableOpacity>
               ))}
             </View>

@@ -4,15 +4,39 @@ import { Platform } from 'react-native';
 import { store } from '../store';
 import { logout, tokenRefreshed } from '../store/slices/authSlice';
 
-type RetryableRequest = InternalAxiosRequestConfig & { _retry?: boolean };
+type RetryableRequest = InternalAxiosRequestConfig & {
+  _retry?: boolean;
+  _localFallbackTried?: boolean;
+};
+
+const isLocalHostname = (hostname: string) =>
+  hostname === 'localhost' ||
+  hostname === '127.0.0.1' ||
+  /^192\.168\.\d+\.\d+$/.test(hostname) ||
+  /^10\.\d+\.\d+\.\d+$/.test(hostname);
 
 const getBaseUrl = () => {
+  // 1. Jika dijalankan di Expo Web pada localhost / jaringan lokal saat presentasi/pengujian,
+  // prioritaskan backend lokal port 4000 agar tidak gagal karena Render sleep atau CORS
+  if (
+    Platform.OS === 'web' &&
+    typeof window !== 'undefined' &&
+    isLocalHostname(window.location.hostname)
+  ) {
+    const envUrl = process.env.EXPO_PUBLIC_API_URL;
+    if (envUrl && (envUrl.includes('localhost') || envUrl.includes('127.0.0.1') || envUrl.includes('192.168.'))) {
+      return envUrl;
+    }
+    return `http://${window.location.hostname}:4000/api`;
+  }
+
+  // 2. Gunakan EXPO_PUBLIC_API_URL jika diset
   if (process.env.EXPO_PUBLIC_API_URL) {
     return process.env.EXPO_PUBLIC_API_URL;
   }
 
-  // Default: URL backend production di Render
-  return 'https://fnd-production-backend.onrender.com/api';
+  // 3. Default: URL backend production
+  return 'http://localhost:4000/api';
 };
 
 const BASE_URL = getBaseUrl();
@@ -52,7 +76,7 @@ export const api = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 120000, // 2 menit — Render Free Tier butuh ~60-90 detik untuk bangun dari sleep
+  timeout: 30000,
 });
 
 let refreshPromise: Promise<string | null> | null = null;
@@ -63,7 +87,7 @@ async function refreshAccessToken() {
 
   const response = await axios.post(`${BASE_URL}/auth/refresh`, { refreshToken }, {
     headers: { 'Content-Type': 'application/json' },
-    timeout: 120000,
+    timeout: 30000,
   });
 
   const payload = response.data?.data || response.data;
@@ -101,6 +125,21 @@ api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const originalRequest = error.config as RetryableRequest | undefined;
+
+    // Jika terjadi Network Error ketika mengarah ke remote URL, otomatis fallback ke backend lokal port 4000
+    if (
+      !error.response &&
+      originalRequest &&
+      !originalRequest._localFallbackTried &&
+      originalRequest.baseURL &&
+      !originalRequest.baseURL.includes('localhost:4000') &&
+      !originalRequest.baseURL.includes('127.0.0.1:4000')
+    ) {
+      originalRequest._localFallbackTried = true;
+      originalRequest.baseURL = 'http://localhost:4000/api';
+      api.defaults.baseURL = 'http://localhost:4000/api';
+      return api(originalRequest);
+    }
 
     if (error.response?.status !== 401 || !originalRequest || originalRequest._retry) {
       return Promise.reject(error);

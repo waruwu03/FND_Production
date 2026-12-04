@@ -76,6 +76,7 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
   const [event, setEvent] = useState<Event | null>(null)
   const [eventEquipment, setEventEquipment] = useState<any[]>([])
   const [eventCrew, setEventCrew] = useState<any[]>([])
+  const [eventCheckins, setEventCheckins] = useState<any[]>([])
   const [payments, setPayments] = useState<Payment[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
@@ -226,6 +227,9 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
         setEventEquipment(e.equipment?.map((eq: any) => ({
           id: eq.id,
           quantity: eq.quantity,
+          source_type: eq.source_type || 'internal',
+          vendor_qty: eq.vendor_qty || 0,
+          allocation_note: eq.allocation_note || null,
           equipment: { name: eq.name, category: 'Equipment' }
         })) || [])
 
@@ -234,6 +238,8 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
           role: c.task || c.role,
           crew: { full_name: c.name, position: c.role, avatar_url: c.avatar_url }
         })) || [])
+
+        setEventCheckins(e.checkins || [])
 
         setPayments((e.payments || []).map((payment: any) => ({
           ...payment,
@@ -541,6 +547,12 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
               </CardTitle>
             </CardHeader>
             <CardContent>
+              {(event as any)?.allocation_notes && (
+                <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+                  <p className="font-semibold mb-1">Catatan Solusi Alokasi (Estafet / Pinjam Vendor):</p>
+                  <p className="whitespace-pre-line">{(event as any).allocation_notes}</p>
+                </div>
+              )}
               {eventEquipment.length === 0 ? (
                 <p className="text-center text-muted-foreground py-8">Belum ada equipment ditambahkan</p>
               ) : (
@@ -548,13 +560,27 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
                   {eventEquipment.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between rounded-lg border p-3"
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border p-3"
                     >
                       <div>
-                        <p className="font-medium">{item.equipment.name}</p>
-                        <p className="text-sm text-muted-foreground">{item.equipment.category}</p>
+                        <div className="flex items-center gap-2">
+                          <p className="font-medium">{item.equipment.name}</p>
+                          {item.source_type === "relay" && (
+                            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 text-[10px]">
+                              Estafet Event
+                            </Badge>
+                          )}
+                          {item.source_type === "vendor" && (
+                            <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200 text-[10px]">
+                              Pinjam Vendor ({item.vendor_qty} unit)
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-sm text-muted-foreground">
+                          {item.allocation_note || item.equipment.category}
+                        </p>
                       </div>
-                      <span className="font-medium">{item.quantity} Unit</span>
+                      <span className="font-medium shrink-0">{item.quantity} Unit</span>
                     </div>
                   ))}
                 </div>
@@ -672,6 +698,59 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
                   ))}
                 </div>
               )}
+
+              {/* Riwayat Check-In Geofence GPS Crew dari Aplikasi Mobile */}
+              <div className="mt-6 pt-5 border-t">
+                <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-primary" />
+                  Presensi Kehadiran &amp; Geofence GPS Kru ({eventCheckins.length})
+                </h4>
+                {eventCheckins.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    Belum ada data check-in GPS dari aplikasi mobile kru untuk event ini.
+                  </p>
+                ) : (
+                  <div className="space-y-2">
+                    {eventCheckins.map((ci: any) => (
+                      <div
+                        key={ci.id}
+                        className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border bg-muted/20 p-3 text-xs"
+                      >
+                        <div>
+                          <p className="font-semibold text-foreground">{ci.crew_name || "Personel Kru"}</p>
+                          <p className="text-muted-foreground">
+                            Koordinat GPS: {ci.latitude ? `${ci.latitude}, ${ci.longitude}` : "-"}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200">
+                            Check-In:{" "}
+                            {ci.check_in_at
+                              ? new Date(ci.check_in_at).toLocaleTimeString("id-ID", {
+                                  hour: "2-digit",
+                                  minute: "2-digit",
+                                })
+                              : "-"}
+                          </Badge>
+                          {ci.check_out_at ? (
+                            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
+                              Check-Out:{" "}
+                              {new Date(ci.check_out_at).toLocaleTimeString("id-ID", {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                              })}
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
+                              Sedang Bertugas di Lokasi
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </CardContent>
           </Card>
         </TabsContent>

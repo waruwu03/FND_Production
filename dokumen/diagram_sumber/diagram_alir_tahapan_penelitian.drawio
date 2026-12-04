@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" modified="2026-11-07T02:24:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="flowchart-tahapan-penelitian" name="Diagram Alir Tahapan Penelitian TA">
+    <mxGraphModel dx="1200" dy="1480" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:17px;&quot;&gt;DIAGRAM ALIR TAHAPAN PENELITIAN (RESEARCH METHODOLOGY FLOWCHART)&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:12px;&quot;&gt;Implementasi Database Transaction dan Validasi Konflik Jadwal untuk Mencegah Overbooking pada Sistem Manajemen Produksi Event&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontFamily=Times New Roman;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="960" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- 1. MULAI -->
+        <mxCell id="s1" value="&lt;b&gt;1. MULAI&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#E8E8E8;strokeColor=#000000;strokeWidth=2;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="335" y="80" width="170" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- 2. Identifikasi Masalah -->
+        <mxCell id="s2" value="&lt;b&gt;2. Identifikasi Masalah&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Mengidentifikasi kendala operasional pencatatan pemesanan peralatan &amp; penugasan kru pada perusahaan&lt;br&gt;• Mengidentifikasi risiko konflik jadwal penggunaan alat/kru &amp; overbooking akibat pemesanan bersamaan&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="138" width="636" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- 3. Studi Literatur -->
+        <mxCell id="s3" value="&lt;b&gt;3. Studi Literatur&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Mengkaji teori Database Transaction (ACID), Concurrency Control, Race Condition, &amp; Pessimistic Locking&lt;br&gt;• Mengkaji metode Validasi Konflik Jadwal berbasis tanggal &amp; Sistem Informasi Manajemen Produksi Event&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="226" width="636" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- 4. Pengumpulan Data -->
+        <mxCell id="s4" value="&lt;b&gt;4. Pengumpulan Data (Input Data Penelitian)&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Observasi langsung proses bisnis penyewaan peralatan &amp; penjadwalan kru produksi event di perusahaan&lt;br&gt;• Wawancara pihak perusahaan (manajemen/admin) &amp; dokumentasi data inventaris alat serta histori jadwal&lt;/div&gt;" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=20;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=22;spacingRight=22;" vertex="1" parent="1">
+          <mxGeometry x="90" y="314" width="660" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- 5. Analisis Proses Bisnis Berjalan -->
+        <mxCell id="s5" value="&lt;b&gt;5. Analisis Proses Bisnis Berjalan&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Menganalisis alur pengajuan pemesanan klien, pemeriksaan tanggal pelaksanaan, &amp; pengecekan stok alat&lt;br&gt;• Menganalisis alur penugasan kru produksi serta celah race condition pada pemeriksaan jadwal secara paralel&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="402" width="636" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- 6. Analisis Kebutuhan Sistem -->
+        <mxCell id="s6" value="&lt;b&gt;6. Analisis Kebutuhan Sistem&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Merumuskan kebutuhan fungsional, nonfungsional, serta struktur data &amp; tabel database MySQL&lt;br&gt;• Merumuskan aturan validasi kuota tanggal (SisaAlat = StokTotal − Σ Alokasi) &amp; validasi konflik jadwal kru&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="490" width="636" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- 7. Perancangan Sistem -->
+        <mxCell id="s7" value="&lt;b&gt;7. Perancangan Sistem&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Merancang model UML: Use Case Diagram, Activity Diagram, &amp; Sequence Diagram transaksi pemesanan&lt;br&gt;• Merancang skema relasional database MySQL (ERD / Class Diagram) &amp; rancangan antarmuka web (UI/UX)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="582" width="636" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- 8. Implementasi Sistem -->
+        <mxCell id="s8" value="&lt;b&gt;8. Implementasi Sistem&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Pengembangan aplikasi web Next.js &amp; REST API Backend terintegrasi database MySQL InnoDB (Laragon)&lt;br&gt;• Implementasi validasi stok peralatan per tanggal, validasi konflik jadwal penggunaan alat, &amp; alokasi kru&lt;br&gt;• Implementasi Database Transaction (BEGIN, COMMIT, ROLLBACK) &amp; Pessimistic Locking (FOR UPDATE)&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="674" width="636" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- 9. Pengujian Sistem -->
+        <mxCell id="s9" value="&lt;b&gt;9. Pengujian Sistem&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Pengujian fungsional (Black Box Testing), validasi ketersediaan stok peralatan, &amp; konflik jadwal kru&lt;br&gt;• Pengujian skenario transaksi berhasil (COMMIT / HTTP 201) &amp; pembatalan otomatis (ROLLBACK / HTTP 409)&lt;br&gt;• Pengujian concurrent booking (permintaan paralel serentak) &amp; pengujian konsistensi data tabel MySQL&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="780" width="636" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- 10. Analisis Hasil Pengujian -->
+        <mxCell id="s10" value="&lt;b&gt;10. Analisis Hasil Pengujian&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Mengevaluasi hasil pengujian fungsional &amp; memverifikasi keberhasilan pencegahan overbooking (0% bocor)&lt;br&gt;• Mengevaluasi konsistensi database serta akurasi pencatatan riwayat transaksi pada tabel booking_logs&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="886" width="636" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- 11. Decision -->
+        <mxCell id="s11" value="&lt;b&gt;11. Apakah Sistem Telah Memenuhi&lt;br&gt;Kebutuhan &amp; Hasil Pengujian?&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;&quot;&gt;(Bebas Overbooking &amp; Data Konsisten)&lt;/i&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#E8E8E8;strokeColor=#000000;strokeWidth=2;fontFamily=Times New Roman;fontSize=12.5;" vertex="1" parent="1">
+          <mxGeometry x="185" y="976" width="470" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- 12. Kesimpulan dan Saran -->
+        <mxCell id="s12" value="&lt;b&gt;12. Kesimpulan dan Saran&lt;/b&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Menyusun kesimpulan efektivitas Database Transaction, Pessimistic Locking, &amp; validasi konflik jadwal&lt;br&gt;• Menyusun saran pengembangan sistem manajemen produksi event untuk penelitian selanjutnya&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=1.8;fontFamily=Times New Roman;fontSize=11.5;spacingLeft=10;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="102" y="1116" width="636" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- 13. SELESAI -->
+        <mxCell id="s13" value="&lt;b&gt;13. SELESAI&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=#E8E8E8;strokeColor=#000000;strokeWidth=2;fontFamily=Times New Roman;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="335" y="1204" width="170" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- Edges -->
+        <mxCell id="e1" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s5" target="s6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s6" target="s7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s7" target="s8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e8" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s8" target="s9"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e9" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s9" target="s10"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e10" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s10" target="s11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e11" value="&lt;b&gt;YA&lt;/b&gt;" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;" edge="1" parent="1" source="s11" target="s12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e12" style="endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;" edge="1" parent="1" source="s12" target="s13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e-loop6" value="&lt;b&gt;TIDAK&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="s11" target="s6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="1032" />
+              <mxPoint x="860" y="525" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-loop7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="s11" target="s7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="1032" />
+              <mxPoint x="860" y="617" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-loop8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#000000;exitX=1;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="s11" target="s8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="1032" />
+              <mxPoint x="860" y="716" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

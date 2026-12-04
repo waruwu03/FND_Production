@@ -110,7 +110,18 @@ async function runMigrations() {
     "ALTER TABLE events MODIFY COLUMN status ENUM('pending','survey','deal','running','selesai','cancel') NOT NULL DEFAULT 'pending'",
   )
   await addColumn('events', 'reference_images', 'JSON NULL')
+  await addColumn('events', 'start_time', 'VARCHAR(10) NULL')
+  await addColumn('events', 'end_time', 'VARCHAR(10) NULL')
+  await addColumn('events', 'latitude', 'DECIMAL(10,7) NULL')
+  await addColumn('events', 'longitude', 'DECIMAL(10,7) NULL')
+  await addColumn('events', 'venue_area_m2', 'INT NULL')
+  await addColumn('events', 'allocation_notes', 'TEXT NULL')
   await addColumn('events', 'updated_at', 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
+
+  await addColumn('event_equipment', 'source_type', "ENUM('internal','relay','vendor') NOT NULL DEFAULT 'internal'")
+  await addColumn('event_equipment', 'relay_from_event_id', 'INT NULL')
+  await addColumn('event_equipment', 'vendor_qty', 'INT NOT NULL DEFAULT 0')
+  await addColumn('event_equipment', 'allocation_note', 'VARCHAR(255) NULL')
 
   await addColumn('payments', 'updated_at', 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP')
 

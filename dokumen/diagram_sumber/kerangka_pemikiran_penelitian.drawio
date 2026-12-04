@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="FND_Production Kerangka Pemikiran Revisi" version="24.7.17">
+  <diagram name="Gambar 2.1 Kerangka Pemikiran Penelitian" id="kerangka-pemikiran-revisi">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="830" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- 1. MASALAH -->
+        <mxCell id="box_masalah" value="&lt;b&gt;MASALAH&lt;/b&gt;&lt;br&gt;Pemeriksaan ketersediaan berbasis tanggal dan penyimpanan alokasi&lt;br&gt;tanpa penguncian baris eksklusif (celah &lt;i&gt;TOCTOU&lt;/i&gt;) sehingga&lt;br&gt;permintaan bersamaan menimbulkan &lt;i&gt;race condition&lt;/i&gt; dan &lt;i&gt;overbooking&lt;/i&gt;" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=15;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=16;spacingRight=16;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="740" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- 2. SOLUSI -->
+        <mxCell id="box_solusi" value="&lt;b&gt;SOLUSI&lt;/b&gt;&lt;br&gt;Validasi ketersediaan peralatan dan jadwal kru berbasis tanggal&lt;br&gt;pada siklus pemesanan (buat, ubah, batal) di sistem manajemen&lt;br&gt;produksi &lt;i&gt;event&lt;/i&gt; berbasis web beserta pencatatan log audit (&lt;i&gt;booking_logs&lt;/i&gt;)" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=15;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=16;spacingRight=16;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="194" width="740" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- 3. ALGORITMA -->
+        <mxCell id="box_algoritma" value="&lt;b&gt;ALGORITMA&lt;/b&gt;&lt;br&gt;Pengurutan ID sumber daya menaik (&lt;i&gt;sorted IDs ascending&lt;/i&gt;) diikuti&lt;br&gt;&lt;i&gt;pessimistic locking&lt;/i&gt; (&lt;i&gt;SELECT ... FOR UPDATE&lt;/i&gt;) di dalam&lt;br&gt;&lt;i&gt;database transaction&lt;/i&gt; (&lt;i&gt;BEGIN&lt;/i&gt;, &lt;i&gt;COMMIT&lt;/i&gt; / &lt;i&gt;ROLLBACK&lt;/i&gt;)" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=15;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=16;spacingRight=16;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="358" width="740" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- 4. PENGUJIAN -->
+        <mxCell id="box_pengujian" value="&lt;b&gt;PENGUJIAN&lt;/b&gt;&lt;br&gt;Uji konkurensi: transaksi tanpa penguncian baris (Varian A)&lt;br&gt;versus transaksi dengan &lt;i&gt;pessimistic locking&lt;/i&gt; (Varian B)&lt;br&gt;pada skenario beban paralel (&lt;i&gt;N&lt;/i&gt; = 2 hingga 100 permintaan)" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=15;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=16;spacingRight=16;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="522" width="740" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- 5. HASIL YANG DIHARAPKAN -->
+        <mxCell id="box_hasil" value="&lt;b&gt;HASIL YANG DIHARAPKAN&lt;/b&gt;&lt;br&gt;Tidak ada kejadian &lt;i&gt;overbooking&lt;/i&gt; (0%) dan &lt;i&gt;deadlock&lt;/i&gt; (0);&lt;br&gt;waktu respons dan &lt;i&gt;throughput&lt;/i&gt; terukur&lt;br&gt;serta batas penerapan diketahui" style="rounded=1;absoluteArcSize=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#F2F2F2;strokeColor=#000000;strokeWidth=1.5;fontFamily=Times New Roman;fontSize=15;fontColor=#000000;align=center;verticalAlign=middle;spacingLeft=16;spacingRight=16;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="686" width="740" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- Panah Hubungan -->
+        <mxCell id="edge_1_2" value="dipecahkan oleh" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Times New Roman;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;labelBackgroundColor=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_masalah" target="box_solusi">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_2_3" value="diperkuat dengan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Times New Roman;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;labelBackgroundColor=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_solusi" target="box_algoritma">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_3_4" value="diuji melalui" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Times New Roman;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;labelBackgroundColor=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_algoritma" target="box_pengujian">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="edge_4_5" value="menghasilkan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.5;endArrow=classic;endFill=1;fontFamily=Times New Roman;fontSize=14;fontColor=#000000;align=left;verticalAlign=middle;labelBackgroundColor=none;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="box_pengujian" target="box_hasil">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="12" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

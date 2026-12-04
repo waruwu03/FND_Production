@@ -1,0 +1,129 @@
+<mxfile host="app.diagrams.net" agent="FND_Production">
+  <diagram id="flowchart-algoritma-revisi" name="Gambar 3.6 Flowchart Algoritma">
+    <mxGraphModel dx="2275" dy="1513" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1400" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontStyle=1;fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Mulai" vertex="1">
+          <mxGeometry height="70.36" width="155.29" x="218.24" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;html=1;fixedSize=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Input Event: event_date, start_time, end_time,&lt;br&gt;location, venue_area_m2, equipment[], crew[], allowSmartFallback" vertex="1">
+          <mxGeometry height="86" width="491.76" x="50" y="131.64" as="geometry" />
+        </mxCell>
+        <mxCell id="d_valid" parent="1" style="rhombus;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Input Valid?" vertex="1">
+          <mxGeometry height="101.64" width="181.18" x="205.29" y="248.9" as="geometry" />
+        </mxCell>
+        <mxCell id="err400" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Kembalikan HTTP 400&lt;br&gt;(Validasi Gagal)" vertex="1">
+          <mxGeometry height="78.18" width="207.06" x="515.88" y="259.86" as="geometry" />
+        </mxCell>
+        <mxCell id="tx" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontStyle=1;fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="SET ISOLATION LEVEL READ COMMITTED&lt;br&gt;BEGIN TRANSACTION + Sort IDs Ascending&lt;br&gt;SELECT ... FROM equipment/crew FOR UPDATE" vertex="1">
+          <mxGeometry height="101.64" width="465.88" x="62.94" y="389.64" as="geometry" />
+        </mxCell>
+        <mxCell id="calc" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Hitung sisa(a, t) = total_stock - SUM(q_aktif pada event_date)" vertex="1">
+          <mxGeometry height="70.36" width="465.88" x="62.94" y="530.36" as="geometry" />
+        </mxCell>
+        <mxCell id="d_stok" parent="1" style="rhombus;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="sisa(a, t) ≥ q_minta?" vertex="1">
+          <mxGeometry height="117.28" width="220" x="185.88" y="639.82" as="geometry" />
+        </mxCell>
+        <mxCell id="d_fb" parent="1" style="rhombus;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="allowSmartFallback&lt;br&gt;= true?" vertex="1">
+          <mxGeometry height="117.28" width="220" x="541.76" y="639.82" as="geometry" />
+        </mxCell>
+        <mxCell id="rb409" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="ROLLBACK + Catat booking_logs (conflict)&lt;br&gt;Kembalikan HTTP 409" vertex="1">
+          <mxGeometry height="86" width="297.65" x="852.35" y="655.46" as="geometry" />
+        </mxCell>
+        <mxCell id="eval_smart" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="evaluateItemAllocation():&lt;br&gt;Hitung Jarak Haversine + Waktu Bongkar/Kirim/Pasang" vertex="1">
+          <mxGeometry height="86" width="362.35" x="470.59" y="811.82" as="geometry" />
+        </mxCell>
+        <mxCell id="d_relay" parent="1" style="rhombus;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Jarak ≤ 15 km &amp;amp;&lt;br&gt;Jeda Waktu Cukup?" vertex="1">
+          <mxGeometry height="125.1" width="232.94" x="535.29" y="936.9" as="geometry" />
+        </mxCell>
+        <mxCell id="set_relay" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Set source_type = &#39;relay&#39;&lt;br&gt;(Estafet dari Event Sebelumnya)" vertex="1">
+          <mxGeometry height="78.18" width="258.82" x="360.58" y="1116.72" as="geometry" />
+        </mxCell>
+        <mxCell id="set_vendor" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Set source_type = &#39;vendor&#39;&lt;br&gt;(Catat vendor_qty Pinjam Vendor)" vertex="1">
+          <mxGeometry height="78.18" width="271.76" x="697.06" y="1116.72" as="geometry" />
+        </mxCell>
+        <mxCell id="d_crew" parent="1" style="rhombus;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Kru Tersedia di&lt;br&gt;Tanggal Sama?" vertex="1">
+          <mxGeometry height="117.28" width="220" x="185.88" y="1241.82" as="geometry" />
+        </mxCell>
+        <mxCell id="insert_db" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="INSERT events, event_equipment, event_crew&lt;br&gt;UPDATE available_stock (internalQty) &amp;amp; crew status" vertex="1">
+          <mxGeometry height="86" width="465.88" x="62.94" y="1413.82" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" parent="1" style="rounded=1;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontStyle=1;fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="COMMIT TRANSACTION + Catat booking_logs (success)&lt;br&gt;Kembalikan HTTP 201 Created" vertex="1">
+          <mxGeometry height="86" width="465.88" x="62.94" y="1546.72" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;html=1;fillColor=light-dark(#DCFCE7,#FFFFFF);strokeColor=light-dark(#000000,#000000);fontStyle=1;fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontSize=18;whiteSpace=wrap;strokeWidth=3;" value="Selesai" vertex="1">
+          <mxGeometry height="70.36" width="155.29" x="218.24" y="1679.64" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="d_valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="d_valid" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="err400" value="Tidak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="d_valid" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="tx" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="tx" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="calc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="calc" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="d_stok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="d_stok" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="d_crew" value="&lt;span style=&quot;&quot;&gt;Ya (Internal)&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="1" source="d_stok" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="d_fb" value="&lt;span style=&quot;&quot;&gt;Tidak&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="d_fb" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(transparent,#FFFFFF);strokeWidth=3;" target="rb409" value="&lt;span style=&quot;&quot;&gt;Tidak&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="d_fb" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="eval_smart" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="eval_smart" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="d_relay">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="d_relay" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="set_relay" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="d_relay" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="set_vendor" value="Tidak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" edge="1" parent="1" source="set_relay" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="d_crew">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" edge="1" parent="1" source="set_vendor" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeWidth=3;" target="d_crew">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="832.94" y="1234" />
+              <mxPoint x="295.88" y="1234" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f16" edge="1" parent="1" source="d_crew" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="rb409" value="Tidak">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1001.18" y="1299.68" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f17" edge="1" parent="1" source="d_crew" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);strokeWidth=3;" target="insert_db" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f18" edge="1" parent="1" source="insert_db" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f19" edge="1" parent="1" source="commit" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=18;strokeWidth=3;" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

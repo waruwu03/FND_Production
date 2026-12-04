@@ -11,13 +11,15 @@ import {
   uploadEventDocumentation,
   getCheckInStatus,
   checkInEvent,
-  checkOutEvent
+  checkOutEvent,
+  getBookingLogs,
+  simulateConcurrency,
+  analyzeAllocation
 } from '../controllers/eventsController.js'
 import { validate } from '../middlewares/validate.js'
 import { eventSchema, updateEventSchema, statusSchema } from '../utils/schemas.js'
 import { imageUpload } from '../middlewares/upload.js'
 import { pool } from '../config/db.js'
-import { createEventWithoutLocking } from '../utils/bookingNoLock.js'
 
 const router = express.Router()
 
@@ -26,6 +28,7 @@ router.use(authenticate)
 // ── Endpoint pembanding penelitian TA (Varian A, tanpa penguncian) ──
 // Hanya aktif jika BENCHMARK_MODE=true. JANGAN aktifkan di produksi.
 if (process.env.BENCHMARK_MODE === 'true') {
+  const { createEventWithoutLocking } = await import('../utils/bookingNoLock.js')
   router.post('/benchmark/no-lock', authorize('admin'), async (req, res) => {
     const { name, type, eventDate, location } = req.body
     if (!name || !type || !eventDate || !location) {
@@ -41,6 +44,9 @@ if (process.env.BENCHMARK_MODE === 'true') {
   })
   console.warn('⚠️  BENCHMARK_MODE aktif: endpoint /api/events/benchmark/no-lock tersedia')
 }
+router.get('/booking-logs', authorize('admin'), getBookingLogs)
+router.post('/simulate-concurrency', authorize('admin'), simulateConcurrency)
+router.post('/analyze-allocation', authorize('admin', 'client'), analyzeAllocation)
 router.get('/assigned', authorize('crew'), getAssignedEvents)
 router.get('/:id/checkin', authorize('crew'), getCheckInStatus)
 router.post('/:id/checkin', authorize('crew'), checkInEvent)

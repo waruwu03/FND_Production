@@ -1,0 +1,88 @@
+<mxfile host="app.diagrams.net" agent="FND_Production">
+  <diagram id="simulasi-concurrent-booking-revisi" name="Gambar 3.8 Simulasi Concurrent Booking">
+    <mxGraphModel dx="1319" dy="877" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="980" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="init" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="&lt;span&gt;Kondisi Awal Uji Konkurensi (Promise.all)&lt;/span&gt;&lt;br&gt;Alat: &lt;i&gt;Moving Head Beam 230&lt;/i&gt; (S_total = 5 unit pada tanggal yang sama)&lt;br&gt;2 Permintaan Paralel Masuk Bersamaan: &lt;span&gt;Transaksi A (minta 3 unit)&lt;/span&gt; &amp;amp; &lt;span&gt;Transaksi B (minta 4 unit)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="75" width="720" x="250" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ta_head" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontStyle=1;fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;" value="JALUR TRANSAKSI A (Minta 3 Unit)" vertex="1">
+          <mxGeometry height="40" width="330" x="120" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="ta1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="SET ISOLATION LEVEL READ COMMITTED&lt;br&gt;BEGIN TRANSACTION + Sort IDs&lt;br&gt;SELECT ... FOR UPDATE (Akuisisi X-Lock)" vertex="1">
+          <mxGeometry height="65" width="330" x="120" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ta2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="Hitung Sisa Stok Tanggal Target:&lt;br&gt;sisa = 5 - 0 = 5 unit (≥ 3 unit diminta)" vertex="1">
+          <mxGeometry height="55" width="330" x="120" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="ta3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="INSERT event + event_equipment (3 unit)&lt;br&gt;UPDATE available_stock" vertex="1">
+          <mxGeometry height="55" width="330" x="120" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="ta4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="&lt;span&gt;COMMIT TRANSACTION + Lepas X-Lock&lt;/span&gt;&lt;br&gt;Catat booking_logs (success) -&amp;gt; &lt;span&gt;HTTP 201 Created&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="330" x="120" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_head" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontStyle=1;fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;" value="JALUR TRANSAKSI B (Minta 4 Unit)" vertex="1">
+          <mxGeometry height="40" width="370" x="680" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="tb1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="SET ISOLATION LEVEL READ COMMITTED&lt;br&gt;BEGIN TRANSACTION + Sort IDs&lt;br&gt;Eksekusi SELECT ... FOR UPDATE" vertex="1">
+          <mxGeometry height="65" width="370" x="680" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_wait" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="&lt;span&gt;BLOCKED / WAIT&lt;/span&gt;&lt;br&gt;Menunggu X-Lock Dilepas oleh Transaksi A&lt;br&gt;&lt;i&gt;(Mencegah Read-Modify-Write Race Condition)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="65" width="370" x="680" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="tb2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="Akuisisi X-Lock &amp;amp; Baca Commit Terbaru:&lt;br&gt;sisa = 5 - 3 = 2 unit (&amp;lt; 4 unit diminta — Kurang 2 Unit)" vertex="1">
+          <mxGeometry height="60" width="370" x="680" y="495" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_dec" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontStyle=1;fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;" value="Mode Solusi Cerdas&lt;br&gt;(allowSmartFallback)?" vertex="1">
+          <mxGeometry height="90" width="190" x="770" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_strict" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="&lt;span&gt;Mode Ketat (Uji S1–S7):&lt;/span&gt;&lt;br&gt;ROLLBACK + Catat booking_logs (conflict)&lt;br&gt;Kembalikan &lt;span&gt;HTTP 409 Conflict&lt;/span&gt; (0% Overbooking)" vertex="1">
+          <mxGeometry height="75" width="290" x="510" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="tb_smart" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#F8FAFC,#FFFFFF);strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontSize=13;" value="&lt;span&gt;Mode Solusi Cerdas (Uji S8–S9):&lt;/span&gt;&lt;br&gt;2 unit Internal + 2 unit &lt;i&gt;Estafet&lt;/i&gt; (Haversine ≤ 15 km)&lt;br&gt;atau &lt;i&gt;Pinjam Vendor&lt;/i&gt; (vendor_qty = 2) -&amp;gt; &lt;span&gt;COMMIT (HTTP 201)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="75" width="330" x="850" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="e0a" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="ta_head">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e0b" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="tb_head">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea1" edge="1" parent="1" source="ta_head" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="ta1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea2" edge="1" parent="1" source="ta1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="ta2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea3" edge="1" parent="1" source="ta2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="ta3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ea4" edge="1" parent="1" source="ta3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="ta4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb1" edge="1" parent="1" source="tb_head" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="tb1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb2" edge="1" parent="1" source="tb1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="tb_wait">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb3" edge="1" parent="1" source="tb_wait" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="tb2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_unlock" edge="1" parent="1" source="ta4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;dashed=1;strokeColor=light-dark(#374151,#000000);fontColor=light-dark(#000000,#000000);fontStyle=1;fontFamily=Times New Roman;fontSize=13;labelBackgroundColor=light-dark(#FFFFFF,#FBFBFB);" target="tb2" value="Kunci Dilepas setelah A COMMIT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb4" edge="1" parent="1" source="tb2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;" target="tb_dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb5" edge="1" parent="1" source="tb_dec" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);" target="tb_strict" value="Tidak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eb6" edge="1" parent="1" source="tb_dec" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);strokeColor=light-dark(#374151,#000000);fontFamily=Times New Roman;fontStyle=1;fontSize=13;labelBackgroundColor=light-dark(#FFFFFF,#FFFFFF);" target="tb_smart" value="Ya">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

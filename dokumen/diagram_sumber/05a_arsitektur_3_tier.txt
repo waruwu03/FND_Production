@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph TIER1 ["1. Presentation Layer (Client Tier)"]
+        direction TB
+        WEB["💻 Portal Web Admin & Klien\nNext.js 16.2 (React 19, TypeScript)\nPort: 3000\n- Form Booking (/admin/events/new)\n- Kalender & Dashboard (LUA-01..04)\n- Sonner Toast Alert HTTP 409"]
+        MOB["📱 Aplikasi Mobile Kru & Klien\nReact Native (Expo SDK 52)\n- Jadwal Penugasan Kru\n- Check-in/Check-out Geolocation"]
+    end
+
+    subgraph TIER2 ["2. Application / Business Logic Layer (Server Tier)"]
+        direction TB
+        API["⚙️ REST API Gateway & Middleware\nExpress.js 4.18 (Node.js v24.14 — Port: 4000)\n- JWT Auth Middleware (auth.js)\n- Zod Payload Validator (schemas.js)\n- Rate Limiter & Helmet Security"]
+        CTRL["🧭 Route Controllers\n- eventsController.js\n- equipmentController.js & crewController.js\n- paymentsController.js & reportsController.js"]
+        TX_MOD["🔒 Concurrency & Transaction Manager\n- Varian B (Produksi): bookingTransaction.js\n  (createEventWithLocking & updateEventWithLocking)\n- Varian A (Baseline Uji): bookingNoLock.js"]
+        POOL["🔌 MySQL2 Promise Connection Pool\n(db.js — connectionLimit: 10..20)"]
+
+        API --> CTRL --> TX_MOD --> POOL
+    end
+
+    subgraph TIER3 ["3. Data Storage & Locking Layer (Database Tier)"]
+        direction TB
+        MYSQL[("🗄️ MySQL 8.4.3 Community Server\nStorage Engine: InnoDB (Port: 3306)\nIsolation: REPEATABLE READ\n- Row-Level Exclusive Lock (X-Lock)\n- Indeks Komposit (event_date, status)\n- Tabel Master, Transaksi & booking_logs")]
+    end
+
+    WEB <-- "HTTP/JSON REST API\n(POST /api/events\nHTTP 201 / HTTP 409)" --> API
+    MOB <-- "HTTP/JSON REST API\n(Bearer JWT)" --> API
+    POOL <-- "TCP/IP MySQL Protocol\nBEGIN / SELECT FOR UPDATE /\nCOMMIT / ROLLBACK" --> MYSQL
+
+    classDef tier1Style fill:#eff6ff,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a;
+    classDef tier2Style fill:#fefce8,stroke:#b45309,stroke-width:2px,color:#78350f;
+    classDef tier3Style fill:#f0fdf4,stroke:#15803d,stroke-width:2px,color:#14532d;
+    class WEB,MOB tier1Style;
+    class API,CTRL,TX_MOD,POOL tier2Style;
+    class MYSQL tier3Style;
+

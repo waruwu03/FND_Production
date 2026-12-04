@@ -6,6 +6,7 @@ import {
   ACCESS_TOKEN_MAX_AGE_SECONDS,
   REFRESH_TOKEN_MAX_AGE_SECONDS,
   findActiveRefreshToken,
+  hashToken,
   issueTokenPair,
   publicUser,
   revokeRefreshToken,
@@ -90,29 +91,65 @@ export async function login(req, res) {
   }
 }
 
+// Cache hasil rotasi refresh token selama masa tenggang singkat.
+// Tujuannya: jika beberapa request paralel membawa refresh token yang sama
+// (mis. beberapa fetch bersamaan saat access token kedaluwarsa), semuanya
+// menerima pasangan token baru yang sama, bukan 401 karena token sudah dicabut.
+const REFRESH_ROTATION_GRACE_MS = 30 * 1000
+const refreshRotationCache = new Map()
+
+function pruneRefreshRotationCache(now) {
+  for (const [key, entry] of refreshRotationCache) {
+    if (entry.expiresAt <= now) refreshRotationCache.delete(key)
+  }
+}
+
 export async function refresh(req, res) {
   const refreshToken = req.body?.refreshToken || readCookie(req, 'refresh_token')
   if (!refreshToken) {
     return res.status(401).json({ success: false, error: 'Refresh token is required' })
   }
 
-  let activeSession
   try {
     verifyRefreshToken(refreshToken)
-    activeSession = await findActiveRefreshToken(refreshToken)
-    if (!activeSession) {
-      return res.status(401).json({ success: false, error: 'Refresh token is invalid or expired' })
-    }
   } catch (error) {
     return res.status(401).json({ success: false, error: 'Refresh token is invalid or expired' })
   }
 
-  try {
-    const user = publicUser(activeSession)
-    await revokeRefreshToken(refreshToken)
-    const tokens = await issueTokenPair(user, req)
+  const now = Date.now()
+  pruneRefreshRotationCache(now)
 
-    res.json({ success: true, data: tokenResponse(user, tokens) })
+  const cacheKey = hashToken(refreshToken)
+  let entry = refreshRotationCache.get(cacheKey)
+
+  if (!entry) {
+    const promise = (async () => {
+      const activeSession = await findActiveRefreshToken(refreshToken)
+      if (!activeSession) return null
+
+      const user = publicUser(activeSession)
+      await revokeRefreshToken(refreshToken)
+      const tokens = await issueTokenPair(user, req)
+      return tokenResponse(user, tokens)
+    })()
+
+    entry = { promise, expiresAt: now + REFRESH_ROTATION_GRACE_MS }
+    refreshRotationCache.set(cacheKey, entry)
+
+    // Jangan cache kegagalan agar percobaan berikutnya dievaluasi ulang
+    promise
+      .then((result) => {
+        if (!result) refreshRotationCache.delete(cacheKey)
+      })
+      .catch(() => refreshRotationCache.delete(cacheKey))
+  }
+
+  try {
+    const data = await entry.promise
+    if (!data) {
+      return res.status(401).json({ success: false, error: 'Refresh token is invalid or expired' })
+    }
+    res.json({ success: true, data })
   } catch (error) {
     console.error('Refresh token rotation failed:', error)
     return res.status(500).json({ success: false, error: 'Failed to refresh session' })

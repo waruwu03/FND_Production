@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="780" viewBox="0 0 1660 780" style="font-family: 'Segoe UI', Arial, sans-serif; background: #FFFFFF;">
+  <rect x="0" y="0" width="1660" height="780" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrD" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#000"/></marker>
+    <marker id="arrDrev" markerWidth="10" markerHeight="10" refX="2" refY="3.5" orient="auto"><polygon points="9 0, 0 3.5, 9 7" fill="#000"/></marker>
+  </defs>
+
+  <text x="830" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#000">DIAGRAM DEPLOYMENT SISTEM &amp; LINGKUNGAN VERIFIKASI — FND PRODUCTION</text>
+  <text x="830" y="60" text-anchor="middle" font-size="13.5" fill="#444">Topologi Eksekusi Aktual Pengujian Lokal Terkendali (Windows 11 + Laragon + MySQL 8.4.3 InnoDB) serta Target Node Server Operasional</text>
+
+  <!-- Node 1: Client & Test Runner -->
+  <polygon points="40,120 65,98 440,98 440,700 415,722 40,722" fill="#F8FAFC" stroke="#000" stroke-width="2"/>
+  <rect x="40" y="120" width="375" height="602" fill="#F8FAFC" stroke="#000" stroke-width="2"/>
+  <line x1="415" y1="120" x2="440" y2="98" stroke="#000" stroke-width="2"/>
+  <text x="227" y="152" text-anchor="middle" font-size="13" font-style="italic" fill="#333">&lt;&lt;device&gt;&gt;</text>
+  <text x="227" y="176" text-anchor="middle" font-size="15.5" font-weight="700" fill="#000">Client Workstation &amp; Test Runner</text>
+  <line x1="60" y1="194" x2="395" y2="194" stroke="#CBD5E1"/>
+
+  <rect x="65" y="218" width="325" height="145" rx="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+  <text x="227" y="246" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">&lt;&lt;artifact&gt;&gt; Browser Pengguna (Chromium)</text>
+  <text x="82" y="274" font-size="12" fill="#111">• Akses Portal Admin (localhost:3000)</text>
+  <text x="82" y="298" font-size="12" fill="#111">• Pengujian Fungsional Black-Box &amp; UAT</text>
+  <text x="82" y="322" font-size="12" fill="#111">• Klien Next.js + Notifikasi Sonner Toast</text>
+
+  <rect x="65" y="388" width="325" height="150" rx="6" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+  <text x="227" y="416" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">&lt;&lt;artifact&gt;&gt; Node.js Benchmark Suite</text>
+  <text x="82" y="444" font-size="12" fill="#111">• test-concurrency.js &amp; benchmark-locking.js</text>
+  <text x="82" y="468" font-size="12" fill="#111">• Eksekutor Simultan Promise.all() (N = 2..100)</text>
+  <text x="82" y="492" font-size="12" fill="#111">• Keluaran: benchmark-result.csv</text>
+
+  <rect x="65" y="562" width="325" height="130" rx="6" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+  <text x="227" y="590" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">&lt;&lt;device&gt;&gt; Aplikasi Mobile (Expo SDK 52)</text>
+  <text x="82" y="618" font-size="12" fill="#111">• Antarmuka Klien &amp; Kru Lapangan</text>
+  <text x="82" y="642" font-size="12" fill="#111">• Request REST API dengan Bearer JWT</text>
+
+  <!-- Node 2: Application Server Node -->
+  <polygon points="560,120 585,98 1105,98 1105,700 1080,722 560,722" fill="#FFFBEB" stroke="#000" stroke-width="2"/>
+  <rect x="560" y="120" width="520" height="602" fill="#FFFBEB" stroke="#000" stroke-width="2"/>
+  <line x1="1080" y1="120" x2="1105" y2="98" stroke="#000" stroke-width="2"/>
+  <text x="820" y="152" text-anchor="middle" font-size="13" font-style="italic" fill="#333">&lt;&lt;execution environment&gt;&gt;</text>
+  <text x="820" y="176" text-anchor="middle" font-size="15.5" font-weight="700" fill="#000">Application Server Host (Windows 11 / Ubuntu Target)</text>
+  <text x="820" y="198" text-anchor="middle" font-size="12" fill="#444">Node.js v24.14.0 LTS (Host Uji Lokal &amp; Konfigurasi Rilis Server)</text>
+  <line x1="580" y1="212" x2="1060" y2="212" stroke="#FDE68A"/>
+
+  <rect x="595" y="232" width="450" height="150" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8"/>
+  <text x="820" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">&lt;&lt;service&gt;&gt; Frontend Server: Next.js 16 (Port 3000)</text>
+  <text x="615" y="288" font-size="12" fill="#111">• App Router SSR/CSR: app/admin/events/new/page.tsx</text>
+  <text x="615" y="312" font-size="12" fill="#111">• Dashboard Operasional &amp; Reports (LUA-01..LUA-08)</text>
+  <text x="615" y="336" font-size="12" fill="#111">• Proxy / Klien API menuju Express Backend Port 4000</text>
+
+  <rect x="595" y="405" width="450" height="285" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+  <text x="820" y="435" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">&lt;&lt;service&gt;&gt; Backend REST API: Express.js ^4.18.4 (Port 4000)</text>
+  <text x="615" y="466" font-size="12" fill="#111">• Middleware: JWT authenticate &amp; authorize, Zod, Helmet &amp; CORS</text>
+  <text x="615" y="490" font-size="12" fill="#111">• Router: /api/events, /api/equipment, /api/crew, /api/reports</text>
+  <text x="615" y="514" font-size="12" font-weight="700" fill="#111">• Modul Transaksi: bookingTransaction.js (Varian B / FOR UPDATE)</text>
+  <text x="615" y="538" font-size="12" fill="#111">• Modul Baseline Uji: bookingNoLock.js (BENCHMARK_MODE=true)</text>
+  <text x="615" y="562" font-size="12" fill="#111">• Driver Pool: mysql2/promise ^3.6.0 (connectionLimit: 10)</text>
+  <rect x="615" y="582" width="410" height="82" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="820" y="606" text-anchor="middle" font-size="12" font-weight="700" fill="#78350F">Keterangan Lingkungan Uji Aktual vs Rilis Operasional:</text>
+  <text x="820" y="626" text-anchor="middle" font-size="11.5" fill="#78350F">Pengujian empiris N=2..100 dieksekusi di localhost (Windows 11 + Laragon 6.0);</text>
+  <text x="820" y="646" text-anchor="middle" font-size="11.5" fill="#78350F">arsitektur siap dijalankan dengan PM2 / Reverse Proxy pada Linux Server.</text>
+
+  <!-- Node 3: Database Node -->
+  <polygon points="1220,120 1245,98 1620,98 1620,700 1595,722 1220,722" fill="#F0FDF4" stroke="#000" stroke-width="2"/>
+  <rect x="1220" y="120" width="375" height="602" fill="#F0FDF4" stroke="#000" stroke-width="2"/>
+  <line x1="1595" y1="120" x2="1620" y2="98" stroke="#000" stroke-width="2"/>
+  <text x="1407" y="152" text-anchor="middle" font-size="13" font-style="italic" fill="#333">&lt;&lt;database node&gt;&gt;</text>
+  <text x="1407" y="176" text-anchor="middle" font-size="15.5" font-weight="700" fill="#000">Database Server (Laragon / MySQL)</text>
+  <text x="1407" y="198" text-anchor="middle" font-size="12" fill="#444">Single Instance • TCP Port 3306</text>
+  <line x1="1240" y1="212" x2="1575" y2="212" stroke="#BBF7D0"/>
+
+  <rect x="1245" y="235" width="325" height="455" rx="6" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+  <text x="1407" y="266" text-anchor="middle" font-size="14" font-weight="700" fill="#14532D">&lt;&lt;DBMS&gt;&gt; MySQL 8.4.3 InnoDB</text>
+  <text x="1265" y="298" font-size="12" fill="#111">• Skema: event_lighting (11 Tabel)</text>
+  <text x="1265" y="322" font-size="12" fill="#111">• Isolasi: REPEATABLE READ</text>
+  <text x="1265" y="346" font-size="12" fill="#111">• Lock Wait Timeout: 50 detik</text>
+  <line x1="1265" y1="364" x2="1550" y2="364" stroke="#E2E8F0"/>
+  <text x="1265" y="392" font-size="12" font-weight="700" fill="#14532D">Tabel Target Locking &amp; Transaksi:</text>
+  <text x="1265" y="416" font-size="12" fill="#111">- equipment (X-Lock Baris Alat)</text>
+  <text x="1265" y="438" font-size="12" fill="#111">- crew (X-Lock Baris Kru)</text>
+  <text x="1265" y="460" font-size="12" fill="#111">- events &amp; event_equipment</text>
+  <text x="1265" y="482" font-size="12" fill="#111">- event_crew &amp; booking_logs</text>
+  <line x1="1265" y1="504" x2="1550" y2="504" stroke="#E2E8F0"/>
+  <text x="1265" y="532" font-size="12" font-weight="700" fill="#14532D">Inspeksi Metrik Eksekusi:</text>
+  <text x="1265" y="556" font-size="12" fill="#111">- Innodb_row_lock_waits</text>
+  <text x="1265" y="578" font-size="12" fill="#111">- Innodb_deadlocks (= 0)</text>
+  <text x="1265" y="600" font-size="12" fill="#111">- SHOW TABLE STATUS</text>
+
+  <!-- Communication Links -->
+  <line x1="415" y1="290" x2="595" y2="290" stroke="#000" stroke-width="1.8" marker-start="url(#arrDrev)" marker-end="url(#arrD)"/>
+  <rect x="448" y="264" width="102" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="499" y="279" text-anchor="middle" font-size="11.5" font-weight="700">HTTP :3000</text>
+
+  <line x1="415" y1="470" x2="595" y2="470" stroke="#000" stroke-width="1.8" marker-start="url(#arrDrev)" marker-end="url(#arrD)"/>
+  <rect x="442" y="442" width="114" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="499" y="457" text-anchor="middle" font-size="11.5" font-weight="700">REST API :4000</text>
+
+  <line x1="415" y1="620" x2="595" y2="535" stroke="#000" stroke-width="1.5" stroke-dasharray="5,3" marker-start="url(#arrDrev)" marker-end="url(#arrD)"/>
+
+  <line x1="1045" y1="500" x2="1245" y2="500" stroke="#000" stroke-width="2" marker-start="url(#arrDrev)" marker-end="url(#arrD)"/>
+  <rect x="1098" y="470" width="104" height="20" rx="3" fill="#FFFFFF"/>
+  <text x="1150" y="485" text-anchor="middle" font-size="11.5" font-weight="700">TCP / MySQL2</text>
+  <rect x="1098" y="505" width="104" height="19" rx="3" fill="#FFFFFF"/>
+  <text x="1150" y="519" text-anchor="middle" font-size="11">:3306 (ACID TX)</text>
+</svg>

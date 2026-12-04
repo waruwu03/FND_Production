@@ -209,25 +209,52 @@ export const BookingScreen = ({ route, navigation }: any) => {
     return unsubscribe;
   }, [navigation]);
 
-  useEffect(() => {
-    const fetchServices = async () => {
-      try {
-        const response = await api.get('/equipment');
-        const nextServices = buildServicesFromEquipment(response.data?.data || []);
-        setServices(nextServices);
+  const fetchServices = async (dateStr?: string) => {
+    try {
+      const query = dateStr ? `?date=${encodeURIComponent(dateStr)}` : '';
+      const response = await api.get(`/equipment${query}`);
+      const nextServices = buildServicesFromEquipment(response.data?.data || []);
+      setServices(nextServices);
+      if (!dateStr) {
         const routeService = route?.params?.selectedService as ServiceItem | undefined;
         const initial = routeService || nextServices[0];
-        if (initial) setSelected({ [initial.id]: { service: initial, qty: 1 } });
-      } catch {
+        if (initial && Number(initial.available ?? initial.stock ?? 5) > 0) {
+          setSelected({ [initial.id]: { service: initial, qty: 1 } });
+        }
+      } else {
+        // Sinkronisasikan sisa stok berbasis tanggal pada item yang sedang dipilih
+        setSelected((prev) => {
+          const updated: Record<string, { service: ServiceItem; qty: number }> = {};
+          for (const [key, entry] of Object.entries(prev)) {
+            const fresh = nextServices.find((s) => s.id === key) || entry.service;
+            const maxAvail = Number(fresh.available ?? fresh.stock ?? 5);
+            if (maxAvail > 0) {
+              updated[key] = { service: fresh, qty: Math.min(entry.qty, maxAvail) };
+            }
+          }
+          return updated;
+        });
+      }
+    } catch {
+      if (!dateStr) {
         const fallback = buildServicesFromEquipment([]);
         setServices(fallback);
         setSelected({ [fallback[0].id]: { service: fallback[0], qty: 1 } });
-      } finally {
-        setLoadingServices(false);
       }
-    };
+    } finally {
+      setLoadingServices(false);
+    }
+  };
+
+  useEffect(() => {
     fetchServices();
   }, []);
+
+  useEffect(() => {
+    if (formData.eventDate) {
+      fetchServices(formData.eventDate);
+    }
+  }, [formData.eventDate]);
 
   useEffect(() => {
     const routeService = route?.params?.selectedService as ServiceItem | undefined;
@@ -244,9 +271,18 @@ export const BookingScreen = ({ route, navigation }: any) => {
   const totalAmount = Math.max(subtotal - discount, 0);
 
   const updateQty = (service: ServiceItem, delta: number) => {
+    const maxAvail = Number(service.available ?? 99);
+    const current = selected[service.id]?.qty || 0;
+    if (delta > 0 && current + delta > maxAvail) {
+      Alert.alert(
+        'Batas Ketersediaan Stok',
+        `Sisa ketersediaan "${service.name}"${formData.eventDate ? ` pada tanggal ${formData.eventDate}` : ''} adalah ${maxAvail} unit.`
+      );
+      return;
+    }
     setSelected((prev) => {
-      const current = prev[service.id]?.qty || 0;
-      const nextQty = Math.max(0, current + delta);
+      const cur = prev[service.id]?.qty || 0;
+      const nextQty = Math.max(0, Math.min(cur + delta, maxAvail));
       const next = { ...prev };
       if (nextQty === 0) delete next[service.id];
       else next[service.id] = { service, qty: nextQty };
@@ -326,7 +362,17 @@ export const BookingScreen = ({ route, navigation }: any) => {
       reset(emptyForm);
       setReferences([]);
     } catch (error: any) {
-      Alert.alert('Booking Gagal', error.response?.data?.error || error.message || 'Terjadi kesalahan');
+      const errType = error.response?.data?.type;
+      const errMsg = error.response?.data?.error || error.message || 'Terjadi kesalahan';
+      if (error.response?.status === 409 || errType) {
+        Alert.alert(
+          `Konflik Jadwal / Kapasitas (${errType || '409 Conflict'})`,
+          `${errMsg}\n\nTransaksi telah dibatalkan otomatis (ROLLBACK) oleh sistem Pessimistic Locking untuk mencegah overbooking.`
+        );
+        if (data.eventDate) fetchServices(data.eventDate);
+      } else {
+        Alert.alert('Booking Gagal', errMsg);
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -399,6 +445,11 @@ export const BookingScreen = ({ route, navigation }: any) => {
               <View style={{ flex: 1 }}>
                 <Text style={styles.serviceName}>{service.name}</Text>
                 <Text style={styles.servicePrice}>{formatCurrency(service.price)}</Text>
+                <Text style={{ fontSize: 10, color: Number(service.available ?? service.stock ?? 5) > 0 ? '#10B981' : '#EF4444', fontWeight: '700', marginTop: 2 }}>
+                  {Number(service.available ?? service.stock ?? 5) > 0
+                    ? `Tersedia: ${Number(service.available ?? service.stock ?? 5)}${service.totalStock ? `/${service.totalStock}` : ''} unit${formData.eventDate ? ` (${formData.eventDate})` : ''}`
+                    : 'Stok Habis pada Tanggal Ini'}
+                </Text>
               </View>
               <View style={styles.qtyRow}>
                 <AnimatedButton style={styles.qtyBtn} onPress={() => updateQty(service, -1)}>
@@ -665,7 +716,7 @@ export const BookingScreen = ({ route, navigation }: any) => {
       <ScrollView
         style={{ flex: 1, paddingHorizontal: 20 }}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: step === 4 ? 120 : 220 }}
+        contentContainerStyle={{ paddingTop: 16, paddingBottom: 32 }}
       >
         {renderStepper()}
         {step === 1 ? renderStep1() : null}
@@ -677,7 +728,7 @@ export const BookingScreen = ({ route, navigation }: any) => {
       {/* Bottom Bar */}
       {step < 4 ? (
         <View style={styles.bottomBar}>
-          <View style={{ marginBottom: 10 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
             <Text style={styles.bottomEstLabel}>Total Estimasi</Text>
             <Text style={styles.bottomEstValue}>{formatCurrency(totalAmount)}</Text>
           </View>
@@ -832,10 +883,10 @@ const styles = StyleSheet.create({
   receiptValue: { fontSize: 12, fontWeight: '700', color: '#0B1241' },
 
   // Bottom Bar
-  bottomBar: { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: '#FFFFFF', paddingHorizontal: 20, paddingTop: 14, paddingBottom: 110, borderTopWidth: 1, borderTopColor: '#F1F5F9', elevation: 10 },
-  bottomEstLabel: { fontSize: 11, fontWeight: '600', color: '#94A3B8', textTransform: 'uppercase' },
-  bottomEstValue: { fontSize: 22, fontWeight: '900', color: '#0B1241' },
-  ctaBtn: { backgroundColor: '#F97316', borderRadius: 20, paddingVertical: 16, alignItems: 'center', justifyContent: 'center' },
+  bottomBar: { backgroundColor: '#FFFFFF', paddingHorizontal: 20, paddingTop: 12, paddingBottom: 14, borderTopWidth: 1, borderTopColor: '#E2E8F0' },
+  bottomEstLabel: { fontSize: 11, fontWeight: '700', color: '#64748B', textTransform: 'uppercase' },
+  bottomEstValue: { fontSize: 18, fontWeight: '900', color: '#0F172A' },
+  ctaBtn: { backgroundColor: '#F97316', borderRadius: 16, paddingVertical: 14, alignItems: 'center', justifyContent: 'center' },
   ctaBtnText: { fontSize: 15, fontWeight: '800', color: '#FFFFFF' },
   ghostBtn: { alignItems: 'center', paddingVertical: 12 },
   ghostBtnText: { fontSize: 14, fontWeight: '700', color: '#0B1241' },

@@ -1,5 +1,6 @@
 import { pool } from '../config/db.js'
 import { createEventWithLocking, updateEventWithLocking, writeBookingLog } from '../utils/bookingTransaction.js'
+import { evaluateItemAllocation, resolveCoordinates } from '../utils/smartAllocation.js'
 import { toPublicUploadUrl } from '../middlewares/upload.js'
 
 // Bug Fix #1: Dideklarasikan di awal agar bisa dipakai oleh semua fungsi di bawah
@@ -63,7 +64,7 @@ export async function getEvent(req, res) {
     }
 
     const [equipment] = await pool.query(
-      `SELECT eq.id, eq.name, ee.quantity
+      `SELECT eq.id, eq.name, ee.quantity, ee.source_type, ee.relay_from_event_id, ee.vendor_qty, ee.allocation_note
        FROM event_equipment ee
        JOIN equipment eq ON ee.equipment_id = eq.id
        WHERE ee.event_id = ?`,
@@ -105,7 +106,13 @@ export async function createEvent(req, res) {
     name,
     type,
     eventDate,
+    startTime = null,
+    endTime = null,
     location,
+    latitude = null,
+    longitude = null,
+    venueAreaM2 = null,
+    allowSmartFallback = false,
     notes,
     totalAmount,
     dpAmount,
@@ -130,7 +137,13 @@ export async function createEvent(req, res) {
       name,
       type,
       eventDate,
+      startTime,
+      endTime,
       location,
+      latitude,
+      longitude,
+      venueAreaM2,
+      allowSmartFallback,
       notes,
       totalAmount: totalAmount || 0,
       dpAmount: dpAmount || 0,
@@ -178,8 +191,14 @@ export async function createEvent(req, res) {
 
     res.status(201).json({
       success: true,
-      data: { eventId: result.eventId },
-      message: 'Event berhasil dibuat',
+      data: {
+        eventId: result.eventId,
+        allocationPlans: result.allocationPlans || [],
+        allocationNotes: result.allocationNotes || null,
+      },
+      message: result.allocationNotes
+        ? 'Event berhasil dibuat dengan catatan solusi alokasi (Estafet / Pinjam Vendor)'
+        : 'Event berhasil dibuat',
     })
   } catch (error) {
     console.error('createEvent error:', error)
@@ -197,7 +216,7 @@ export async function createEvent(req, res) {
 export async function updateEvent(req, res) {
   const eventId = Number(req.params.id)
   const {
-    name, type, eventDate, location, notes, status,
+    name, type, eventDate, startTime, endTime, location, latitude, longitude, venueAreaM2, allowSmartFallback, notes, status,
     totalAmount, dpAmount, discountPrice, logisticsPrice, referenceImages,
     // equipment & crew bersifat opsional:
     // - undefined/tidak dikirim → tidak diubah (null diteruskan ke utility)
@@ -222,7 +241,25 @@ export async function updateEvent(req, res) {
     const result = await updateEventWithLocking(
       pool,
       eventId,
-      { name, type, eventDate, location, notes, status, totalAmount, dpAmount, discountPrice, logisticsPrice, referenceImages },
+      {
+        name,
+        type,
+        eventDate,
+        startTime,
+        endTime,
+        location,
+        latitude,
+        longitude,
+        venueAreaM2,
+        allowSmartFallback,
+        notes,
+        status,
+        totalAmount,
+        dpAmount,
+        discountPrice,
+        logisticsPrice,
+        referenceImages,
+      },
       // Kirim null jika field tidak disertakan dalam body (tidak mau diubah)
       newEquipment !== undefined ? newEquipment : null,
       newCrew      !== undefined ? newCrew      : null,
@@ -328,9 +365,12 @@ export async function deleteEvent(req, res) {
 }
 
 async function returnEquipmentAndCrew(eventId) {
-  const [equipRows] = await pool.query('SELECT equipment_id, quantity FROM event_equipment WHERE event_id = ?', [eventId])
+  const [equipRows] = await pool.query('SELECT equipment_id, quantity, vendor_qty FROM event_equipment WHERE event_id = ?', [eventId])
   for (const item of equipRows) {
-    await pool.query('UPDATE equipment SET available_stock = available_stock + ? WHERE id = ?', [item.quantity, item.equipment_id])
+    const internalQty = Math.max(0, Number(item.quantity) - Number(item.vendor_qty || 0))
+    if (internalQty > 0) {
+      await pool.query('UPDATE equipment SET available_stock = LEAST(total_stock, available_stock + ?) WHERE id = ?', [internalQty, item.equipment_id])
+    }
   }
 
   const [crewRows] = await pool.query('SELECT crew_id FROM event_crew WHERE event_id = ?', [eventId])
@@ -534,5 +574,316 @@ export async function checkOutEvent(req, res) {
   } catch (error) {
     console.error('Check-out error:', error)
     res.status(500).json({ success: false, error: 'Internal server error' })
+  }
+}
+
+/**
+ * GET /api/events/booking-logs
+ * Mengambil riwayat audit transaksi booking_logs (COMMIT vs ROLLBACK)
+ * untuk kebutuhan evaluasi & pemeliharaan sistem (LUA-05).
+ */
+export async function getBookingLogs(req, res) {
+  try {
+    const limit = Math.min(Number(req.query.limit || 50), 200)
+    const [logs] = await pool.query(
+      `SELECT bl.*, u.name AS user_name, u.role AS user_role, e.name AS event_name
+       FROM booking_logs bl
+       LEFT JOIN users u ON bl.user_id = u.id
+       LEFT JOIN events e ON bl.event_id = e.id
+       ORDER BY bl.created_at DESC, bl.id DESC
+       LIMIT ${limit}`
+    )
+
+    const parsedLogs = logs.map((row) => {
+      let payload = row.request_payload
+      if (typeof payload === 'string') {
+        try {
+          payload = JSON.parse(payload)
+        } catch (_) {}
+      }
+      return {
+        ...row,
+        request_payload: payload,
+      }
+    })
+
+    const summary = {
+      total: parsedLogs.length,
+      successCount: parsedLogs.filter((l) => l.result === 'success').length,
+      conflictCount: parsedLogs.filter((l) => l.result === 'conflict').length,
+      errorCount: parsedLogs.filter((l) => l.result === 'error').length,
+      equipmentConflictCount: parsedLogs.filter((l) => l.conflict_type === 'EQUIPMENT_SCHEDULE_CONFLICT').length,
+      crewConflictCount: parsedLogs.filter((l) => l.conflict_type === 'CREW_SCHEDULE_CONFLICT').length,
+      insufficientStockCount: parsedLogs.filter((l) => l.conflict_type === 'INSUFFICIENT_STOCK').length,
+    }
+
+    res.json({ success: true, data: parsedLogs, summary })
+  } catch (error) {
+    console.error('getBookingLogs error:', error)
+    res.status(500).json({ success: false, error: 'Gagal mengambil log transaksi booking' })
+  }
+}
+
+/**
+ * POST /api/events/simulate-concurrency
+ * Menjalankan simulasi permintaan pemesanan paralel (concurrent booking)
+ * secara real-time untuk mendemonstrasikan mekanisme Pessimistic Locking
+ * (SELECT ... FOR UPDATE) dalam mencegah race condition dan overbooking.
+ */
+export async function simulateConcurrency(req, res) {
+  try {
+    const concurrentRequests = Math.min(Math.max(Number(req.body.concurrentRequests || 5), 2), 20)
+    const equipmentId = Number(req.body.equipmentId || 1)
+    const quantityPerRequest = Math.max(Number(req.body.quantityPerRequest || 3), 1)
+    const eventDate = String(req.body.eventDate || '2026-08-17').slice(0, 10)
+    const mode = req.body.mode === 'nolock' ? 'nolock' : 'pessimistic'
+    const cleanupAfter = req.body.cleanupAfter !== false
+
+    // 1. Ambil informasi peralatan & kapasitas awal pada tanggal target
+    const [eqRows] = await pool.query('SELECT * FROM equipment WHERE id = ?', [equipmentId])
+    const eq = eqRows[0]
+    if (!eq) {
+      return res.status(404).json({ success: false, error: `Peralatan ID ${equipmentId} tidak ditemukan` })
+    }
+
+    const totalCapacity = Number(eq.total_stock) > 0 ? Number(eq.total_stock) : Number(eq.available_stock)
+    const [bookedBeforeRows] = await pool.query(
+      `SELECT COALESCE(SUM(ee.quantity), 0) AS total_booked
+       FROM event_equipment ee
+       JOIN events e ON ee.event_id = e.id
+       WHERE ee.equipment_id = ?
+         AND e.event_date = ?
+         AND e.status NOT IN ('cancel', 'selesai')`,
+      [equipmentId, eventDate]
+    )
+    const alreadyBookedBefore = Number(bookedBeforeRows[0]?.total_booked ?? 0)
+    const initialRemainingOnDate = Math.max(0, totalCapacity - alreadyBookedBefore)
+    const expectedMaxAccepted = Math.floor(initialRemainingOnDate / quantityPerRequest)
+
+    const { createEventWithoutLocking } = await import('../utils/bookingNoLock.js')
+    const startBatchTime = Date.now()
+
+    // 2. Eksekusi N permintaan secara paralel serentak dengan Promise.all
+    const tasks = Array.from({ length: concurrentRequests }, async (_, idx) => {
+      const reqStart = Date.now()
+      const simName = `[Simulasi #${idx + 1}] Concurrent Booking (${mode === 'pessimistic' ? 'FOR UPDATE' : 'No-Lock'})`
+      const payload = {
+        clientId: req.user.id,
+        name: simName,
+        type: 'Corporate Event',
+        eventDate,
+        location: 'Jakarta Convention Center (Simulasi Konkurensi)',
+        notes: `Uji konkurensi paralel ke-${idx + 1} (${quantityPerRequest} unit ${eq.name})`,
+        totalAmount: 5000000,
+        dpAmount: 2500000,
+        equipment: [{ equipmentId, quantity: quantityPerRequest }],
+        crew: [],
+      }
+
+      try {
+        const result =
+          mode === 'pessimistic'
+            ? await createEventWithLocking(pool, payload)
+            : await createEventWithoutLocking(pool, payload)
+
+        const durationMs = Date.now() - reqStart
+
+        if (result.success) {
+          await writeBookingLog(pool, {
+            eventId: result.eventId,
+            userId: req.user.id,
+            action: 'create',
+            result: 'success',
+            requestPayload: {
+              simulation: true,
+              mode,
+              thread: idx + 1,
+              name: simName,
+              eventDate,
+              equipmentId,
+              quantity: quantityPerRequest,
+            },
+          })
+          return {
+            requestIndex: idx + 1,
+            status: 201,
+            decision: 'COMMIT',
+            eventId: result.eventId,
+            conflictType: null,
+            message: `Transaksi #${idx + 1} BERHASIL (COMMIT) — Dialokasikan ${quantityPerRequest} unit "${eq.name}"`,
+            durationMs,
+          }
+        } else {
+          await writeBookingLog(pool, {
+            eventId: null,
+            userId: req.user.id,
+            action: 'create',
+            result: 'conflict',
+            conflictType: result.type,
+            errorMessage: result.error,
+            requestPayload: {
+              simulation: true,
+              mode,
+              thread: idx + 1,
+              name: simName,
+              eventDate,
+              equipmentId,
+              quantity: quantityPerRequest,
+            },
+          })
+          return {
+            requestIndex: idx + 1,
+            status: 409,
+            decision: 'ROLLBACK',
+            eventId: null,
+            conflictType: result.type,
+            message: result.error,
+            durationMs,
+          }
+        }
+      } catch (err) {
+        const durationMs = Date.now() - reqStart
+        return {
+          requestIndex: idx + 1,
+          status: 500,
+          decision: 'ROLLBACK',
+          eventId: null,
+          conflictType: 'TRANSACTION_ERROR',
+          message: err.message,
+          durationMs,
+        }
+      }
+    })
+
+    const results = await Promise.all(tasks)
+    const elapsedMs = Date.now() - startBatchTime
+
+    const createdEventIds = results.filter((r) => r.status === 201 && r.eventId).map((r) => r.eventId)
+    const acceptedCount = createdEventIds.length
+    const rejectedCount = results.length - acceptedCount
+    const totalAllocatedUnits = acceptedCount * quantityPerRequest
+    const overbookingOccurred = totalAllocatedUnits > initialRemainingOnDate
+
+    // 3. Bersihkan data event simulasi jika cleanupAfter = true agar tidak mengotori jadwal produksi
+    if (cleanupAfter && createdEventIds.length > 0) {
+      for (const evId of createdEventIds) {
+        await pool.query('DELETE FROM event_equipment WHERE event_id = ?', [evId])
+        await pool.query('DELETE FROM events WHERE id = ?', [evId])
+      }
+      await pool.query('UPDATE equipment SET available_stock = ? WHERE id = ?', [eq.available_stock, equipmentId])
+    }
+
+    res.json({
+      success: true,
+      data: {
+        mode,
+        equipmentId,
+        equipmentName: eq.name,
+        eventDate,
+        totalCapacity,
+        alreadyBookedBefore,
+        initialRemainingOnDate,
+        concurrentRequests,
+        quantityPerRequest,
+        expectedMaxAccepted,
+        acceptedCount,
+        rejectedCount,
+        totalAllocatedUnits,
+        finalRemainingOnDate: initialRemainingOnDate - totalAllocatedUnits,
+        overbookingOccurred,
+        cleanupAfter,
+        elapsedMs,
+        results,
+      },
+    })
+  } catch (error) {
+    console.error('simulateConcurrency error:', error)
+    res.status(500).json({ success: false, error: 'Gagal menjalankan simulasi konkurensi' })
+  }
+}
+
+/**
+ * POST /api/events/analyze-allocation
+ * Memprediksi koordinat lokasi, jarak antar-event (Haversine), estimasi waktu tempuh
+ * & bongkar-pasang, peluang estafet alat, serta kebutuhan pinjam vendor.
+ */
+export async function analyzeAllocation(req, res) {
+  try {
+    const {
+      eventDate,
+      startTime = null,
+      endTime = null,
+      location = '',
+      latitude = null,
+      longitude = null,
+      venueAreaM2 = null,
+      excludeEventId = null,
+      equipment = [],
+    } = req.body
+
+    if (!eventDate) {
+      return res.status(400).json({ success: false, error: 'Tanggal event wajib diisi untuk analisis' })
+    }
+
+    const resolvedCoords = resolveCoordinates(location, latitude, longitude)
+    const plans = []
+    const excludeIdNum = excludeEventId ? Number(excludeEventId) : null
+
+    for (const item of equipment) {
+      const eqId = Number(item.equipmentId)
+      const requestedQty = Math.max(1, Number(item.quantity) || 0)
+      if (!eqId || !requestedQty) continue
+
+      const [eqRows] = await pool.query('SELECT id, name, total_stock, available_stock FROM equipment WHERE id = ?', [eqId])
+      const eq = eqRows[0]
+      if (!eq) continue
+
+      const totalCapacity = Number(eq.total_stock) > 0 ? Number(eq.total_stock) : Number(eq.available_stock)
+      const excludeClause = excludeIdNum ? ' AND e.id != ?' : ''
+      const bookedParams = excludeIdNum ? [eqId, eventDate, excludeIdNum] : [eqId, eventDate]
+      const [bookedRows] = await pool.query(
+        `SELECT COALESCE(SUM(ee.quantity), 0) AS total_booked
+         FROM event_equipment ee
+         JOIN events e ON ee.event_id = e.id
+         WHERE ee.equipment_id = ?
+           AND e.event_date = ?
+           AND e.status NOT IN ('cancel', 'selesai')${excludeClause}`,
+        bookedParams
+      )
+      const remainingInternal = totalCapacity - Number(bookedRows[0]?.total_booked ?? 0)
+
+      const [sameDateRows] = await pool.query(
+        `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
+                e.latitude, e.longitude, e.venue_area_m2, ee.quantity
+         FROM event_equipment ee
+         JOIN events e ON ee.event_id = e.id
+         WHERE ee.equipment_id = ?
+           AND e.event_date = ?
+           AND e.status NOT IN ('cancel', 'selesai')${excludeClause}
+         ORDER BY e.end_time ASC`,
+        bookedParams
+      )
+
+      const plan = evaluateItemAllocation({
+        equipment: eq,
+        requestedQty,
+        remainingInternal,
+        sameDateAllocations: sameDateRows,
+        targetEvent: { location, latitude, longitude, startTime, endTime, venueAreaM2 },
+      })
+      plans.push(plan)
+    }
+
+    res.json({
+      success: true,
+      data: {
+        coordinates: resolvedCoords,
+        plans,
+        hasAbnormalCondition: plans.some((p) => p.sourceType !== 'internal'),
+      },
+    })
+  } catch (error) {
+    console.error('analyzeAllocation error:', error)
+    res.status(500).json({ success: false, error: 'Gagal menganalisis prediksi alokasi' })
   }
 }

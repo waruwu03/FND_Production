@@ -1,0 +1,86 @@
+flowchart LR
+    %% ============================================================
+    %% Use Case Diagram — PT Fortuna Nusa Dream
+    %% FND Production (Sistem Informasi Penyewaan Peralatan Event)
+    %% ============================================================
+
+    subgraph ACTORS ["Aktor Sistem"]
+        direction TB
+        OWNER["ðŸ‘¤ Pemilik / Manajemen\n(Owner)"]
+        ADMIN["ðŸ‘¤ Staf Admin\nOperasional"]
+        CLIENT["ðŸ‘¤ Klien Pemesan\n(Client)"]
+    end
+
+    subgraph SYSTEM ["Sistem Informasi Penyewaan Peralatan Event — PT Fortuna Nusa Dream"]
+        direction TB
+
+        subgraph MOD_AUTH ["Modul Autentikasi & Otorisasi"]
+            UC_LOGIN(["Login & Verifikasi\nToken JWT"])
+        end
+
+        subgraph MOD_MONITOR ["Modul Monitoring, Kalender & Audit (LUA-01..08)"]
+            UC_LAPORAN(["Lihat Laporan Operasional\n& Kekurangan Peralatan"])
+            UC_KALENDER(["Monitoring Kalender Event\n& Penugasan Kru (LUA-03)"])
+            UC_AUDIT(["Audit Log Transaksi Konkurensi\n(booking_logs / LUA-05)"])
+            UC_DASHBOARD(["Lihat Dashboard Utilisasi\nKapasitas & Alokasi (LUA-01,02,04)"])
+        end
+
+        subgraph MOD_CORE ["Modul Transaksi Pemesanan & Konkurensi (Inti TA)"]
+            UC_UPDATE(["Ubah Jadwal / Alokasi Peralatan\n(PUT /api/events/:id)"])
+            UC_CREATE(["Buat Pemesanan Event Baru\n(POST /api/events)"])
+            UC_CANCEL(["Batalkan / Selesaikan Event &\nPelepasan Alokasi Otomatis"])
+            
+            %% Logika Inti Konkurensi
+            UC_VALIDASI(["Validasi Ketersediaan Tanggal\nsisa(a,t) = S_total(a) - Î£ q(a,e)"])
+            UC_LOCK(["Eksekusi Pessimistic Locking\n(SELECT ... FOR UPDATE)"])
+            UC_ROLLBACK(["Tolak Transaksi (ROLLBACK) &\nNotifikasi Konflik HTTP 409"])
+        end
+
+        subgraph MOD_FINANCE ["Modul Keuangan & Pembayaran"]
+            UC_DP_CUT(["Kalkulasi Potongan DP 20%\nsaat Pembatalan (Aturan Bisnis)"])
+            UC_PAY(["Catat Pembayaran DP & Pelunasan\n(POST /api/payments)"])
+            UC_PROOF(["Unggah Bukti Pembayaran\n(POST /api/payments/:id/upload-proof)"])
+        end
+
+        subgraph MOD_MASTER ["Modul Master Sumber Daya"]
+            UC_M_CREW(["Kelola Master Kru Teknis\n(CRUD & Status Penugasan)"])
+            UC_M_EQUIP(["Kelola Master Peralatan Lighting\n(CRUD & Kapasitas Total)"])
+            UC_KATALOG(["Lihat Katalog & Ketersediaan\nPeralatan per Tanggal"])
+        end
+    end
+
+    %% Relasi Aktor Owner
+    OWNER --- UC_LOGIN
+    OWNER --- UC_LAPORAN
+    OWNER --- UC_KALENDER
+    OWNER --- UC_AUDIT
+    OWNER --- UC_DASHBOARD
+
+    %% Relasi Aktor Admin
+    ADMIN --- UC_LOGIN
+    ADMIN --- UC_LAPORAN
+    ADMIN --- UC_KALENDER
+    ADMIN --- UC_AUDIT
+    ADMIN --- UC_DASHBOARD
+    ADMIN --- UC_UPDATE
+    ADMIN --- UC_CREATE
+    ADMIN --- UC_CANCEL
+    ADMIN --- UC_PAY
+    ADMIN --- UC_PROOF
+    ADMIN --- UC_M_CREW
+    ADMIN --- UC_M_EQUIP
+    ADMIN --- UC_KATALOG
+
+    %% Relasi Aktor Client
+    CLIENT --- UC_LOGIN
+    CLIENT --- UC_CREATE
+    CLIENT --- UC_PROOF
+    CLIENT --- UC_KATALOG
+
+    %% Relasi Include & Extend
+    UC_CREATE -.->|«include»| UC_VALIDASI
+    UC_UPDATE -.->|«include»| UC_VALIDASI
+    UC_VALIDASI -.->|«include»| UC_LOCK
+    UC_ROLLBACK -.->|«extend» [sisa < diminta]| UC_VALIDASI
+    UC_PAY -.->|«extend»| UC_CREATE
+    UC_CANCEL -.->|«include»| UC_DP_CUT

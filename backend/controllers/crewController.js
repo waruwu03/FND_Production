@@ -1,10 +1,11 @@
 import { pool } from '../config/db.js'
 import { revokeUserRefreshTokens } from '../utils/authTokens.js'
 
-// Bug Fix #2: Added try/catch to fetchCrew and getCrew
+// Bug Fix #2: Added try/catch to fetchCrew and getCrew + Date-based schedule conflict check
 export async function fetchCrew(req, res) {
   try {
     const status = req.query.status === 'tersedia' ? 'available' : req.query.status
+    const { date, excludeEventId } = req.query
     let query = 'SELECT c.*, COALESCE(u.name, c.name) AS name, COALESCE(u.phone, c.phone) AS phone, u.avatar_url FROM crew c LEFT JOIN users u ON c.user_id = u.id'
     const params = []
 
@@ -15,7 +16,46 @@ export async function fetchCrew(req, res) {
 
     query += ' ORDER BY c.status, c.id DESC'
     const [rows] = await pool.query(query, params)
-    res.json({ success: true, data: rows })
+
+    if (date) {
+      const dateStr = String(date).slice(0, 10)
+      const busyParams = [dateStr]
+      let excludeClause = ''
+      if (excludeEventId) {
+        excludeClause = ' AND e.id != ?'
+        busyParams.push(Number(excludeEventId))
+      }
+
+      const [busyRows] = await pool.query(
+        `SELECT ec.crew_id, e.name AS event_name
+         FROM event_crew ec
+         JOIN events e ON ec.event_id = e.id
+         WHERE e.event_date = ?
+           AND e.status NOT IN ('cancel', 'selesai')${excludeClause}`,
+        busyParams
+      )
+
+      const busyMap = new Map()
+      for (const b of busyRows) {
+        busyMap.set(Number(b.crew_id ?? b.id), b.event_name)
+      }
+
+      const enriched = rows.map((c) => ({
+        ...c,
+        busy_on_date: busyMap.has(Number(c.id)),
+        conflict_event_name: busyMap.get(Number(c.id)) || null,
+      }))
+
+      return res.json({ success: true, data: enriched, date: dateStr })
+    }
+
+    const defaultRows = rows.map((c) => ({
+      ...c,
+      busy_on_date: false,
+      conflict_event_name: null,
+    }))
+
+    res.json({ success: true, data: defaultRows })
   } catch (error) {
     console.error('fetchCrew error:', error)
     res.status(500).json({ success: false, error: 'Gagal mengambil data crew' })

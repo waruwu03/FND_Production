@@ -16,6 +16,8 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
+import { evaluateItemAllocation, resolveCoordinates } from './smartAllocation.js'
+
 /**
  * Jalankan booking event dalam satu transaksi dengan pessimistic locking.
  *
@@ -44,7 +46,13 @@ export async function createEventWithLocking(pool, params) {
     name,
     type,
     eventDate,
+    startTime = null,
+    endTime = null,
     location,
+    latitude = null,
+    longitude = null,
+    venueAreaM2 = null,
+    allowSmartFallback = false,
     notes = null,
     totalAmount = 0,
     dpAmount = 0,
@@ -59,7 +67,8 @@ export async function createEventWithLocking(pool, params) {
   const connection = await pool.getConnection()
 
   try {
-    // ── 1. Mulai transaksi ──────────────────────────────────────────────────
+    // ── 1. Mulai transaksi (READ COMMITTED agar TiDB/InnoDB membaca commit terbaru setelah lock)
+    await connection.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED')
     await connection.beginTransaction()
 
     // ── 2. PESSIMISTIC LOCKING: kunci baris induk equipment ────────────────
@@ -99,6 +108,9 @@ export async function createEventWithLocking(pool, params) {
     }
 
     // ── 4. Validasi kapasitas fisik & ketersediaan berbasis tanggal (Persamaan 2.1)
+    //       + Decision Engine (Estafet Jarak/Waktu & Catatan Pinjam Vendor)
+    const allocationPlans = []
+
     for (const item of equipment) {
       if (!item.equipmentId || !item.quantity) continue
 
@@ -115,7 +127,7 @@ export async function createEventWithLocking(pool, params) {
       // Gunakan total_stock sebagai S_total(a) sesuai Persamaan (2.1)
       const totalCapacity = Number(eq.total_stock) > 0 ? Number(eq.total_stock) : Number(eq.available_stock)
 
-      if (totalCapacity < Number(item.quantity)) {
+      if (!allowSmartFallback && totalCapacity < Number(item.quantity)) {
         await connection.rollback()
         return {
           success: false,
@@ -141,15 +153,52 @@ export async function createEventWithLocking(pool, params) {
       const remainingOnDate = totalCapacity - totalBookedOnDate
 
       if (remainingOnDate < Number(item.quantity)) {
-        await connection.rollback()
-        const conflictEventInfo = bookedRows[0]?.event_names
-          ? ` (digunakan pada event: "${bookedRows[0].event_names}")`
-          : ''
-        return {
-          success: false,
-          type: 'EQUIPMENT_SCHEDULE_CONFLICT',
-          error: `Konflik Jadwal Peralatan: "${eq.name}" pada tanggal ${eventDate} tidak mencukupi${conflictEventInfo}. Sisa unit tersedia: ${Math.max(0, remainingOnDate)}, diminta: ${item.quantity}.`,
+        if (!allowSmartFallback) {
+          await connection.rollback()
+          const conflictEventInfo = bookedRows[0]?.event_names
+            ? ` (digunakan pada event: "${bookedRows[0].event_names}")`
+            : ''
+          return {
+            success: false,
+            type: 'EQUIPMENT_SCHEDULE_CONFLICT',
+            error: `Konflik Jadwal Peralatan: "${eq.name}" pada tanggal ${eventDate} tidak mencukupi${conflictEventInfo}. Sisa unit tersedia: ${Math.max(0, remainingOnDate)}, diminta: ${item.quantity}.`,
+          }
         }
+
+        // Ambil kandidat event pada tanggal sama untuk cek peluang Estafet Antar-Event
+        const [sameDateRows] = await connection.query(
+          `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
+                  e.latitude, e.longitude, e.venue_area_m2, ee.quantity
+           FROM event_equipment ee
+           JOIN events e ON ee.event_id = e.id
+           WHERE ee.equipment_id = ?
+             AND e.event_date = ?
+             AND e.status NOT IN ('cancel', 'selesai')
+           ORDER BY e.end_time ASC`,
+          [item.equipmentId, eventDate]
+        )
+
+        const plan = evaluateItemAllocation({
+          equipment: eq,
+          requestedQty: Number(item.quantity),
+          remainingInternal: remainingOnDate,
+          sameDateAllocations: sameDateRows,
+          targetEvent: { location, latitude, longitude, startTime, endTime, venueAreaM2 },
+        })
+        allocationPlans.push(plan)
+      } else {
+        allocationPlans.push({
+          equipmentId: Number(item.equipmentId),
+          equipmentName: eq.name,
+          requestedQty: Number(item.quantity),
+          internalQty: Number(item.quantity),
+          relayQty: 0,
+          vendorQty: 0,
+          sourceType: 'internal',
+          relayFromEventId: null,
+          relayDetails: null,
+          note: `Stok internal mencukupi (${item.quantity} unit dari gudang).`,
+        })
       }
     }
 
@@ -181,16 +230,29 @@ export async function createEventWithLocking(pool, params) {
     }
 
     // ── 6. Simpan event induk ───────────────────────────────────────────────
+    const resolvedCoords = resolveCoordinates(location, latitude, longitude)
+    const fallbackNotes = allocationPlans
+      .filter((p) => p.sourceType !== 'internal')
+      .map((p) => `${p.equipmentName}: ${p.note}`)
+      .join('\n')
+
     const [eventResult] = await connection.query(
       `INSERT INTO events
-         (name, type, event_date, location, notes, client_id,
-          total_amount, dp_amount, paid_amount, discount_price, logistics_price, reference_images)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (name, type, event_date, start_time, end_time, location, latitude, longitude, venue_area_m2,
+          allocation_notes, notes, client_id, total_amount, dp_amount, paid_amount,
+          discount_price, logistics_price, reference_images)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         name,
         type,
         eventDate,
+        startTime || null,
+        endTime || null,
         location,
+        resolvedCoords?.lat ?? null,
+        resolvedCoords?.lng ?? null,
+        venueAreaM2 ? Number(venueAreaM2) : null,
+        fallbackNotes || null,
         notes,
         clientId,
         totalAmount,
@@ -209,16 +271,27 @@ export async function createEventWithLocking(pool, params) {
     }
 
     // ── 7. Alokasi equipment ke event_equipment + sinkronisasi available_stock
-    for (const item of equipment) {
-      if (!item.equipmentId || !item.quantity) continue
+    for (const plan of allocationPlans) {
       await connection.query(
-        'INSERT INTO event_equipment (event_id, equipment_id, quantity) VALUES (?, ?, ?)',
-        [eventId, item.equipmentId, item.quantity]
+        `INSERT INTO event_equipment
+           (event_id, equipment_id, quantity, source_type, relay_from_event_id, vendor_qty, allocation_note)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        [
+          eventId,
+          plan.equipmentId,
+          plan.requestedQty,
+          plan.sourceType,
+          plan.relayFromEventId || null,
+          plan.vendorQty || 0,
+          plan.note || null,
+        ]
       )
-      await connection.query(
-        'UPDATE equipment SET available_stock = GREATEST(available_stock - ?, 0) WHERE id = ?',
-        [item.quantity, item.equipmentId]
-      )
+      if (plan.internalQty > 0) {
+        await connection.query(
+          'UPDATE equipment SET available_stock = GREATEST(available_stock - ?, 0) WHERE id = ?',
+          [plan.internalQty, plan.equipmentId]
+        )
+      }
     }
 
     // ── 8. Alokasi crew + ubah status ────────────────────────────────────────
@@ -237,7 +310,7 @@ export async function createEventWithLocking(pool, params) {
     // ── 9. COMMIT ────────────────────────────────────────────────────────────
     await connection.commit()
 
-    return { success: true, eventId }
+    return { success: true, eventId, allocationPlans, allocationNotes: fallbackNotes || null }
   } catch (error) {
     try {
       await connection.rollback()
@@ -264,6 +337,7 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
   const connection = await pool.getConnection()
 
   try {
+    await connection.query('SET TRANSACTION ISOLATION LEVEL READ COMMITTED')
     await connection.beginTransaction()
 
     // ── 1. Kunci baris event induk (pessimistic) ───────────────────────────
@@ -277,12 +351,27 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
       return { success: false, type: 'NOT_FOUND', error: 'Event tidak ditemukan.' }
     }
 
-    const effectiveDate = updates.eventDate || existing.event_date
+    const rawExistingDate = existing.event_date instanceof Date
+      ? `${existing.event_date.getFullYear()}-${String(existing.event_date.getMonth() + 1).padStart(2, '0')}-${String(existing.event_date.getDate()).padStart(2, '0')}`
+      : String(existing.event_date || '').slice(0, 10)
+    const effectiveDate = updates.eventDate ? String(updates.eventDate).slice(0, 10) : rawExistingDate
+    const effectiveStartTime = updates.startTime !== undefined ? updates.startTime : existing.start_time
+    const effectiveEndTime = updates.endTime !== undefined ? updates.endTime : existing.end_time
+    const effectiveLocation = updates.location ?? existing.location
+    const effectiveArea = updates.venueAreaM2 !== undefined ? updates.venueAreaM2 : existing.venue_area_m2
+    const effectiveCoords = resolveCoordinates(
+      effectiveLocation,
+      updates.latitude !== undefined ? updates.latitude : existing.latitude,
+      updates.longitude !== undefined ? updates.longitude : existing.longitude
+    )
+    const allowSmartFallback = Boolean(updates.allowSmartFallback)
+    let updatedAllocationNotes = existing.allocation_notes ?? null
+    const allocationPlans = []
 
     // ── 2. Proses perubahan EQUIPMENT atau perubahan tanggal ───────────────
     if (newEquipment !== null && newEquipment !== undefined) {
       const [oldEquipRows] = await connection.query(
-        'SELECT equipment_id, quantity FROM event_equipment WHERE event_id = ?',
+        'SELECT equipment_id, quantity, vendor_qty FROM event_equipment WHERE event_id = ?',
         [eventId]
       )
 
@@ -302,16 +391,20 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
         }
       }
 
-      // Kembalikan stok equipment lama sebelum menghitung alokasi baru
+      // Kembalikan stok internal equipment lama sebelum menghitung alokasi baru
       for (const old of oldEquipRows) {
-        await connection.query(
-          'UPDATE equipment SET available_stock = LEAST(total_stock, available_stock + ?) WHERE id = ?',
-          [old.quantity, old.equipment_id]
-        )
+        const oldInternalQty = Math.max(0, Number(old.quantity) - Number(old.vendor_qty || 0))
+        if (oldInternalQty > 0) {
+          await connection.query(
+            'UPDATE equipment SET available_stock = LEAST(total_stock, available_stock + ?) WHERE id = ?',
+            [oldInternalQty, old.equipment_id]
+          )
+        }
       }
       await connection.query('DELETE FROM event_equipment WHERE event_id = ?', [eventId])
 
       // Validasi kapasitas fisik & ketersediaan berbasis tanggal (Persamaan 2.1)
+      // + Decision Engine (Estafet Jarak/Waktu & Catatan Pinjam Vendor)
       for (const item of newEquipment) {
         if (!item.equipmentId || !item.quantity) continue
 
@@ -326,7 +419,7 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
         }
 
         const totalCapacity = Number(eq.total_stock) > 0 ? Number(eq.total_stock) : Number(eq.available_stock)
-        if (totalCapacity < Number(item.quantity)) {
+        if (!allowSmartFallback && totalCapacity < Number(item.quantity)) {
           await connection.rollback()
           return {
             success: false,
@@ -349,27 +442,88 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
         const remainingOnDate = totalCapacity - alreadyBooked
 
         if (remainingOnDate < Number(item.quantity)) {
-          await connection.rollback()
-          return {
-            success: false,
-            type: 'EQUIPMENT_SCHEDULE_CONFLICT',
-            error: `Konflik Jadwal Peralatan: "${eq.name}" tidak cukup tersedia pada ${effectiveDate} (tersedia: ${Math.max(0, remainingOnDate)}, diminta: ${item.quantity}).`,
+          if (!allowSmartFallback) {
+            await connection.rollback()
+            return {
+              success: false,
+              type: 'EQUIPMENT_SCHEDULE_CONFLICT',
+              error: `Konflik Jadwal Peralatan: "${eq.name}" tidak cukup tersedia pada ${effectiveDate} (tersedia: ${Math.max(0, remainingOnDate)}, diminta: ${item.quantity}).`,
+            }
           }
+
+          const [sameDateRows] = await connection.query(
+            `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
+                    e.latitude, e.longitude, e.venue_area_m2, ee.quantity
+             FROM event_equipment ee
+             JOIN events e ON ee.event_id = e.id
+             WHERE ee.equipment_id = ?
+               AND e.event_date = ?
+               AND e.id != ?
+               AND e.status NOT IN ('cancel', 'selesai')
+             ORDER BY e.end_time ASC`,
+            [item.equipmentId, effectiveDate, eventId]
+          )
+
+          const plan = evaluateItemAllocation({
+            equipment: eq,
+            requestedQty: Number(item.quantity),
+            remainingInternal: remainingOnDate,
+            sameDateAllocations: sameDateRows,
+            targetEvent: {
+              location: effectiveLocation,
+              latitude: effectiveCoords?.lat ?? null,
+              longitude: effectiveCoords?.lng ?? null,
+              startTime: effectiveStartTime,
+              endTime: effectiveEndTime,
+              venueAreaM2: effectiveArea,
+            },
+          })
+          allocationPlans.push(plan)
+        } else {
+          allocationPlans.push({
+            equipmentId: Number(item.equipmentId),
+            equipmentName: eq.name,
+            requestedQty: Number(item.quantity),
+            internalQty: Number(item.quantity),
+            relayQty: 0,
+            vendorQty: 0,
+            sourceType: 'internal',
+            relayFromEventId: null,
+            relayDetails: null,
+            note: `Stok internal mencukupi (${item.quantity} unit dari gudang).`,
+          })
         }
       }
 
       // Alokasi equipment baru
-      for (const item of newEquipment) {
-        if (!item.equipmentId || !item.quantity) continue
+      for (const plan of allocationPlans) {
         await connection.query(
-          'INSERT INTO event_equipment (event_id, equipment_id, quantity) VALUES (?, ?, ?)',
-          [eventId, item.equipmentId, item.quantity]
+          `INSERT INTO event_equipment
+             (event_id, equipment_id, quantity, source_type, relay_from_event_id, vendor_qty, allocation_note)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [
+            eventId,
+            plan.equipmentId,
+            plan.requestedQty,
+            plan.sourceType,
+            plan.relayFromEventId || null,
+            plan.vendorQty || 0,
+            plan.note || null,
+          ]
         )
-        await connection.query(
-          'UPDATE equipment SET available_stock = GREATEST(available_stock - ?, 0) WHERE id = ?',
-          [item.quantity, item.equipmentId]
-        )
+        if (plan.internalQty > 0) {
+          await connection.query(
+            'UPDATE equipment SET available_stock = GREATEST(available_stock - ?, 0) WHERE id = ?',
+            [plan.internalQty, plan.equipmentId]
+          )
+        }
       }
+
+      updatedAllocationNotes =
+        allocationPlans
+          .filter((p) => p.sourceType !== 'internal')
+          .map((p) => `${p.equipmentName}: ${p.note}`)
+          .join('\n') || null
     }
 
     // ── 3. Proses perubahan CREW ───────────────────────────────────────────
@@ -448,15 +602,22 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
 
     await connection.query(
       `UPDATE events
-       SET name = ?, type = ?, event_date = ?, location = ?, notes = ?,
-           status = ?, total_amount = ?, dp_amount = ?,
+       SET name = ?, type = ?, event_date = ?, start_time = ?, end_time = ?,
+           location = ?, latitude = ?, longitude = ?, venue_area_m2 = ?, allocation_notes = ?,
+           notes = ?, status = ?, total_amount = ?, dp_amount = ?,
            discount_price = ?, logistics_price = ?, reference_images = ?
        WHERE id = ?`,
       [
         name           ?? existing.name,
         type           ?? existing.type,
         effectiveDate,
-        location       ?? existing.location,
+        effectiveStartTime || null,
+        effectiveEndTime || null,
+        effectiveLocation,
+        effectiveCoords?.lat ?? null,
+        effectiveCoords?.lng ?? null,
+        effectiveArea ? Number(effectiveArea) : null,
+        updatedAllocationNotes,
         notes          ?? existing.notes,
         updatedStatus,
         totalAmount    !== undefined ? totalAmount    : existing.total_amount,
@@ -470,7 +631,7 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
 
     // ── 5. COMMIT ──────────────────────────────────────────────────────────
     await connection.commit()
-    return { success: true }
+    return { success: true, allocationPlans, allocationNotes: updatedAllocationNotes }
   } catch (error) {
     try { await connection.rollback() } catch (_) {}
     throw error

@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1450" viewBox="0 0 1040 1450" style="background-color:#FFFFFF; font-family:'Times New Roman', Times, serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <!-- Outer Border Frame -->
+  <rect x="16" y="14" width="1008" height="1422" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+
+  <!-- Title Header -->
+  <text x="520" y="39" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000">DIAGRAM ALIR TAHAPAN PENELITIAN (RESEARCH METHODOLOGY FLOWCHART)</text>
+  <text x="520" y="58" text-anchor="middle" font-size="12.5" font-style="italic" fill="#000000">Implementasi Database Transaction dan Validasi Konflik Jadwal untuk Mencegah Overbooking pada Sistem Manajemen Produksi Event</text>
+  <line x1="36" y1="68" x2="1004" y2="68" stroke="#000000" stroke-width="1.8" />
+
+  <!-- 1. MULAI -->
+  <rect x="335" y="80" width="170" height="36" rx="18" ry="18" fill="#E8E8E8" stroke="#000000" stroke-width="2.1" />
+  <text x="420" y="103" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">1. MULAI</text>
+  <line x1="420" y1="116" x2="420" y2="136" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 2. Identifikasi Masalah -->
+  <g transform="translate(102, 138)">
+    <rect x="0" y="0" width="636" height="66" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">2. Identifikasi Masalah</text>
+    <text x="12" y="40" font-size="11.4" fill="#000000">• Mengidentifikasi kendala operasional pencatatan pemesanan peralatan &amp; penugasan kru pada perusahaan</text>
+    <text x="12" y="57" font-size="11.4" fill="#000000">• Mengidentifikasi risiko konflik jadwal penggunaan alat/kru &amp; overbooking akibat pemesanan bersamaan</text>
+  </g>
+  <line x1="420" y1="204" x2="420" y2="224" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 3. Studi Literatur -->
+  <g transform="translate(102, 226)">
+    <rect x="0" y="0" width="636" height="66" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">3. Studi Literatur</text>
+    <text x="12" y="40" font-size="11.4" fill="#000000">• Mengkaji teori Database Transaction (ACID), Concurrency Control, Race Condition, &amp; Pessimistic Locking</text>
+    <text x="12" y="57" font-size="11.4" fill="#000000">• Mengkaji metode Validasi Konflik Jadwal berbasis tanggal &amp; Sistem Informasi Manajemen Produksi Event</text>
+  </g>
+  <line x1="420" y1="292" x2="420" y2="312" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 4. Pengumpulan Data (Parallelogram) -->
+  <g transform="translate(90, 314)">
+    <polygon points="20,0 660,0 640,66 0,66" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <polygon points="20,0 660,0 653,23 13,23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="336" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">4. Pengumpulan Data (Input Data Penelitian)</text>
+    <text x="26" y="40" font-size="11.4" fill="#000000">• Observasi langsung proses bisnis penyewaan peralatan &amp; penjadwalan kru produksi event di perusahaan</text>
+    <text x="26" y="57" font-size="11.4" fill="#000000">• Wawancara pihak perusahaan (manajemen/admin) &amp; dokumentasi data inventaris alat serta histori jadwal</text>
+  </g>
+  <line x1="420" y1="380" x2="420" y2="400" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 5. Analisis Proses Bisnis Berjalan -->
+  <g transform="translate(102, 402)">
+    <rect x="0" y="0" width="636" height="66" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">5. Analisis Proses Bisnis Berjalan</text>
+    <text x="12" y="40" font-size="11.4" fill="#000000">• Menganalisis alur pengajuan pemesanan klien, pemeriksaan tanggal pelaksanaan, &amp; pengecekan stok alat</text>
+    <text x="12" y="57" font-size="11.4" fill="#000000">• Menganalisis alur penugasan kru produksi serta celah race condition pada pemeriksaan jadwal secara paralel</text>
+  </g>
+  <line x1="420" y1="468" x2="420" y2="488" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 6. Analisis Kebutuhan Sistem -->
+  <g transform="translate(102, 490)">
+    <rect x="0" y="0" width="636" height="70" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">6. Analisis Kebutuhan Sistem</text>
+    <text x="12" y="41" font-size="11.4" fill="#000000">• Merumuskan kebutuhan fungsional, nonfungsional, serta struktur data &amp; tabel database MySQL</text>
+    <text x="12" y="59" font-size="11.4" fill="#000000">• Merumuskan aturan validasi kuota tanggal (SisaAlat = StokTotal − Σ Alokasi) &amp; validasi konflik jadwal kru</text>
+  </g>
+  <line x1="420" y1="560" x2="420" y2="580" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 7. Perancangan Sistem -->
+  <g transform="translate(102, 582)">
+    <rect x="0" y="0" width="636" height="70" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">7. Perancangan Sistem</text>
+    <text x="12" y="41" font-size="11.4" fill="#000000">• Merancang model UML: Use Case Diagram, Activity Diagram, &amp; Sequence Diagram transaksi pemesanan</text>
+    <text x="12" y="59" font-size="11.4" fill="#000000">• Merancang skema relasional database MySQL (ERD / Class Diagram) &amp; rancangan antarmuka web (UI/UX)</text>
+  </g>
+  <line x1="420" y1="652" x2="420" y2="672" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 8. Implementasi Sistem -->
+  <g transform="translate(102, 674)">
+    <rect x="0" y="0" width="636" height="84" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">8. Implementasi Sistem</text>
+    <text x="12" y="39" font-size="11.4" fill="#000000">• Pengembangan aplikasi web Next.js &amp; REST API Backend terintegrasi database MySQL InnoDB (Laragon)</text>
+    <text x="12" y="57" font-size="11.4" fill="#000000">• Implementasi validasi stok peralatan per tanggal, validasi konflik jadwal penggunaan alat, &amp; alokasi kru</text>
+    <text x="12" y="75" font-size="11.4" fill="#000000">• Implementasi Database Transaction (BEGIN, COMMIT, ROLLBACK) &amp; Pessimistic Locking (FOR UPDATE)</text>
+  </g>
+  <line x1="420" y1="758" x2="420" y2="778" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 9. Pengujian Sistem -->
+  <g transform="translate(102, 780)">
+    <rect x="0" y="0" width="636" height="84" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">9. Pengujian Sistem</text>
+    <text x="12" y="39" font-size="11.4" fill="#000000">• Pengujian fungsional (Black Box Testing), validasi ketersediaan stok peralatan, &amp; konflik jadwal kru</text>
+    <text x="12" y="57" font-size="11.4" fill="#000000">• Pengujian skenario transaksi berhasil (COMMIT / HTTP 201) &amp; pembatalan otomatis (ROLLBACK / HTTP 409)</text>
+    <text x="12" y="75" font-size="11.4" fill="#000000">• Pengujian concurrent booking (permintaan paralel serentak) &amp; pengujian konsistensi data tabel MySQL</text>
+  </g>
+  <line x1="420" y1="864" x2="420" y2="884" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 10. Analisis Hasil Pengujian -->
+  <g transform="translate(102, 886)">
+    <rect x="0" y="0" width="636" height="66" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">10. Analisis Hasil Pengujian</text>
+    <text x="12" y="40" font-size="11.4" fill="#000000">• Mengevaluasi hasil pengujian fungsional &amp; memverifikasi keberhasilan pencegahan overbooking (0% bocor)</text>
+    <text x="12" y="57" font-size="11.4" fill="#000000">• Mengevaluasi konsistensi database serta akurasi pencatatan riwayat transaksi pada tabel booking_logs</text>
+  </g>
+  <line x1="420" y1="952" x2="420" y2="974" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 11. Decision Diamond -->
+  <polygon points="420,976 655,1032 420,1088 185,1032" fill="#E8E8E8" stroke="#000000" stroke-width="2.1" />
+  <text x="420" y="1020" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#000000">11. Apakah Sistem Telah Memenuhi</text>
+  <text x="420" y="1037" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#000000">Kebutuhan &amp; Hasil Pengujian?</text>
+  <text x="420" y="1053" text-anchor="middle" font-size="11" font-style="italic" fill="#000000">(Bebas Overbooking &amp; Data Konsisten)</text>
+
+  <!-- Feedback Loop TIDAK -->
+  <polyline points="655,1032 860,1032 860,525" fill="none" stroke="#000000" stroke-width="1.8" />
+  <line x1="860" y1="525" x2="740" y2="525" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="860" y1="617" x2="740" y2="617" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <line x1="860" y1="716" x2="740" y2="716" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="672" y="1024" font-size="12.5" font-weight="bold" fill="#000000">TIDAK</text>
+
+  <!-- Iterasi Perbaikan Box -->
+  <rect x="872" y="664" width="138" height="110" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+  <text x="941" y="685" text-anchor="middle" font-size="12" font-weight="bold" fill="#000000">Iterasi Perbaikan</text>
+  <text x="941" y="708" text-anchor="middle" font-size="11" fill="#000000">Kembali ke tahap Analisis</text>
+  <text x="941" y="723" text-anchor="middle" font-size="11" fill="#000000">Kebutuhan, Perancangan,</text>
+  <text x="941" y="738" text-anchor="middle" font-size="11" fill="#000000">atau Implementasi yang</text>
+  <text x="941" y="753" text-anchor="middle" font-size="11" fill="#000000">relevan</text>
+
+  <!-- Forward Branch YA -->
+  <line x1="420" y1="1088" x2="420" y2="1114" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="432" y="1105" font-size="12.5" font-weight="bold" fill="#000000">YA</text>
+
+  <!-- 12. Kesimpulan dan Saran -->
+  <g transform="translate(102, 1116)">
+    <rect x="0" y="0" width="636" height="66" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="636" height="23" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="318" y="16" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">12. Kesimpulan dan Saran</text>
+    <text x="12" y="40" font-size="11.4" fill="#000000">• Menyusun kesimpulan efektivitas Database Transaction, Pessimistic Locking, &amp; validasi konflik jadwal</text>
+    <text x="12" y="57" font-size="11.4" fill="#000000">• Menyusun saran pengembangan sistem manajemen produksi event untuk penelitian selanjutnya</text>
+  </g>
+  <line x1="420" y1="1182" x2="420" y2="1202" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 13. SELESAI -->
+  <rect x="335" y="1204" width="170" height="36" rx="18" ry="18" fill="#E8E8E8" stroke="#000000" stroke-width="2.1" />
+  <text x="420" y="1227" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">13. SELESAI</text>
+
+  <!-- Legend Box -->
+  <g transform="translate(44, 1260)">
+    <rect x="0" y="0" width="952" height="162" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+    <rect x="0" y="0" width="952" height="24" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="476" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#000000">KETERANGAN SIMBOL FLOWCHART (STANDAR ISO 5807 / METODOLOGI PENELITIAN)</text>
+
+    <!-- Terminator -->
+    <rect x="24" y="36" width="76" height="24" rx="12" ry="12" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="112" y="52" font-size="11" fill="#000000">Terminator (Oval): Menandakan awal (Mulai) dan akhir (Selesai) penelitian.</text>
+
+    <!-- Process -->
+    <rect x="24" y="74" width="76" height="24" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <text x="112" y="90" font-size="11" fill="#000000">Process (Persegi Panjang): Tahapan aktivitas/proses penelitian &amp; rekayasa sistem.</text>
+
+    <!-- Input/Output -->
+    <polygon points="34,112 100,112 90,136 24,136" fill="#F5F5F5" stroke="#000000" stroke-width="1.8" />
+    <text x="112" y="128" font-size="11" fill="#000000">Input/Output (Jajar Genjang): Proses pengumpulan data primer &amp; sekunder.</text>
+
+    <!-- Decision -->
+    <polygon points="516,34 554,50 516,66 478,50" fill="#E8E8E8" stroke="#000000" stroke-width="1.8" />
+    <text x="566" y="54" font-size="11" fill="#000000">Decision (Belah Ketupat): Evaluasi/keputusan kelayakan hasil pengujian (YA/TIDAK).</text>
+
+    <!-- Flowline -->
+    <line x1="480" y1="90" x2="550" y2="90" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+    <text x="566" y="94" font-size="11" fill="#000000">Flowline (Garis Panah): Menunjukkan arah urutan tahapan &amp; alur iterasi perbaikan.</text>
+  </g>
+</svg>
+

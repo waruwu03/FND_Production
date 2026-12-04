@@ -93,7 +93,21 @@ function setAuthCookies(response: NextResponse, data: AuthResponse) {
   }
 }
 
-async function refreshSession(refreshToken: string) {
+const inflightRefresh = new Map<string, Promise<AuthResponse | null>>()
+
+async function refreshSession(refreshToken: string): Promise<AuthResponse | null> {
+  const existing = inflightRefresh.get(refreshToken)
+  if (existing) return existing
+
+  const promise = doRefreshSession(refreshToken).catch(() => null)
+  inflightRefresh.set(refreshToken, promise)
+  promise.finally(() => {
+    setTimeout(() => inflightRefresh.delete(refreshToken), 5000)
+  })
+  return promise
+}
+
+async function doRefreshSession(refreshToken: string): Promise<AuthResponse | null> {
   const backendApiUrl =
     process.env.BACKEND_API_URL ||
     process.env.NEXT_PUBLIC_API_URL ||
@@ -155,6 +169,11 @@ export async function proxy(request: NextRequest) {
       clearAuthCookies(response)
       return response
     }
+
+    // Rute /auth: refresh gagal → hapus cookie basi agar tidak dicoba ulang terus
+    const response = NextResponse.next()
+    clearAuthCookies(response)
+    return response
   }
 
   if (isAuthRoute && hasUsableAdminAccess) {

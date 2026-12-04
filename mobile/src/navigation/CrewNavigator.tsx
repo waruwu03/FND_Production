@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from 'react';
-import { View, TouchableOpacity, Text, StyleSheet, Dimensions, Animated } from 'react-native';
+import React from 'react';
+import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { createBottomTabNavigator, BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 
 // Screens
@@ -64,70 +65,98 @@ const ProfileStack = () => (
   </Stack.Navigator>
 );
 
-const { width } = Dimensions.get('window');
-
 const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
-  const TAB_BAR_WIDTH = width - 40;
-  const TAB_WIDTH = TAB_BAR_WIDTH / state.routes.length;
-  
-  const translateX = useRef(new Animated.Value(state.index * TAB_WIDTH)).current;
-
-  useEffect(() => {
-    Animated.spring(translateX, {
-      toValue: state.index * TAB_WIDTH,
-      damping: 20,
-      stiffness: 250,
-      useNativeDriver: true,
-    }).start();
-  }, [state.index]);
+  const insets = useSafeAreaInsets();
 
   return (
-    <View style={styles.tabBarContainer}>
-      <Animated.View style={[styles.indicator, { width: TAB_WIDTH - 20, left: 10, transform: [{ translateX }] }]} />
-      {state.routes.map((route, index) => {
-        const { options } = descriptors[route.key];
-        const label = options.title !== undefined ? options.title : (options.tabBarLabel !== undefined ? options.tabBarLabel : route.name);
-        const isFocused = state.index === index;
+    <View
+      style={[
+        styles.tabBarWrapper,
+        {
+          paddingBottom: Math.max(insets.bottom, 8),
+        },
+      ]}
+    >
+      <View style={styles.tabBarInner}>
+        {state.routes.map((route, index) => {
+          const { options } = descriptors[route.key];
+          const label =
+            options.title !== undefined
+              ? options.title
+              : options.tabBarLabel !== undefined
+              ? options.tabBarLabel
+              : route.name;
+          const isFocused = state.index === index;
 
-        const onPress = () => {
-          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-          const event = navigation.emit({
-            type: 'tabPress',
-            target: route.key,
-            canPreventDefault: true,
-          });
+          const onPress = () => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
 
-          if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
-          }
-        };
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate(route.name, route.params);
+            }
+          };
 
-        const icons: { [key: string]: keyof typeof Ionicons.glyphMap } = {
-          Beranda: isFocused ? 'home' : 'home-outline',
-          Tugas: isFocused ? 'briefcase' : 'briefcase-outline',
-          CheckIn: isFocused ? 'location' : 'location-outline',
-          Notifikasi: isFocused ? 'notifications' : 'notifications-outline',
-          Profil: isFocused ? 'person' : 'person-outline',
-        };
-        const iconName = icons[route.name] ?? 'ellipse-outline';
+          const icons: { [key: string]: keyof typeof Ionicons.glyphMap } = {
+            Beranda: isFocused ? 'home' : 'home-outline',
+            Tugas: isFocused ? 'briefcase' : 'briefcase-outline',
+            CheckIn: isFocused ? 'location' : 'location-outline',
+            Notifikasi: isFocused ? 'notifications' : 'notifications-outline',
+            Profil: isFocused ? 'person' : 'person-outline',
+          };
+          const iconName = icons[route.name] ?? 'ellipse-outline';
 
-        return (
-          <TouchableOpacity
-            key={route.key}
-            accessibilityRole="button"
-            accessibilityState={isFocused ? { selected: true } : {}}
-            accessibilityLabel={options.tabBarAccessibilityLabel}
-            testID={options.tabBarButtonTestID}
-            onPress={onPress}
-            style={styles.tabItem}
-          >
-            <Ionicons name={iconName} size={22} color={isFocused ? '#F97316' : '#94A3B8'} />
-            <Text style={[styles.tabLabel, { color: isFocused ? '#F97316' : '#94A3B8' }]}>
-              {label as string}
-            </Text>
-          </TouchableOpacity>
-        );
-      })}
+          return (
+            <TouchableOpacity
+              key={route.key}
+              accessibilityRole="button"
+              accessibilityState={isFocused ? { selected: true } : {}}
+              accessibilityLabel={options.tabBarAccessibilityLabel}
+              testID={options.tabBarButtonTestID}
+              onPress={onPress}
+              activeOpacity={0.8}
+              style={styles.tabItem}
+            >
+              {/* Active top bar accent */}
+              <View
+                style={[
+                  styles.topActiveBar,
+                  { backgroundColor: isFocused ? '#F97316' : 'transparent' },
+                ]}
+              />
+
+              <View
+                style={[
+                  styles.iconPill,
+                  isFocused && styles.iconPillActive,
+                ]}
+              >
+                <Ionicons
+                  name={iconName}
+                  size={21}
+                  color={isFocused ? '#F97316' : '#64748B'}
+                />
+              </View>
+              <Text
+                style={[
+                  styles.tabLabel,
+                  {
+                    color: isFocused ? '#F97316' : '#64748B',
+                    fontWeight: isFocused ? '800' : '600',
+                  },
+                ]}
+                numberOfLines={1}
+              >
+                {label as string}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
     </View>
   );
 };
@@ -176,42 +205,53 @@ export const CrewNavigator = () => {
 };
 
 const styles = StyleSheet.create({
-  tabBarContainer: {
-    flexDirection: 'row',
+  tabBarWrapper: {
+    width: '100%',
     backgroundColor: '#FFFFFF',
-    position: 'absolute',
-    bottom: 24,
-    left: 20,
-    right: 20,
-    height: 64,
-    borderRadius: 32,
-    elevation: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#E2E8F0',
+    paddingTop: 2,
+    elevation: 16,
     shadowColor: '#0F172A',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.06,
     shadowRadius: 12,
+  },
+  tabBarInner: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-around',
+    height: 60,
+    paddingHorizontal: 8,
   },
   tabItem: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     height: '100%',
-    zIndex: 2,
+    position: 'relative',
+  },
+  topActiveBar: {
+    position: 'absolute',
+    top: -2,
+    width: 28,
+    height: 3,
+    borderBottomLeftRadius: 3,
+    borderBottomRightRadius: 3,
+  },
+  iconPill: {
+    paddingHorizontal: 14,
+    paddingVertical: 4,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconPillActive: {
+    backgroundColor: '#FFF7ED',
   },
   tabLabel: {
-    fontSize: 10,
-    fontWeight: '700',
-    marginTop: 4,
-  },
-  indicator: {
-    position: 'absolute',
-    height: 48,
-    backgroundColor: '#FFF7ED',
-    borderRadius: 24,
-    zIndex: 1,
-    top: 8,
+    fontSize: 10.5,
+    marginTop: 2,
+    letterSpacing: -0.1,
   },
 });
-

@@ -1,0 +1,138 @@
+erDiagram
+    users {
+        INT id PK
+        VARCHAR_120 name
+        VARCHAR_180 email UK
+        VARCHAR_255 password
+        ENUM role "admin, client, crew"
+        VARCHAR_20 phone
+        VARCHAR_255 avatar_url
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    refresh_tokens {
+        BIGINT id PK
+        INT user_id FK
+        CHAR_64 token_hash UK
+        VARCHAR_255 user_agent
+        VARCHAR_64 ip_address
+        DATETIME expires_at
+        DATETIME revoked_at
+        TIMESTAMP created_at
+    }
+
+    equipment {
+        INT id PK
+        VARCHAR_140 name
+        TEXT description
+        VARCHAR_80 category
+        VARCHAR_255 image_url
+        INT total_stock
+        INT available_stock
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    crew {
+        INT id PK
+        INT user_id FK
+        VARCHAR_120 name
+        VARCHAR_80 role
+        VARCHAR_40 phone
+        ENUM status "available, on_job"
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    events {
+        INT id PK
+        INT client_id FK
+        VARCHAR_180 name
+        VARCHAR_80 type
+        DATE event_date
+        VARCHAR_180 location
+        TEXT notes
+        ENUM status "pending, survey, deal, running, selesai, cancel"
+        DECIMAL_10_2 total_amount
+        DECIMAL_10_2 dp_amount
+        DECIMAL_10_2 paid_amount
+        DECIMAL_10_2 discount_price
+        DECIMAL_10_2 logistics_price
+        JSON reference_images
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    event_equipment {
+        INT id PK
+        INT event_id FK
+        INT equipment_id FK
+        INT quantity
+    }
+
+    event_crew {
+        INT id PK
+        INT event_id FK
+        INT crew_id FK
+        VARCHAR_120 task
+    }
+
+    payments {
+        INT id PK
+        INT event_id FK
+        DECIMAL_10_2 amount
+        ENUM payment_type "dp, full"
+        ENUM status "paid, unpaid"
+        VARCHAR_255 proof_url
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    event_checkins {
+        BIGINT id PK
+        INT event_id FK
+        INT crew_user_id FK
+        DATETIME check_in_at
+        DATETIME check_out_at
+        DECIMAL_10_7 latitude
+        DECIMAL_10_7 longitude
+        TIMESTAMP created_at
+        TIMESTAMP updated_at
+    }
+
+    booking_logs {
+        BIGINT id PK
+        INT event_id FK
+        INT user_id FK
+        ENUM action "create, update"
+        ENUM result "success, conflict, error"
+        VARCHAR_80 conflict_type
+        TEXT error_message
+        JSON request_payload
+        TIMESTAMP created_at
+    }
+
+    notifications {
+        INT id PK
+        VARCHAR_255 title
+        TEXT message
+        VARCHAR_50 type
+        BOOLEAN is_read
+        VARCHAR_255 link
+        TIMESTAMP created_at
+    }
+
+    users ||--o{ refresh_tokens : "memiliki_sesi"
+    users ||--o{ events : "memesan"
+    users ||--o| crew : "akun_kru"
+    users ||--o{ event_checkins : "presensi_lokasi"
+    users ||--o{ booking_logs : "mencatat_log"
+    events ||--o{ event_equipment : "detail_alat"
+    equipment ||--o{ event_equipment : "digunakan_di"
+    events ||--o{ event_crew : "detail_kru"
+    crew ||--o{ event_crew : "ditugaskan_di"
+    events ||--o{ payments : "pembayaran"
+    events ||--o{ event_checkins : "kehadiran_kru"
+    events |o--o{ booking_logs : "audit_event"
+

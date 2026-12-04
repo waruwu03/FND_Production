@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1710" viewBox="0 0 1160 1710" style="background-color:#FFFFFF; font-family:'Times New Roman', Times, serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000000" />
+    </marker>
+  </defs>
+
+  <rect x="14" y="12" width="1132" height="1686" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+  <text x="580" y="36" text-anchor="middle" font-size="17.5" font-weight="bold" fill="#000000">GAMBAR 3.2 FLOWCHART PENERAPAN PESSIMISTIC LOCKING PADA PEMBUATAN EVENT</text>
+  <text x="580" y="55" text-anchor="middle" font-size="12" font-style="italic" fill="#000000">Algoritma Pengendalian Konkurensi Pemesanan Event (POST /api/events) — Express.js &amp; MySQL 8.4.3 InnoDB</text>
+  <line x1="30" y1="62" x2="1130" y2="62" stroke="#000000" stroke-width="1.7" />
+
+  <!-- 1. MULAI -->
+  <rect x="270" y="74" width="160" height="34" rx="17" ry="17" fill="#FFFFFF" stroke="#000000" stroke-width="2.1" />
+  <text x="350" y="96" text-anchor="middle" font-size="13.5" font-weight="bold">1. MULAI</text>
+  <line x1="350" y1="108" x2="350" y2="124" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 2. Input Data Event -->
+  <polygon points="88,126 628,126 612,180 72,180" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="82" y1="146" x2="622" y2="146" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="141" text-anchor="middle" font-size="12.5" font-weight="bold">2. Input Data Event (POST /api/events + JWT Bearer)</text>
+  <text x="350" y="160" text-anchor="middle" font-size="10.8">event_name, client_name, event_date (DATE), location,</text>
+  <text x="350" y="175" text-anchor="middle" font-size="10.8">equipment[{id, quantity}], crewIds</text>
+  <line x1="350" y1="180" x2="350" y2="196" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 3. Validasi Input -->
+  <rect x="80" y="198" width="540" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="218" x2="620" y2="218" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="213" text-anchor="middle" font-size="12.5" font-weight="bold">3. Validasi Input Permintaan (Backend Express.js)</text>
+  <text x="90" y="232" font-size="10.8">• Periksa kelengkapan data event, validitas tanggal event_date, &amp; format request</text>
+  <text x="90" y="246" font-size="10.8">• Periksa identitas peralatan, jumlah kebutuhan (&gt; 0), serta identitas kru</text>
+  <line x1="350" y1="250" x2="350" y2="266" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Decision 1 -->
+  <polygon points="350,268 520,302 350,336 180,302" fill="#FFFFFF" stroke="#000000" stroke-width="2.1" />
+  <text x="350" y="298" text-anchor="middle" font-size="11.8" font-weight="bold">Apakah Input Valid?</text>
+  <text x="350" y="314" text-anchor="middle" font-size="10.2" font-style="italic">(Skema &amp; Parameter Lengkap)</text>
+
+  <!-- Decision 1 TIDAK -->
+  <line x1="520" y1="302" x2="686" y2="302" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="530" y="296" font-size="11.5" font-weight="bold">TIDAK</text>
+  <polygon points="696,275 1090,275 1074,329 680,329" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="690" y1="295" x2="1084" y2="295" stroke="#000000" stroke-width="1.7" />
+  <text x="885" y="290" text-anchor="middle" font-size="12.5" font-weight="bold">Respons Kesalahan Validasi (HTTP 400)</text>
+  <text x="885" y="309" text-anchor="middle" font-size="10.8">Kembalikan status kesalahan validasi input</text>
+  <text x="885" y="324" text-anchor="middle" font-size="10.8">&amp; tampilkan pesan kesalahan kepada pengguna</text>
+  <line x1="1082" y1="302" x2="1122" y2="302" stroke="#000000" stroke-width="1.8" />
+
+  <!-- 4. Mulai Database Transaction -->
+  <line x1="350" y1="336" x2="350" y2="356" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="360" y="350" font-size="11.5" font-weight="bold">YA</text>
+  <rect x="80" y="358" width="540" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="378" x2="620" y2="378" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="373" text-anchor="middle" font-size="12.5" font-weight="bold">4. Mulai Database Transaction (BEGIN TRANSACTION)</text>
+  <text x="90" y="392" font-size="10.8">• Akuisisi koneksi tunggal dari pool MySQL 8.4.3 InnoDB (await connection.beginTransaction())</text>
+  <text x="90" y="406" font-size="10.8">• Konfigurasi aktif: Isolation Level = REPEATABLE READ | innodb_lock_wait_timeout = 50 detik</text>
+  <line x1="350" y1="410" x2="350" y2="426" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 5. Sorted IDs Ascending -->
+  <rect x="80" y="428" width="540" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="448" x2="620" y2="448" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="443" text-anchor="middle" font-size="12.5" font-weight="bold">5. Pengurutan ID Sumber Daya Menaik (Sorted IDs Ascending)</text>
+  <text x="90" y="463" font-size="10.8">• sortedEquipmentIds = [...new Set(equipIds)].sort((a, b) =&gt; a - b)</text>
+  <text x="90" y="477" font-size="10.8">• sortedCrewIds = [...new Set(crewIds)].sort((a, b) =&gt; a - b) [Cegah Circular-Wait Deadlock]</text>
+  <line x1="350" y1="482" x2="350" y2="498" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 6. Penerapan Pessimistic Locking -->
+  <rect x="80" y="500" width="540" height="68" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="520" x2="620" y2="520" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="515" text-anchor="middle" font-size="12.5" font-weight="bold">6. Penerapan Pessimistic Locking (Row-Level Exclusive Lock / X-Lock)</text>
+  <text x="90" y="534" font-size="10.8">• SELECT id, name, total_stock FROM equipment WHERE id IN (sortedEquipmentIds) FOR UPDATE;</text>
+  <text x="90" y="548" font-size="10.8">• SELECT id FROM crew WHERE id IN (sortedCrewIds) FOR UPDATE;</text>
+  <text x="90" y="562" font-size="10.8">• Mengunci baris induk equipment &amp; crew hingga transaksi selesai (transaksi lain menunggu)</text>
+  <line x1="350" y1="568" x2="350" y2="584" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 7. Validasi Ketersediaan Peralatan -->
+  <rect x="80" y="586" width="540" height="68" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="606" x2="620" y2="606" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="601" text-anchor="middle" font-size="12.5" font-weight="bold">7. Validasi Ketersediaan Peralatan Berbasis Tanggal</text>
+  <text x="90" y="620" font-size="10.8">• SisaAlat = total_stock − COALESCE(SUM(ee.quantity), 0) pada tanggal event_date</text>
+  <text x="90" y="634" font-size="10.8">• Kueri: FROM event_equipment ee JOIN events e ON ee.event_id = e.id WHERE e.event_date = ?</text>
+  <text x="90" y="648" font-size="10.8">• Kriteria aktif: e.status NOT IN ('cancel', 'selesai') [Dasar: total_stock, bukan available_stock]</text>
+  <line x1="350" y1="654" x2="350" y2="670" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Decision 2 -->
+  <polygon points="350,672 545,711 350,750 155,711" fill="#FFFFFF" stroke="#000000" stroke-width="2.1" />
+  <text x="350" y="698" text-anchor="middle" font-size="11.8" font-weight="bold">Apakah Seluruh Peralatan</text>
+  <text x="350" y="713" text-anchor="middle" font-size="11.8" font-weight="bold">Mencukupi?</text>
+  <text x="350" y="728" text-anchor="middle" font-size="10.2" font-style="italic">(SisaAlat ≥ Kuantitas Diminta)</text>
+
+  <!-- Decision 2 TIDAK -->
+  <line x1="545" y1="711" x2="678" y2="711" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="555" y="705" font-size="11.5" font-weight="bold">TIDAK</text>
+  <rect x="680" y="685" width="410" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="680" y1="705" x2="1090" y2="705" stroke="#000000" stroke-width="1.7" />
+  <text x="885" y="700" text-anchor="middle" font-size="12.5" font-weight="bold">ROLLBACK &amp; Catat Konflik Alat</text>
+  <text x="690" y="719" font-size="10.8">• Identifikasi alat yang kurang &amp; jalankan ROLLBACK TRANSACTION</text>
+  <text x="690" y="733" font-size="10.8">• INSERT booking_logs (status='conflict', transaksi terpisah)</text>
+  <line x1="885" y1="737" x2="885" y2="749" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="696,751 1090,751 1074,799 680,799" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="690" y1="771" x2="1084" y2="771" stroke="#000000" stroke-width="1.7" />
+  <text x="885" y="766" text-anchor="middle" font-size="12.5" font-weight="bold">Kembalikan HTTP 409 Conflict</text>
+  <text x="885" y="789" text-anchor="middle" font-size="10.8">Tampilkan nama peralatan yang bentrok &amp; sisa unit</text>
+  <line x1="1082" y1="775" x2="1122" y2="775" stroke="#000000" stroke-width="1.8" />
+
+  <!-- 8. Validasi Ketersediaan Kru -->
+  <line x1="350" y1="750" x2="350" y2="772" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="360" y="766" font-size="11.5" font-weight="bold">YA</text>
+  <rect x="80" y="774" width="540" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="794" x2="620" y2="794" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="789" text-anchor="middle" font-size="12.5" font-weight="bold">8. Validasi Ketersediaan &amp; Konflik Penugasan Kru</text>
+  <text x="90" y="811" font-size="10.8">• Periksa tabel crew, event_crew, &amp; events pada event_date (bertipe DATE) yang sama</text>
+  <text x="90" y="830" font-size="10.8">• Kriteria konflik: kru telah ditugaskan pada event aktif (e.status NOT IN ('cancel', 'selesai'))</text>
+  <line x1="350" y1="840" x2="350" y2="856" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Decision 3 -->
+  <polygon points="350,858 545,897 350,936 155,897" fill="#FFFFFF" stroke="#000000" stroke-width="2.1" />
+  <text x="350" y="884" text-anchor="middle" font-size="11.8" font-weight="bold">Apakah Seluruh Kru</text>
+  <text x="350" y="899" text-anchor="middle" font-size="11.8" font-weight="bold">Tersedia?</text>
+  <text x="350" y="914" text-anchor="middle" font-size="10.2" font-style="italic">(Bebas Konflik pada Tanggal Event)</text>
+
+  <!-- Decision 3 TIDAK -->
+  <line x1="545" y1="897" x2="678" y2="897" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="555" y="891" font-size="11.5" font-weight="bold">TIDAK</text>
+  <rect x="680" y="871" width="410" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="680" y1="891" x2="1090" y2="891" stroke="#000000" stroke-width="1.7" />
+  <text x="885" y="886" text-anchor="middle" font-size="12.5" font-weight="bold">ROLLBACK &amp; Catat Konflik Kru</text>
+  <text x="690" y="905" font-size="10.8">• Identifikasi kru bentrok &amp; jalankan ROLLBACK TRANSACTION</text>
+  <text x="690" y="919" font-size="10.8">• INSERT booking_logs (status='conflict', transaksi terpisah)</text>
+  <line x1="885" y1="923" x2="885" y2="935" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="696,937 1090,937 1074,985 680,985" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="690" y1="957" x2="1084" y2="957" stroke="#000000" stroke-width="1.7" />
+  <text x="885" y="952" text-anchor="middle" font-size="12.5" font-weight="bold">Kembalikan HTTP 409 Conflict</text>
+  <text x="885" y="975" text-anchor="middle" font-size="10.8">Tampilkan informasi nama kru &amp; event yang mengalami konflik</text>
+  <line x1="1082" y1="961" x2="1122" y2="961" stroke="#000000" stroke-width="1.8" />
+
+  <!-- 9. Penyimpanan Data Event -->
+  <line x1="350" y1="936" x2="350" y2="958" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="360" y="952" font-size="11.5" font-weight="bold">YA</text>
+  <rect x="80" y="960" width="540" height="82" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="980" x2="620" y2="980" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="975" text-anchor="middle" font-size="12.5" font-weight="bold">9. Penyimpanan Data Event &amp; Alokasi (Di Dalam Transaksi Aktif)</text>
+  <text x="90" y="996" font-size="10.8">• 1. INSERT INTO events | 2. INSERT INTO event_equipment untuk setiap peralatan</text>
+  <text x="90" y="1015" font-size="10.8">• 3. UPDATE equipment SET available_stock = GREATEST(available_stock - qty, 0) [nilai pendukung]</text>
+  <text x="90" y="1034" font-size="10.8">• 4. INSERT INTO event_crew | 5. UPDATE crew SET status = 'on_job'</text>
+  <line x1="350" y1="1042" x2="350" y2="1058" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Decision 4 (Tahap 11) -->
+  <polygon points="350,1060 575,1106 350,1152 125,1106" fill="#FFFFFF" stroke="#000000" stroke-width="2.1" />
+  <text x="350" y="1093" text-anchor="middle" font-size="11.8" font-weight="bold">11. Apakah Seluruh Operasi</text>
+  <text x="350" y="1108" text-anchor="middle" font-size="11.8" font-weight="bold">Penyimpanan Berhasil?</text>
+  <text x="350" y="1123" text-anchor="middle" font-size="10.2" font-style="italic">(Bebas Deadlock, Lock Timeout, &amp; Query Error)</text>
+
+  <!-- Decision 4 TIDAK -->
+  <line x1="575" y1="1106" x2="678" y2="1106" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="583" y="1100" font-size="11.5" font-weight="bold">TIDAK</text>
+  <rect x="680" y="1079" width="410" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="680" y1="1099" x2="1090" y2="1099" stroke="#000000" stroke-width="1.7" />
+  <text x="885" y="1094" text-anchor="middle" font-size="12.5" font-weight="bold">Penanganan Deadlock / Timeout / Error</text>
+  <text x="690" y="1114" font-size="10.8">• Jalankan ROLLBACK TRANSACTION &amp; lepaskan seluruh lock</text>
+  <text x="690" y="1128" font-size="10.8">• INSERT booking_logs (status='error', transaksi terpisah)</text>
+  <line x1="885" y1="1133" x2="885" y2="1145" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <polygon points="696,1147 1090,1147 1074,1195 680,1195" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="690" y1="1167" x2="1084" y2="1167" stroke="#000000" stroke-width="1.7" />
+  <text x="885" y="1162" text-anchor="middle" font-size="12.5" font-weight="bold">Kembalikan HTTP 500 Internal Server Error</text>
+  <text x="885" y="1185" text-anchor="middle" font-size="10.8">Tampilkan informasi kegagalan sistem kepada pengguna</text>
+  <line x1="1082" y1="1171" x2="1122" y2="1171" stroke="#000000" stroke-width="1.8" />
+
+  <!-- COMMIT -->
+  <line x1="350" y1="1152" x2="350" y2="1172" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="360" y="1166" font-size="11.5" font-weight="bold">YA</text>
+  <rect x="80" y="1174" width="540" height="50" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="1194" x2="620" y2="1194" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="1189" text-anchor="middle" font-size="12.5" font-weight="bold">Eksekusi COMMIT TRANSACTION &amp; Lepaskan Seluruh Lock</text>
+  <text x="90" y="1213" font-size="10.8">• Simpan permanen transaksi (await connection.commit()) &amp; lepaskan X-Lock equipment/crew</text>
+  <line x1="350" y1="1224" x2="350" y2="1240" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 10. Pencatatan Log Transaksi -->
+  <rect x="80" y="1242" width="540" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="80" y1="1262" x2="620" y2="1262" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="1257" text-anchor="middle" font-size="12.5" font-weight="bold">10. Pencatatan Log Transaksi ke Tabel booking_logs (Status: 'success')</text>
+  <text x="90" y="1280" font-size="10.8">• INSERT INTO booking_logs (user_id, event_id/event_name, event_date, status/result='success',</text>
+  <text x="90" y="1299" font-size="10.8">  message/request_payload, duration_ms, created_at) [Sesuai Tabel 3.2 Baris 10 &amp; eventsController.js]</text>
+  <line x1="350" y1="1308" x2="350" y2="1324" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- Output HTTP 201 -->
+  <polygon points="91,1326 625,1326 609,1376 75,1376" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+  <line x1="85" y1="1346" x2="619" y2="1346" stroke="#000000" stroke-width="1.7" />
+  <text x="350" y="1341" text-anchor="middle" font-size="12.5" font-weight="bold">Kembalikan Respons HTTP 201 Created</text>
+  <text x="350" y="1365" text-anchor="middle" font-size="10.8">Kirim JSON {success: true, eventId} &amp; tampilkan notifikasi event berhasil dibuat</text>
+  <line x1="350" y1="1376" x2="350" y2="1396" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+
+  <!-- 12. SELESAI -->
+  <rect x="265" y="1398" width="170" height="36" rx="18" ry="18" fill="#FFFFFF" stroke="#000000" stroke-width="2.1" />
+  <text x="350" y="1421" text-anchor="middle" font-size="13.5" font-weight="bold">12. SELESAI</text>
+
+  <!-- Collector & Connector A -->
+  <polyline points="1122,302 1122,1416 694,1416" fill="none" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+  <circle cx="680" cy="1416" r="12" fill="#FFFFFF" stroke="#000000" stroke-width="2.1" />
+  <text x="680" y="1420" text-anchor="middle" font-size="11.5" font-weight="bold">A</text>
+  <line x1="668" y1="1416" x2="437" y2="1416" stroke="#000000" stroke-width="1.8" marker-end="url(#arrow)" />
+</svg>
+

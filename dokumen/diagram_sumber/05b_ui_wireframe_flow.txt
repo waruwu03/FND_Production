@@ -1,0 +1,33 @@
+flowchart TD
+    subgraph UI_LAYOUT ["Struktur Antarmuka Portal Admin Next.js — /admin/events/new"]
+        direction TB
+        HDR["🧭 Header & Navigasi Sidebar Admin\nDashboard (LUA-01) | Events | Inventory (LUA-02) | Crew | Calendar (LUA-03) | Finance | Reports (LUA-04..08)"]
+
+        subgraph FORM_GRID ["Komponen Formulir Pemesanan Event Baru (page.tsx)"]
+            direction LR
+            SEC_INFO["📋 Panel 1: Informasi Acara & Klien\n- Input Nama Event (min. 3 karakter)\n- Select Tipe Event (Wedding, Concert, Corporate, dll.)\n- Select Klien Pemesan (GET /api/auth/users?role=client)\n- Date Picker Tanggal Acara (event_date)\n- Input Lokasi / Venue & Catatan"]
+            SEC_EQ["💡 Panel 2: Seleksi Inventaris Peralatan\n- Katalog Alat Aktif (GET /api/equipment)\n- Badge Kapasitas Tersedia per Alat\n- Input Kuantitas Unit: equipment[{id, quantity}]\n- Validasi Batas Stok di Sisi Klien"]
+            SEC_FIN["💰 Panel 3: Estimasi Biaya & Referensi\n- Input Total Harga, Diskon, Biaya Logistik\n- Kalkulasi Otomatis DP (50%)\n- Unggah Gambar Referensi Panggung"]
+        end
+
+        BTN_SUBMIT["🔘 Tombol Aksi: Simpan Pesanan Event\nMemicu handleSubmit() -> toast.loading('Membuat event...') -> POST /api/events"]
+        HDR --> FORM_GRID --> BTN_SUBMIT
+    end
+
+    BTN_SUBMIT --> RESP_CHECK{"Kode Status Respons\nHTTP dari Backend?"}
+
+    RESP_CHECK -- "HTTP 201 Created\n(Transaksi COMMIT)" --> TOAST_OK["✅ Komponen Sonner Toast Hijau (Success):\n'Event berhasil dibuat!'\nRedirect otomatis ke /admin/events/{eventId}"]
+    RESP_CHECK -- "HTTP 409 Conflict\n(Transaksi ROLLBACK)" --> TOAST_ERR["🚨 Komponen Sonner Toast Merah (Destructive Alert):\n'Konflik Jadwal Peralatan: Moving Head Beam pada tanggal\n2026-12-15 tidak mencukupi (digunakan pada event: Konser A).\nSisa unit tersedia: 0, diminta: 2.'\n(State formData & selectedEquipment tetap utuh / tidak ter-reset)"]
+
+    TOAST_ERR -. "Admin menyesuaikan kuantitas alat\natau memilih tanggal lain" .-> SEC_EQ
+
+    classDef layoutBox fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a;
+    classDef btnBox fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a,font-weight:bold;
+    classDef okBox fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d,font-weight:bold;
+    classDef errBox fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d,font-weight:bold;
+
+    class HDR,SEC_INFO,SEC_EQ,SEC_FIN layoutBox;
+    class BTN_SUBMIT btnBox;
+    class TOAST_OK okBox;
+    class TOAST_ERR errBox;
+

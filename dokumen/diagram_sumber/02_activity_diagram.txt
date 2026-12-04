@@ -1,0 +1,29 @@
+flowchart TD
+    subgraph SWIM_ACTOR ["Klien / Staf Admin (Pengajuan & Input Pemesanan Event)"]
+        START(["● Mulai"]) --> L1["Pilih Tanggal Acara &\nLihat Katalog Peralatan"]
+        L1 --> L2["Pilih Kuantitas Peralatan &\nKebutuhan Personel Kru Teknis"]
+        L2 --> L3["Ajukan Pemesanan Event\n(POST /api/events)"]
+        L4["Terima Respons (HTTP 201 / 409) &\nTampilkan Notifikasi Status Pemesanan"] --> END_NODE(["◉ Selesai"])
+    end
+
+    subgraph SWIM_SYS ["Sistem FND Production (REST API Express.js & MySQL InnoDB)"]
+        L3 --> R1["Mulai Transaksi & Urutkan ID Sumber Daya\n(BEGIN TRANSACTION & SortIDsAscending)"]
+        R1 --> R2["Kunci Baris Master Peralatan (Pessimistic Locking)\n(SELECT * FROM equipment WHERE id IN (...) ORDER BY id ASC FOR UPDATE)"]
+        R2 --> R3["Kunci Baris Master Kru (Pessimistic Locking)\n(SELECT * FROM crew WHERE id IN (...) ORDER BY id ASC FOR UPDATE)"]
+        R3 --> R4["Hitung Sisa Kapasitas Peralatan\n(SisaAlat = StokTotal − Σ AlokasiAlat)"]
+        R4 --> R5["Periksa Ketersediaan & Benturan Jadwal Kru\n(SisaKru = KruTotal − Σ PenugasanKru)"]
+        R5 --> DEC{{"Kapasitas Alat & Kru\nMencukupi?"}}
+
+        DEC -- "Ya" --> YES1["Simpan Event, Alokasi Alat & Kru\n(INSERT events, event_equipment, event_crew)"]
+        YES1 --> YES2["Catat Log Keberhasilan (Atomik)\n(INSERT booking_logs [status: success])"]
+        YES2 --> YES3["COMMIT Transaksi & Respons Sukses\n(COMMIT & Kirim HTTP 201 Created)"]
+
+        DEC -- "Tidak" --> NO1["Batalkan Transaksi & Lepas Kunci\n(ROLLBACK TRANSACTION)"]
+        NO1 --> NO2["Catat Log Konflik (Transaksi Terpisah)\n(INSERT booking_logs [status: conflict])"]
+        NO2 --> NO3["Tolak Pemesanan & Respons Konflik\n(Kirim HTTP 409 Conflict)"]
+
+        YES3 --> MERGE{"◇"}
+        NO3 --> MERGE
+    end
+
+    MERGE --> L4

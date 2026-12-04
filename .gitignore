@@ -34,3 +34,8 @@ backend/uploads/
 # OS
 .DS_Store
 Thumbs.db
+
+# Office temp lock files & >100MB PDFs exceeding GitHub file size limit
+~$*
+Laporan_Akhir_FND_Production_Mobile_Edisyah_Putra_Waruwu.pdf
+dokumen/laporan_utama/Laporan_Akhir_FND_Production_Mobile_Edisyah_Putra_Waruwu.pdf

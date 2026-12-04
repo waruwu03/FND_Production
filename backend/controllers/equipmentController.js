@@ -1,20 +1,74 @@
 import { pool } from '../config/db.js'
 
-// Bug Fix #2: All functions now have try/catch
+// Bug Fix #2: All functions now have try/catch + Date-based availability calculation (Persamaan 2.1)
 export async function fetchEquipment(req, res) {
   try {
-    const { category } = req.query
+    const { category, date, excludeEventId } = req.query
     let query = 'SELECT * FROM equipment'
     const params = []
-    
+
     if (category) {
       query += ' WHERE category = ?'
       params.push(category)
     }
-    
+
     query += ' ORDER BY id DESC LIMIT 200'
     const [rows] = await pool.query(query, params)
-    res.json({ success: true, data: rows })
+
+    // Jika parameter ?date=YYYY-MM-DD diberikan, hitung sisa kapasitas berbasis tanggal sesuai Persamaan (2.1):
+    // sisa(a, t) = S_total(a) - SUM_{e in E_aktif(t)} q(a, e)
+    if (date) {
+      const dateStr = String(date).slice(0, 10)
+      const bookedParams = [dateStr]
+      let excludeClause = ''
+      if (excludeEventId) {
+        excludeClause = ' AND e.id != ?'
+        bookedParams.push(Number(excludeEventId))
+      }
+
+      const [bookedRows] = await pool.query(
+        `SELECT ee.equipment_id,
+                COALESCE(SUM(ee.quantity), 0) AS total_booked,
+                GROUP_CONCAT(DISTINCT e.name SEPARATOR ', ') AS event_names
+         FROM event_equipment ee
+         JOIN events e ON ee.event_id = e.id
+         WHERE e.event_date = ?
+           AND e.status NOT IN ('cancel', 'selesai')${excludeClause}
+         GROUP BY ee.equipment_id`,
+        bookedParams
+      )
+
+      const bookedMap = new Map()
+      for (const b of bookedRows) {
+        bookedMap.set(Number(b.equipment_id), {
+          totalBooked: Number(b.total_booked || 0),
+          eventNames: b.event_names || null,
+        })
+      }
+
+      const enriched = rows.map((item) => {
+        const totalCap = Number(item.total_stock) > 0 ? Number(item.total_stock) : Number(item.available_stock)
+        const bookedInfo = bookedMap.get(Number(item.id)) || { totalBooked: 0, eventNames: null }
+        const remainingOnDate = Math.max(0, totalCap - bookedInfo.totalBooked)
+        return {
+          ...item,
+          booked_on_date: bookedInfo.totalBooked,
+          remaining_on_date: remainingOnDate,
+          conflict_events: bookedInfo.eventNames,
+        }
+      })
+
+      return res.json({ success: true, data: enriched, date: dateStr })
+    }
+
+    const defaultRows = rows.map((item) => ({
+      ...item,
+      booked_on_date: Math.max(0, Number(item.total_stock || 0) - Number(item.available_stock || 0)),
+      remaining_on_date: Number(item.available_stock ?? item.total_stock ?? 0),
+      conflict_events: null,
+    }))
+
+    res.json({ success: true, data: defaultRows })
   } catch (error) {
     console.error('fetchEquipment error:', error)
     res.status(500).json({ success: false, error: 'Gagal mengambil data peralatan' })

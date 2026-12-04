@@ -1,0 +1,46 @@
+flowchart TD
+    %% =========================================================================
+    %% 1. FLOWCHART UTAMA: GAMBAR 3.2 PENERAPAN PESSIMISTIC LOCKING PEMBUATAN EVENT
+    %% =========================================================================
+    S1(["<b>1. MULAI</b>"]) --> S2[/"<b>2. Input Data Event (POST /api/events + JWT Bearer)</b><br/>event_name, client_name, event_date (DATE), location,<br/>equipment[{id, quantity}], crewIds"/]
+    S2 --> S3["<b>3. Validasi Input Permintaan (Backend Express.js)</b><br/>• Periksa kelengkapan data event & validitas tanggal event_date<br/>• Periksa identitas peralatan, jumlah kebutuhan (> 0), & identitas kru"]
+    S3 --> D1{"<b>Apakah Input Valid?</b><br/><i>(Skema & Parameter Lengkap)</i>"}
+
+    D1 -- "TIDAK" --> ERR400[/"<b>Kembalikan Respons Kesalahan Validasi (HTTP 400)</b><br/>Tampilkan informasi kesalahan validasi input kepada pengguna"/]
+    ERR400 --> CONN_A(("A"))
+
+    D1 -- "YA" --> S4["<b>4. Mulai Database Transaction (BEGIN TRANSACTION)</b><br/>• Akuisisi koneksi tunggal pool MySQL 8.4.3 InnoDB (await connection.beginTransaction())<br/>• Isolation Level: REPEATABLE READ | innodb_lock_wait_timeout = 50 detik"]
+    S4 --> S5["<b>5. Pengurutan ID Sumber Daya Menaik (Sorted IDs Ascending)</b><br/>• sortedEquipmentIds = [...new Set(equipIds)].sort((a, b) => a - b)<br/>• sortedCrewIds = [...new Set(crewIds)].sort((a, b) => a - b) [Cegah Circular-Wait Deadlock]"]
+    S5 --> S6["<b>6. Penerapan Pessimistic Locking (Row-Level Exclusive Lock / X-Lock)</b><br/>• SELECT id, name, total_stock FROM equipment WHERE id IN (sortedEquipmentIds) FOR UPDATE;<br/>• SELECT id FROM crew WHERE id IN (sortedCrewIds) FOR UPDATE;<br/>• Mengunci baris induk equipment & crew hingga transaksi selesai"]
+    S6 --> S7["<b>7. Validasi Ketersediaan Peralatan Berbasis Tanggal</b><br/>• SisaAlat = total_stock − COALESCE(SUM(ee.quantity), 0) pada event_date<br/>• Kueri: FROM event_equipment ee JOIN events e ON ee.event_id = e.id<br/>• Filter aktif: e.status NOT IN ('cancel', 'selesai') [Dasar: total_stock]"]
+    S7 --> D2{"<b>Apakah Seluruh Peralatan<br/>Mencukupi?</b><br/><i>(SisaAlat ≥ Kuantitas Diminta)</i>"}
+
+    D2 -- "TIDAK" --> RB_EQ["<b>ROLLBACK & Catat Konflik Alat</b><br/>• Identifikasi alat yang kurang & jalankan ROLLBACK TRANSACTION<br/>• INSERT booking_logs (status='conflict', transaksi terpisah)"]
+    RB_EQ --> OUT409_EQ[/"<b>Kembalikan HTTP 409 Conflict</b><br/>Tampilkan nama peralatan yang bentrok & sisa unit tersedia"/]
+    OUT409_EQ --> CONN_A
+
+    D2 -- "YA" --> S8["<b>8. Validasi Ketersediaan & Konflik Penugasan Kru</b><br/>• Periksa tabel crew, event_crew, & events pada event_date (bertipe DATE) yang sama<br/>• Kriteria konflik: kru telah bertugas di event aktif (e.status NOT IN ('cancel', 'selesai'))"]
+    S8 --> D3{"<b>Apakah Seluruh Kru<br/>Tersedia?</b><br/><i>(Bebas Konflik Tanggal)</i>"}
+
+    D3 -- "TIDAK" --> RB_CR["<b>ROLLBACK & Catat Konflik Kru</b><br/>• Identifikasi kru yang mengalami konflik & jalankan ROLLBACK TRANSACTION<br/>• INSERT booking_logs (status='conflict', transaksi terpisah)"]
+    RB_CR --> OUT409_CR[/"<b>Kembalikan HTTP 409 Conflict</b><br/>Tampilkan informasi nama kru & event yang mengalami konflik"/]
+    OUT409_CR --> CONN_A
+
+    D3 -- "YA" --> S9["<b>9. Penyimpanan Data Event & Alokasi (Di Dalam Transaksi Aktif)</b><br/>• 1. INSERT INTO events | 2. INSERT INTO event_equipment untuk setiap peralatan<br/>• 3. UPDATE equipment SET available_stock = GREATEST(available_stock - qty, 0) [nilai pendukung]<br/>• 4. INSERT INTO event_crew | 5. UPDATE crew SET status = 'on_job'"]
+    S9 --> D4{"<b>11. Apakah Seluruh Operasi<br/>Penyimpanan Berhasil?</b><br/><i>(Bebas Deadlock, Lock Timeout, & Error)</i>"}
+
+    D4 -- "TIDAK (Deadlock / Timeout / Error)" --> RB_ERR["<b>Penanganan Deadlock / Lock Wait Timeout / Error</b><br/>• Jalankan ROLLBACK TRANSACTION & lepaskan seluruh lock<br/>• INSERT booking_logs (status='error', transaksi terpisah)"]
+    RB_ERR --> OUT500[/"<b>Kembalikan HTTP 500 Internal Server Error</b><br/>Tampilkan informasi kegagalan sistem kepada pengguna"/]
+    OUT500 --> CONN_A
+
+    D4 -- "YA" --> CM["<b>Eksekusi COMMIT TRANSACTION & Lepaskan Seluruh Lock</b><br/>• Simpan permanen perubahan data & lepaskan seluruh X-Lock"]
+    CM --> S10["<b>10. Pencatatan Log Transaksi ke Tabel booking_logs (Status: 'success')</b><br/>• INSERT INTO booking_logs (user_id, event_id/name, event_date, status/result='success',<br/>  message/payload, duration_ms, created_at) [Sesuai Tabel 3.2 Baris 10 & eventsController.js]"]
+    S10 --> OUT201[/"<b>Kembalikan Respons HTTP 201 Created</b><br/>Tampilkan notifikasi event berhasil dibuat"/]
+    OUT201 --> S12(["<b>12. SELESAI</b>"])
+    CONN_A --> S12
+
+    classDef mono fill:#ffffff,stroke:#000000,stroke-width:1.8px,color:#000000;
+    classDef monoBold fill:#ffffff,stroke:#000000,stroke-width:2.2px,color:#000000,font-weight:bold;
+    class S2,S3,S4,S5,S6,S7,S8,S9,S10,CM,RB_EQ,RB_CR,RB_ERR,ERR400,OUT409_EQ,OUT409_CR,OUT500,OUT201 mono;
+    class S1,S12,D1,D2,D3,D4,CONN_A monoBold;
+

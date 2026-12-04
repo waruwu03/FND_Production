@@ -1,12 +1,21 @@
 import React, { useMemo, useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { View, Text, ScrollView, TouchableOpacity, RefreshControl, TextInput } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  RefreshControl,
+  TextInput,
+  StyleSheet,
+  Image,
+} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { api } from '../../services/api';
+import { api, getAssetUrl } from '../../services/api';
 import { EmptyState } from '../../components/FndUi';
-import { formatDate, getEventStatusMeta } from '../../utils/fnd';
+import { formatDate, getEventImage, getEventStatusMeta } from '../../utils/fnd';
 import { AnimatedButton } from '../../components/AnimatedButton';
 
 const FILTERS = ['Semua', 'Belum Dibaca'];
@@ -28,7 +37,7 @@ export const NotifikasiCrewScreen = ({ navigation }: any) => {
     try {
       const stored = await AsyncStorage.getItem('crew_read_notifications');
       if (stored) setReadNotifs(JSON.parse(stored));
-    } catch (e) {}
+    } catch {}
   };
 
   const markAsRead = async (id: string) => {
@@ -37,15 +46,15 @@ export const NotifikasiCrewScreen = ({ navigation }: any) => {
     setReadNotifs(updated);
     try {
       await AsyncStorage.setItem('crew_read_notifications', JSON.stringify(updated));
-    } catch (e) {}
+    } catch {}
   };
 
   const markAllAsRead = async () => {
-    const allIds = notifications.map(n => n.id);
+    const allIds = notifications.map((n) => n.id);
     setReadNotifs(allIds);
     try {
       await AsyncStorage.setItem('crew_read_notifications', JSON.stringify(allIds));
-    } catch (e) {}
+    } catch {}
   };
 
   useFocusEffect(
@@ -58,144 +67,188 @@ export const NotifikasiCrewScreen = ({ navigation }: any) => {
   const onRefresh = async () => {
     setRefreshing(true);
     await fetchTasks().catch(() => null);
+    await loadReadNotifs();
     setRefreshing(false);
   };
 
   const notifications = useMemo(() => {
-    return tasks.map((task) => {
-      const status = getEventStatusMeta(task.status);
-      const isNew = String(task.status).toLowerCase() === 'pending' || String(task.status).toLowerCase() === 'survey' || String(task.status).toLowerCase() === 'deal';
-      const isDone = String(task.status).toLowerCase() === 'selesai';
-      const isCancel = String(task.status).toLowerCase() === 'cancel';
-      
-      let title = 'Update Status Tugas';
-      let icon = 'calendar-outline';
-      let priorityColor = '#3B82F6'; // Blue
-      let iconBg = 'bg-blue-50';
-      
-      if (isNew) {
-        title = 'Tugas Baru Diberikan';
-        icon = 'briefcase-outline';
-        priorityColor = '#F97316'; // Orange
-        iconBg = 'bg-orange-50';
-      } else if (isDone) {
-        title = 'Tugas Selesai';
-        icon = 'checkmark-circle-outline';
-        priorityColor = '#10B981'; // Green
-        iconBg = 'bg-emerald-50';
-      } else if (isCancel) {
-        title = 'Tugas Dibatalkan';
-        icon = 'close-circle-outline';
-        priorityColor = '#EF4444'; // Red
-        iconBg = 'bg-red-50';
-      }
+    return tasks
+      .map((task) => {
+        const status = getEventStatusMeta(task.status);
+        const sLower = String(task.status).toLowerCase();
+        const isNew = sLower === 'pending' || sLower === 'survey' || sLower === 'deal';
+        const isDone = sLower === 'selesai';
+        const isCancel = sLower === 'cancel';
 
-      return {
-        id: `task-${task.id}-${task.status}`, // unique per status change
-        title,
-        desc: `${task.name} saat ini berstatus ${status.label}. Cek detail pekerjaan Anda.`,
-        time: formatDate(task.updated_at || task.event_date),
-        icon,
-        iconBg,
-        iconColor: priorityColor,
-        event: task,
-      };
-    }).sort((a, b) => new Date(b.event.updated_at || b.event.event_date).getTime() - new Date(a.event.updated_at || a.event.event_date).getTime());
+        let title = 'Update Status Tugas';
+        let icon = 'calendar';
+        let priorityColor = '#2563EB';
+        let iconBg = '#EFF6FF';
+
+        if (isNew) {
+          title = 'Tugas Baru Ditugaskan';
+          icon = 'briefcase';
+          priorityColor = '#F97316';
+          iconBg = '#FFF7ED';
+        } else if (isDone) {
+          title = 'Tugas Selesai Diverifikasi';
+          icon = 'checkmark-circle';
+          priorityColor = '#059669';
+          iconBg = '#ECFDF5';
+        } else if (isCancel) {
+          title = 'Tugas Dibatalkan';
+          icon = 'close-circle';
+          priorityColor = '#DC2626';
+          iconBg = '#FEF2F2';
+        }
+
+        const thumb = getAssetUrl(getEventImage(task)) || getEventImage(task);
+
+        return {
+          id: `task-${task.id}-${task.status}`,
+          title,
+          desc: `Event "${task.name}" (${formatDate(task.event_date)}) saat ini berstatus ${status.label}. Ketuk untuk melihat detail SOP & lokasi.`,
+          time: formatDate(task.updated_at || task.event_date),
+          icon,
+          iconBg,
+          iconColor: priorityColor,
+          thumb,
+          event: task,
+        };
+      })
+      .sort(
+        (a, b) =>
+          new Date(b.event.updated_at || b.event.event_date || Date.now()).getTime() -
+          new Date(a.event.updated_at || a.event.event_date || Date.now()).getTime()
+      );
   }, [tasks]);
 
-  const mappedNotifications = notifications.map(n => ({
+  const mappedNotifications = notifications.map((n) => ({
     ...n,
-    isRead: readNotifs.includes(n.id)
+    isRead: readNotifs.includes(n.id),
   }));
 
   const filtered = mappedNotifications.filter((item) => {
-    const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) || item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.desc.toLowerCase().includes(searchQuery.toLowerCase());
     if (!matchesSearch) return false;
-    
     if (filter === 'Belum Dibaca') return !item.isRead;
     return true;
   });
 
-  const unreadCount = mappedNotifications.filter(n => !n.isRead).length;
+  const unreadCount = mappedNotifications.filter((n) => !n.isRead).length;
 
   return (
-    <View className="flex-1 bg-crewBg">
-      <View style={{ paddingTop: insets.top + 10 }} className="bg-primary px-5 pb-5">
-        <View className="mb-4 flex-row items-center justify-between">
-          <TouchableOpacity onPress={() => navigation.getParent()?.openDrawer()} className="h-9 w-9 items-center justify-center rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
+    <View style={styles.root}>
+      {/* Header */}
+      <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
+        <View style={styles.headerTopRow}>
+          <TouchableOpacity
+            onPress={() => navigation.getParent()?.openDrawer?.()}
+            style={styles.iconBtn}
+          >
             <Ionicons name="menu-outline" size={22} color="#FFFFFF" />
           </TouchableOpacity>
-          <Text className="text-base font-extrabold text-white">Notifikasi</Text>
-          <View className="h-9 w-9 items-center justify-center rounded-full relative" style={{ backgroundColor: 'rgba(255,255,255,0.1)' }}>
+          <View style={{ alignItems: 'center' }}>
+            <Text style={styles.headerTitle}>Notifikasi Kru</Text>
+            <Text style={styles.headerSub}>
+              {unreadCount > 0 ? `${unreadCount} pemberitahuan baru` : 'Semua telah dibaca'}
+            </Text>
+          </View>
+          <View style={styles.iconBtn}>
             <Ionicons name="notifications" size={18} color="#F97316" />
-            {unreadCount > 0 && (
-              <View className="absolute top-2 right-2 h-2.5 w-2.5 rounded-full bg-red-500 border border-primary" />
-            )}
+            {unreadCount > 0 && <View style={styles.headerDot} />}
           </View>
         </View>
 
-        <View className="flex-row items-center rounded-xl px-3.5 py-2" style={{ backgroundColor: 'rgba(255,255,255,0.1)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)' }}>
-          <Ionicons name="search-outline" size={16} color="rgba(255,255,255,0.5)" />
+        {/* Search Input */}
+        <View style={styles.searchBox}>
+          <Ionicons name="search-outline" size={16} color="#94A3B8" />
           <TextInput
-            placeholder="Cari notifikasi..."
-            placeholderTextColor="rgba(255,255,255,0.4)"
-            className="flex-1 ml-2.5 text-white text-xs p-0 font-medium"
+            placeholder="Cari nama event atau tugas..."
+            placeholderTextColor="#94A3B8"
+            style={styles.searchInput}
             value={searchQuery}
             onChangeText={setSearchQuery}
           />
-        </View>
-      </View>
-
-      <View className="bg-primary pb-3 px-4 flex-row justify-between items-center">
-        <View className="flex-row rounded-[14px] p-1 w-2/3" style={{ backgroundColor: 'rgba(0,0,0,0.2)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.05)' }}>
-          {FILTERS.map((tab) => (
-            <TouchableOpacity
-              key={tab}
-              onPress={() => setFilter(tab)}
-              className={`flex-1 items-center rounded-[10px] py-2 ${filter === tab ? 'bg-white' : ''}`}
-              style={filter === tab ? { shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 } : undefined}
-            >
-              <Text className={`text-[11px] font-bold ${filter === tab ? 'text-primary' : ''}`} style={filter !== tab ? { color: 'rgba(255,255,255,0.6)' } : undefined}>{tab}</Text>
+          {searchQuery ? (
+            <TouchableOpacity onPress={() => setSearchQuery('')}>
+              <Ionicons name="close-circle" size={16} color="#94A3B8" />
             </TouchableOpacity>
-          ))}
+          ) : null}
         </View>
-        {unreadCount > 0 && (
-          <TouchableOpacity onPress={markAllAsRead} className="px-2 py-2">
-            <Text className="text-[10px] font-bold text-crewAccent">Tandai Semua Dibaca</Text>
-          </TouchableOpacity>
-        )}
+
+        {/* Filter & Mark All Row */}
+        <View style={styles.filterRow}>
+          <View style={styles.segmentedControl}>
+            {FILTERS.map((tab) => {
+              const active = filter === tab;
+              return (
+                <TouchableOpacity
+                  key={tab}
+                  onPress={() => setFilter(tab)}
+                  style={[styles.segmentBtn, active && styles.segmentBtnActive]}
+                >
+                  <Text style={[styles.segmentText, active && styles.segmentTextActive]}>
+                    {tab}
+                    {tab === 'Belum Dibaca' && unreadCount > 0 ? ` (${unreadCount})` : ''}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          {unreadCount > 0 && (
+            <TouchableOpacity onPress={markAllAsRead} style={styles.markAllBtn}>
+              <Text style={styles.markAllText}>Tandai Dibaca</Text>
+            </TouchableOpacity>
+          )}
+        </View>
       </View>
 
+      {/* Notification List */}
       <ScrollView
-        className="flex-1 px-4 mt-4"
+        style={{ flex: 1 }}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#F97316" />}
-        contentContainerStyle={{ paddingBottom: 110 }}
+        contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
       >
         {filtered.length === 0 ? (
-          <EmptyState icon="notifications-outline" title="Belum ada notifikasi" description="Notifikasi tugas baru akan muncul di sini." />
+          <EmptyState
+            icon="notifications-outline"
+            title="Tidak ada notifikasi"
+            description="Pemberitahuan penugasan baru dari Admin Operasional akan tampil di sini."
+          />
         ) : (
           filtered.map((notif: any) => (
             <AnimatedButton
               key={notif.id}
-              className={`mb-3 flex-row items-center rounded-2xl border ${!notif.isRead ? 'bg-orange-50' : 'border-slate-100 bg-white'} p-4`}
-              style={{ elevation: !notif.isRead ? 2 : 1, shadowColor: '#0F172A', shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, ...(!notif.isRead ? { borderColor: 'rgba(249,115,22,0.3)' } : {}) }}
+              style={[styles.notifCard, !notif.isRead && styles.notifCardUnread]}
               onPress={() => {
                 markAsRead(notif.id);
-                if (notif.event) navigation.navigate('DetailTugas', { taskId: notif.event.id, event: notif.event });
+                if (notif.event) {
+                  navigation.navigate('DetailTugas', { taskId: notif.event.id, event: notif.event });
+                }
               }}
             >
-              <View className={`mr-4 h-11 w-11 items-center justify-center rounded-2xl border border-white ${notif.iconBg}`} style={{ elevation: 2, shadowColor: notif.iconColor, shadowOpacity: 0.2, shadowRadius: 8 }}>
+              <View style={[styles.notifIconBox, { backgroundColor: notif.iconBg }]}>
                 <Ionicons name={notif.icon as any} size={20} color={notif.iconColor} />
               </View>
-              <View className="flex-1">
-                <View className="flex-row items-start justify-between">
-                  <Text className="mr-3 flex-1 text-sm font-extrabold text-primary">{notif.title}</Text>
-                  {!notif.isRead && <View className="h-2 w-2 rounded-full bg-crewAccent mt-1.5" />}
+              <View style={{ flex: 1 }}>
+                <View style={styles.notifHeaderRow}>
+                  <Text style={styles.notifTitle} numberOfLines={1}>
+                    {notif.title}
+                  </Text>
+                  {!notif.isRead && <View style={styles.unreadDot} />}
                 </View>
-                <Text className="mt-1 text-xs leading-5 text-slate-500" numberOfLines={2}>{notif.desc}</Text>
-                <Text className="mt-2 text-[10px] font-bold text-slate-400">{notif.time}</Text>
+                <Text style={styles.notifDesc} numberOfLines={2}>
+                  {notif.desc}
+                </Text>
+                <Text style={styles.notifTime}>{notif.time}</Text>
               </View>
+              {notif.thumb ? (
+                <Image source={{ uri: notif.thumb }} style={styles.notifThumb} resizeMode="cover" />
+              ) : null}
             </AnimatedButton>
           ))
         )}
@@ -204,3 +257,168 @@ export const NotifikasiCrewScreen = ({ navigation }: any) => {
   );
 };
 
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: '#F8FAFC',
+  },
+  header: {
+    backgroundColor: '#0F172A',
+    paddingHorizontal: 20,
+    paddingBottom: 16,
+  },
+  headerTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 14,
+  },
+  iconBtn: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  headerDot: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#EF4444',
+  },
+  headerTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  headerSub: {
+    fontSize: 11,
+    color: '#94A3B8',
+    marginTop: 1,
+  },
+  searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(255,255,255,0.1)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.12)',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    height: 42,
+    marginBottom: 12,
+  },
+  searchInput: {
+    flex: 1,
+    marginLeft: 8,
+    color: '#FFFFFF',
+    fontSize: 12.5,
+  },
+  filterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  segmentedControl: {
+    flexDirection: 'row',
+    backgroundColor: 'rgba(0,0,0,0.25)',
+    borderRadius: 12,
+    padding: 3,
+    flex: 1,
+    maxWidth: 240,
+  },
+  segmentBtn: {
+    flex: 1,
+    paddingVertical: 7,
+    borderRadius: 10,
+    alignItems: 'center',
+  },
+  segmentBtnActive: {
+    backgroundColor: '#FFFFFF',
+  },
+  segmentText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: 'rgba(255,255,255,0.65)',
+  },
+  segmentTextActive: {
+    color: '#0F172A',
+  },
+  markAllBtn: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  markAllText: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: '#F97316',
+  },
+  listContent: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 32,
+  },
+  notifCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    padding: 14,
+    marginBottom: 12,
+  },
+  notifCardUnread: {
+    backgroundColor: '#FFFBF7',
+    borderColor: '#FED7AA',
+  },
+  notifIconBox: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  notifHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  notifTitle: {
+    flex: 1,
+    marginRight: 8,
+    fontSize: 13.5,
+    fontWeight: '800',
+    color: '#0F172A',
+  },
+  unreadDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+    backgroundColor: '#F97316',
+  },
+  notifDesc: {
+    marginTop: 3,
+    fontSize: 12,
+    lineHeight: 17,
+    color: '#64748B',
+  },
+  notifTime: {
+    marginTop: 6,
+    fontSize: 10.5,
+    fontWeight: '700',
+    color: '#94A3B8',
+  },
+  notifThumb: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
+    marginLeft: 10,
+    backgroundColor: '#E2E8F0',
+  },
+});

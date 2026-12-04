@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="860" viewBox="0 0 1660 860" style="font-family: 'Segoe UI', Arial, sans-serif; background: #FFFFFF;">
+  <rect x="0" y="0" width="1660" height="860" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#111"/></marker>
+  </defs>
+
+  <text x="830" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#000">BPMN PROSES BISNIS USULAN — VALIDASI TRANSAKSIONAL &amp; PESSIMISTIC LOCKING</text>
+  <text x="830" y="56" text-anchor="middle" font-size="13" fill="#444">Integrasi Siklus Pemesanan Real-Time (&lt; 1 Detik) dengan Database Transaction ACID &amp; Audit Trail (booking_logs)</text>
+
+  <rect x="30" y="75" width="1600" height="750" fill="#FFFFFF" stroke="#000" stroke-width="2"/>
+  <!-- Lanes -->
+  <rect x="30" y="75" width="60" height="190" fill="#EAEAEA" stroke="#000" stroke-width="1.5"/>
+  <text x="60" y="170" text-anchor="middle" transform="rotate(-90 60 170)" font-size="14" font-weight="700">KLIEN / ADMIN</text>
+  <rect x="90" y="75" width="1540" height="190" fill="#FFFFFF" stroke="#000" stroke-width="1.5"/>
+
+  <rect x="30" y="265" width="60" height="210" fill="#EAEAEA" stroke="#000" stroke-width="1.5"/>
+  <text x="60" y="370" text-anchor="middle" transform="rotate(-90 60 370)" font-size="14" font-weight="700">PORTAL WEB NEXT.JS</text>
+  <rect x="90" y="265" width="1540" height="210" fill="#FAFAFA" stroke="#000" stroke-width="1.5"/>
+
+  <rect x="30" y="475" width="60" height="350" fill="#EAEAEA" stroke="#000" stroke-width="1.5"/>
+  <text x="60" y="650" text-anchor="middle" transform="rotate(-90 60 650)" font-size="13.5" font-weight="700">EXPRESS API &amp; MYSQL INNODB</text>
+  <rect x="90" y="475" width="1540" height="350" fill="#FFFFFF" stroke="#000" stroke-width="1.5"/>
+
+  <!-- Start -->
+  <circle cx="145" cy="170" r="22" fill="#FFF" stroke="#000" stroke-width="2.5"/>
+  <text x="145" y="212" text-anchor="middle" font-size="12" font-weight="600">Mulai</text>
+
+  <rect x="200" y="130" width="215" height="80" rx="10" fill="#FFF" stroke="#000" stroke-width="1.8"/>
+  <text x="307" y="162" text-anchor="middle" font-size="12.5" font-weight="700">Pilih Tanggal, Alat &amp;</text>
+  <text x="307" y="182" text-anchor="middle" font-size="12.5" font-weight="700">Kru di Form Pemesanan</text>
+  <line x1="167" y1="170" x2="200" y2="170" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+  <!-- Portal Web validation & POST -->
+  <line x1="307" y1="210" x2="307" y2="325" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="195" y="325" width="225" height="82" rx="10" fill="#FFF" stroke="#000" stroke-width="1.8"/>
+  <text x="307" y="356" text-anchor="middle" font-size="12.5" font-weight="700">Tampilkan Sisa Stok Tanggal</text>
+  <text x="307" y="376" text-anchor="middle" font-size="11.5" fill="#333">&amp; Kirim POST /api/events</text>
+  <text x="307" y="394" text-anchor="middle" font-size="11" fill="#555">(Bearer JWT + Payload JSON)</text>
+
+  <!-- Backend TX Step 1 -->
+  <line x1="307" y1="407" x2="307" y2="525" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="190" y="525" width="235" height="88" rx="10" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="307" y="555" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">BEGIN TRANSACTION &amp;</text>
+  <text x="307" y="575" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Sort IDs Ascending</text>
+  <text x="307" y="596" text-anchor="middle" font-size="11" fill="#1E3A8A">(Cegah Deadlock Circular-Wait)</text>
+
+  <!-- Backend Step 2 FOR UPDATE -->
+  <line x1="425" y1="569" x2="475" y2="569" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="475" y="525" width="245" height="88" rx="10" fill="#EEF2FF" stroke="#1E3A8A" stroke-width="1.8"/>
+  <text x="597" y="555" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Pessimistic Locking</text>
+  <text x="597" y="575" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">SELECT ... FOR UPDATE</text>
+  <text x="597" y="596" text-anchor="middle" font-size="11" fill="#1E3A8A">(X-Lock Baris Induk equipment &amp; crew)</text>
+
+  <!-- Backend Step 3 Date-based Availability & Crew check -->
+  <line x1="720" y1="569" x2="770" y2="569" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="770" y="525" width="250" height="88" rx="10" fill="#FFFFFF" stroke="#000" stroke-width="1.8"/>
+  <text x="895" y="554" text-anchor="middle" font-size="12.5" font-weight="700">Validasi Kapasitas Tanggal</text>
+  <text x="895" y="574" text-anchor="middle" font-size="11.5" fill="#111">Sisa = total_stock - Σ q(aktif)</text>
+  <text x="895" y="594" text-anchor="middle" font-size="11.5" fill="#111">&amp; Cek Bentrok Jadwal Kru</text>
+
+  <!-- Gateway -->
+  <line x1="1020" y1="569" x2="1070" y2="569" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <polygon points="1110,529 1150,569 1110,609 1070,569" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <text x="1110" y="575" text-anchor="middle" font-size="22" font-weight="700">×</text>
+  <text x="1110" y="516" text-anchor="middle" font-size="12" font-weight="700">Stok &amp; Kru Aman?</text>
+
+  <!-- Branch Ya (Top path in backend) -->
+  <line x1="1150" y1="569" x2="1220" y2="569" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <text x="1182" y="559" font-size="12" font-weight="700" fill="#15803D">Ya</text>
+  <rect x="1220" y="525" width="265" height="88" rx="10" fill="#DCFCE7" stroke="#15803D" stroke-width="1.8"/>
+  <text x="1352" y="554" text-anchor="middle" font-size="12.5" font-weight="700" fill="#14532D">INSERT Event &amp; Alokasi</text>
+  <text x="1352" y="574" text-anchor="middle" font-size="12" font-weight="700" fill="#14532D">COMMIT + Lepas X-Lock</text>
+  <text x="1352" y="594" text-anchor="middle" font-size="11" fill="#14532D">Log booking_logs ('success') | HTTP 201</text>
+
+  <!-- Branch Tidak (Bottom path in backend) -->
+  <polyline points="1110,609 1110,725 1220,725" fill="none" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <text x="1152" y="715" font-size="12" font-weight="700" fill="#B91C1C">Tidak</text>
+  <rect x="1220" y="680" width="265" height="88" rx="10" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.8"/>
+  <text x="1352" y="710" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7F1D1D">ROLLBACK &amp; Lepas X-Lock</text>
+  <text x="1352" y="730" text-anchor="middle" font-size="11.5" fill="#7F1D1D">Catat booking_logs ('conflict')</text>
+  <text x="1352" y="750" text-anchor="middle" font-size="11" font-weight="700" fill="#7F1D1D">Kirim HTTP 409 Conflict + Sisa Unit</text>
+
+  <!-- Response to Next.js UI -->
+  <line x1="1285" y1="525" x2="1285" y2="407" stroke="#15803D" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <polyline points="1485,725 1515,725 1515,366 1440,366" fill="none" stroke="#B91C1C" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+  <rect x="1185" y="325" width="255" height="82" rx="10" fill="#FFF" stroke="#000" stroke-width="1.8"/>
+  <text x="1312" y="356" text-anchor="middle" font-size="12.5" font-weight="700">Tampilkan Notifikasi Instan:</text>
+  <text x="1312" y="376" text-anchor="middle" font-size="11.5" fill="#15803D">Toast Sukses / Jadwal Terkunci</text>
+  <text x="1312" y="395" text-anchor="middle" font-size="11.5" fill="#B91C1C">atau Alert Merah Sisa Stok (HTTP 409)</text>
+
+  <!-- Klien terima feedback & Selesai -->
+  <line x1="1312" y1="325" x2="1312" y2="210" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <rect x="1195" y="130" width="235" height="80" rx="10" fill="#FFF" stroke="#000" stroke-width="1.8"/>
+  <text x="1312" y="162" text-anchor="middle" font-size="12.5" font-weight="700">Terima Status Kepastian</text>
+  <text x="1312" y="182" text-anchor="middle" font-size="12" fill="#333">Pesanan / Penyesuaian Kuantitas</text>
+
+  <line x1="1430" y1="170" x2="1520" y2="170" stroke="#000" stroke-width="1.6" marker-end="url(#arr2)"/>
+  <circle cx="1544" cy="170" r="20" fill="#FFF" stroke="#000" stroke-width="4.5"/>
+  <text x="1544" y="212" text-anchor="middle" font-size="12" font-weight="600">Selesai</text>
+</svg>

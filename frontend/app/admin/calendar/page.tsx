@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calendar } from "@/components/ui/calendar"
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { MapPin, Clock, Calendar as CalendarIcon } from "lucide-react"
+import { MapPin, Clock, Calendar as CalendarIcon, User, ArrowUpRight, AlertTriangle } from "lucide-react"
+import Link from "next/link"
 import { EventStatus } from "@/lib/types"
 
 const statusColors: Record<EventStatus, string> = {
@@ -95,30 +96,86 @@ export default function AdminCalendarPage() {
                   </p>
                 </div>
               ) : (
-                <div className="space-y-4">
-                  {selectedDateEvents.map((event) => (
-                    <div key={event.id} className="p-4 rounded-lg border border-border bg-sidebar hover:bg-sidebar-accent transition-colors">
-                      <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <h4 className="font-semibold">{event.name}</h4>
-                          <p className="text-sm text-muted-foreground">{event.type}</p>
+                <div className="space-y-3">
+                  {selectedDateEvents.map((event) => {
+                    const hasFallback = Boolean(event.allocation_notes)
+                    const isRelay = hasFallback && String(event.allocation_notes).toLowerCase().includes("estafet")
+                    return (
+                      <Link
+                        key={event.id}
+                        href={`/admin/events/${event.id}`}
+                        className="group block rounded-xl border border-border bg-card text-card-foreground p-4 shadow-sm hover:shadow-md hover:border-primary/40 transition-all relative overflow-hidden"
+                      >
+                        <div
+                          className={`absolute left-0 top-0 bottom-0 w-1 ${
+                            hasFallback
+                              ? isRelay
+                                ? "bg-blue-500"
+                                : "bg-amber-500"
+                              : "bg-primary"
+                          }`}
+                        />
+                        <div className="pl-2 space-y-2.5">
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h4 className="font-semibold text-base text-foreground group-hover:text-primary transition-colors truncate">
+                                  {event.name}
+                                </h4>
+                                {hasFallback && (
+                                  <Badge
+                                    variant="outline"
+                                    className={
+                                      isRelay
+                                        ? "bg-blue-50 text-blue-700 border-blue-200 text-[10px]"
+                                        : "bg-amber-50 text-amber-700 border-amber-200 text-[10px]"
+                                    }
+                                  >
+                                    {isRelay ? "Estafet Event" : "Pinjam Vendor"}
+                                  </Badge>
+                                )}
+                              </div>
+                              <p className="text-xs font-medium text-muted-foreground mt-0.5">
+                                {event.type}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <Badge variant="outline" className={`capitalize ${statusColors[event.status as EventStatus] || ""}`}>
+                                {event.status}
+                              </Badge>
+                              <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-muted-foreground pt-1 border-t border-border/60">
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <User className="h-3.5 w-3.5 text-primary/80 shrink-0" />
+                              <span className="truncate font-medium text-foreground/80">
+                                {event.client_name || "Admin"}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1.5 min-w-0">
+                              <MapPin className="h-3.5 w-3.5 text-primary/80 shrink-0" />
+                              <span className="truncate">{event.location}</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <Clock className="h-3.5 w-3.5 text-primary/80 shrink-0" />
+                              <span>
+                                {event.start_time || "09:00"} – {event.end_time || "Selesai"}
+                              </span>
+                            </div>
+                          </div>
+
+                          {hasFallback && (
+                            <div className="flex items-start gap-1.5 rounded-md bg-amber-50/70 border border-amber-200/80 px-2.5 py-1.5 text-[11px] text-amber-900">
+                              <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0 mt-0.5" />
+                              <span className="line-clamp-2">{event.allocation_notes}</span>
+                            </div>
+                          )}
                         </div>
-                        <Badge variant="outline" className={statusColors[event.status as EventStatus]}>
-                          {event.status}
-                        </Badge>
-                      </div>
-                      <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <MapPin className="h-3 w-3" />
-                          {event.location}
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Clock className="h-3 w-3" />
-                          {event.start_time || "09:00"} - {event.end_time || "Selesai"}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
+                      </Link>
+                    )
+                  })}
                 </div>
               )}
             </ScrollArea>

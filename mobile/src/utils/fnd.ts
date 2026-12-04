@@ -9,6 +9,9 @@ export type ServiceItem = {
   price: number;
   image: string;
   stock?: number;
+  available?: number;
+  totalStock?: number;
+  bookedOnDate?: number;
 };
 
 export const eventImages = [
@@ -203,6 +206,8 @@ export function buildServicesFromEquipment(equipment: any[] = []) {
 
   return equipment.map((item) => {
     const category = inferServiceCategory(item.name, item.category);
+    const avail = Number(item.remaining_on_date ?? item.available_stock ?? item.availableStock ?? item.total_stock ?? 3);
+    const total = Number(item.total_stock ?? item.available_stock ?? 3);
     return {
       id: `equipment-${item.id}`,
       equipmentId: Number(item.id),
@@ -211,7 +216,10 @@ export function buildServicesFromEquipment(equipment: any[] = []) {
       description: item.description || defaultServiceDescription(category),
       price: categoryPrice[category] || 500000,
       image: item.image_url || serviceImages[category] || serviceImages.Lighting,
-      stock: Number(item.available_stock ?? item.availableStock ?? 0),
+      stock: avail,
+      available: avail,
+      totalStock: total,
+      bookedOnDate: Number(item.booked_on_date ?? 0),
     };
   });
 }

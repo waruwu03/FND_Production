@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="820" viewBox="0 0 1660 820" style="font-family: 'Segoe UI', Arial, sans-serif; background: #FFFFFF;">
+  <rect x="0" y="0" width="1660" height="820" fill="#FFFFFF"/>
+  <defs>
+    <marker id="arrB" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#000"/></marker>
+    <marker id="arrBrev" markerWidth="10" markerHeight="10" refX="2" refY="3.5" orient="auto"><polygon points="9 0, 0 3.5, 9 7" fill="#000"/></marker>
+  </defs>
+
+  <text x="830" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#000">ARSITEKTUR SISTEM TIGA LAPIS (3-TIER ARCHITECTURE) — FND PRODUCTION</text>
+  <text x="830" y="60" text-anchor="middle" font-size="13.5" fill="#444">Pemisahan Lapisan Presentasi (Next.js 16), Logika Transaksional (Express.js), dan Persistensi &amp; Locking (MySQL 8.4.3 InnoDB)</text>
+
+  <!-- TIER 1 -->
+  <rect x="35" y="95" width="440" height="670" rx="10" fill="#F8FAFC" stroke="#1E3A8A" stroke-width="2.2"/>
+  <rect x="35" y="95" width="440" height="46" rx="10" fill="#1E3A8A"/>
+  <rect x="35" y="128" width="440" height="13" fill="#1E3A8A"/>
+  <text x="255" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFF">1. PRESENTATION LAYER (CLIENT TIER)</text>
+
+  <rect x="60" y="170" width="390" height="295" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+  <text x="255" y="200" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E3A8A">Portal Web Admin &amp; Klien (Next.js 16)</text>
+  <text x="255" y="220" text-anchor="middle" font-size="12" fill="#444">React 19 • TypeScript • Tailwind CSS • Port 3000</text>
+  <line x1="80" y1="234" x2="430" y2="234" stroke="#CBD5E1"/>
+  <text x="80" y="262" font-size="12.5" fill="#111">• Form Pemesanan Event (/admin/events/new)</text>
+  <text x="80" y="290" font-size="12.5" fill="#111">• Pemilih Tanggal &amp; Sisa Kapasitas Real-Time</text>
+  <text x="80" y="318" font-size="12.5" fill="#111">• Manajemen Inventaris Alat &amp; Jadwal Kru</text>
+  <text x="80" y="346" font-size="12.5" fill="#111">• Dashboard Laporan &amp; Audit Log (booking_logs)</text>
+  <text x="80" y="374" font-size="12.5" fill="#111">• Komponen Sonner Toast Notifikasi HTTP 409</text>
+  <text x="80" y="402" font-size="12.5" fill="#111">• Modul Simulasi Konkurensi Paralel</text>
+  <text x="80" y="438" font-size="11.5" font-style="italic" fill="#555">Aktor: Pemilik (Owner), Admin, dan Klien</text>
+
+  <rect x="60" y="495" width="390" height="235" rx="8" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.6"/>
+  <text x="255" y="525" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1E3A8A">Aplikasi Mobile (React Native / Expo SDK 52)</text>
+  <text x="255" y="545" text-anchor="middle" font-size="12" fill="#444">Pendukung Lapangan Kru &amp; Klien (REST Client)</text>
+  <line x1="80" y1="559" x2="430" y2="559" stroke="#CBD5E1"/>
+  <text x="80" y="587" font-size="12.5" fill="#111">• Autentikasi Sesi Bearer JWT &amp; Refresh Token</text>
+  <text x="80" y="615" font-size="12.5" fill="#111">• Pemantauan Jadwal Event &amp; Penugasan Kru</text>
+  <text x="80" y="643" font-size="12.5" fill="#111">• Presensi Check-in/Check-out Lapangan (GPS)</text>
+  <text x="80" y="685" font-size="11.5" font-style="italic" fill="#555">(Berperan sebagai konsumen endpoint backend)</text>
+
+  <!-- TIER 2 -->
+  <rect x="585" y="95" width="500" height="670" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2.2"/>
+  <rect x="585" y="95" width="500" height="46" rx="10" fill="#B45309"/>
+  <rect x="585" y="128" width="500" height="13" fill="#B45309"/>
+  <text x="835" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFF">2. APPLICATION LOGIC LAYER (SERVER TIER)</text>
+
+  <rect x="615" y="170" width="440" height="125" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <text x="835" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">REST API Gateway &amp; Middleware (Express.js ^4.18.4)</text>
+  <text x="835" y="218" text-anchor="middle" font-size="12" fill="#444">Node.js v24.14.0 • Port 4000 • Rate Limiter &amp; Helmet</text>
+  <text x="635" y="248" font-size="12" fill="#111">• Verifikasi Token JWT (middlewares/auth.js) &amp; RBAC</text>
+  <text x="635" y="272" font-size="12" fill="#111">• Validasi Skema Request (schemas.js via Zod) &amp; CORS</text>
+
+  <rect x="615" y="320" width="440" height="115" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <text x="835" y="348" text-anchor="middle" font-size="14" font-weight="700" fill="#92400E">Route Controllers (backend/controllers/*)</text>
+  <text x="635" y="378" font-size="12" fill="#111">• eventsController.js (POST /events, PUT /events/:id)</text>
+  <text x="635" y="400" font-size="12" fill="#111">• equipmentController.js, crewController.js, reportsController.js</text>
+  <text x="635" y="422" font-size="12" fill="#111">• Pemetaan Respons HTTP 201 / HTTP 409 / HTTP 500</text>
+
+  <rect x="615" y="460" width="440" height="165" rx="8" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+  <text x="835" y="488" text-anchor="middle" font-size="14" font-weight="700" fill="#78350F">Concurrency &amp; Transaction Manager</text>
+  <text x="635" y="516" font-size="12" font-weight="700" fill="#111">• Varian B (bookingTransaction.js):</text>
+  <text x="650" y="536" font-size="11.5" fill="#111">createEventWithLocking() &amp; updateEventWithLocking()</text>
+  <text x="650" y="556" font-size="11.5" fill="#111">Sorted IDs Ascending + SELECT ... FOR UPDATE + writeBookingLog()</text>
+  <text x="635" y="584" font-size="12" font-weight="700" fill="#111">• Varian A (bookingNoLock.js — Baseline Pengujian):</text>
+  <text x="650" y="604" font-size="11.5" fill="#111">createEventWithoutLocking() (/api/events/benchmark/no-lock)</text>
+
+  <rect x="615" y="648" width="440" height="82" rx="8" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6"/>
+  <text x="835" y="678" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92400E">Connection Pool Manager (backend/config/db.js)</text>
+  <text x="835" y="704" text-anchor="middle" font-size="12" fill="#111">mysql2/promise ^3.6.0 (waitForConnections: true, connectionLimit: 10)</text>
+
+  <!-- Vertical flow inside Tier 2 -->
+  <line x1="835" y1="295" x2="835" y2="320" stroke="#000" stroke-width="1.6" marker-end="url(#arrB)"/>
+  <line x1="835" y1="435" x2="835" y2="460" stroke="#000" stroke-width="1.6" marker-end="url(#arrB)"/>
+  <line x1="835" y1="625" x2="835" y2="648" stroke="#000" stroke-width="1.6" marker-end="url(#arrB)"/>
+
+  <!-- TIER 3 -->
+  <rect x="1195" y="95" width="430" height="670" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2.2"/>
+  <rect x="1195" y="95" width="430" height="46" rx="10" fill="#15803D"/>
+  <rect x="1195" y="128" width="430" height="13" fill="#15803D"/>
+  <text x="1410" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#FFF">3. DATA PERSISTENCE LAYER (DATABASE)</text>
+
+  <rect x="1220" y="170" width="380" height="560" rx="8" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8"/>
+  <text x="1410" y="205" text-anchor="middle" font-size="15" font-weight="700" fill="#14532D">MySQL 8.4.3 Community Server</text>
+  <text x="1410" y="227" text-anchor="middle" font-size="12.5" font-weight="600" fill="#15803D">Storage Engine: InnoDB (Port 3306)</text>
+  <text x="1410" y="247" text-anchor="middle" font-size="12" fill="#333">Isolation Level: REPEATABLE READ</text>
+  <line x1="1240" y1="264" x2="1580" y2="264" stroke="#BBF7D0"/>
+
+  <rect x="1240" y="285" width="340" height="120" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.3"/>
+  <text x="1410" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#14532D">Mekanisme Transaksi &amp; Locking</text>
+  <text x="1255" y="335" font-size="12" fill="#111">• Transaksi Atomik (BEGIN / COMMIT / ROLLBACK)</text>
+  <text x="1255" y="357" font-size="12" fill="#111">• Exclusive Row-Level Lock (X-Lock) via FOR UPDATE</text>
+  <text x="1255" y="379" font-size="12" fill="#111">• Foreign Key Integrity &amp; CHECK Stock &gt;= 0</text>
+
+  <rect x="1240" y="428" width="340" height="275" rx="6" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+  <text x="1410" y="454" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">Skema Basis Data (database/schema.sql)</text>
+  <text x="1255" y="482" font-size="12" font-weight="700" fill="#111">7 Tabel Inti Transaksi &amp; Audit:</text>
+  <text x="1255" y="504" font-size="12" fill="#222">1. users (RBAC)      5. event_equipment</text>
+  <text x="1255" y="524" font-size="12" fill="#222">2. equipment [X-Lock] 6. event_crew</text>
+  <text x="1255" y="544" font-size="12" fill="#222">3. crew [X-Lock]     7. booking_logs</text>
+  <text x="1255" y="564" font-size="12" fill="#222">4. events (Induk Acara)</text>
+  <line x1="1255" y1="582" x2="1565" y2="582" stroke="#E2E8F0"/>
+  <text x="1255" y="606" font-size="12" font-weight="700" fill="#111">4 Tabel Pendukung Lainnya:</text>
+  <text x="1255" y="628" font-size="12" fill="#444">refresh_tokens, payments, event_checkins,</text>
+  <text x="1255" y="648" font-size="12" fill="#444">dan notifications</text>
+  <text x="1255" y="684" font-size="11.5" font-style="italic" fill="#15803D">Validasi tanggal mengecualikan status 'cancel'/'selesai'</text>
+
+  <!-- Inter-Tier Arrows -->
+  <line x1="475" y1="230" x2="585" y2="230" stroke="#000" stroke-width="2" marker-start="url(#arrBrev)" marker-end="url(#arrB)"/>
+  <text x="530" y="200" text-anchor="middle" font-size="11.5" font-weight="700">HTTP/JSON</text>
+  <text x="530" y="216" text-anchor="middle" font-size="11">REST API</text>
+  <text x="530" y="252" text-anchor="middle" font-size="10.5" fill="#444">(201 / 409)</text>
+
+  <line x1="475" y1="580" x2="585" y2="270" stroke="#000" stroke-width="1.6" stroke-dasharray="5,3" marker-start="url(#arrBrev)" marker-end="url(#arrB)"/>
+
+  <line x1="1085" y1="688" x2="1195" y2="688" stroke="#000" stroke-width="2" marker-start="url(#arrBrev)" marker-end="url(#arrB)"/>
+  <text x="1140" y="654" text-anchor="middle" font-size="11.5" font-weight="700">TCP / MySQL</text>
+  <text x="1140" y="670" text-anchor="middle" font-size="10.5">FOR UPDATE /</text>
+  <text x="1140" y="708" text-anchor="middle" font-size="10.5">COMMIT / ROLLBACK</text>
+</svg>

@@ -1,0 +1,89 @@
+erDiagram
+    users {
+        INT id PK "AUTO_INCREMENT"
+        VARCHAR_120 name "NOT NULL"
+        VARCHAR_180 email UK "NOT NULL, UNIQUE"
+        VARCHAR_255 password "NOT NULL"
+        ENUM role "admin, client, crew (DEFAULT client)"
+        VARCHAR_20 phone "NULL"
+        VARCHAR_255 avatar_url "NULL"
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP"
+        TIMESTAMP updated_at "ON UPDATE CURRENT_TIMESTAMP"
+    }
+
+    equipment {
+        INT id PK "AUTO_INCREMENT (Target X-Lock FOR UPDATE)"
+        VARCHAR_140 name "NOT NULL, INDEX idx_equipment_name"
+        TEXT description "NULL"
+        VARCHAR_80 category "NULL"
+        VARCHAR_255 image_url "NULL"
+        INT total_stock "NOT NULL, CHECK >= 0"
+        INT available_stock "NOT NULL, CHECK >= 0"
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP"
+        TIMESTAMP updated_at "ON UPDATE CURRENT_TIMESTAMP"
+    }
+
+    crew {
+        INT id PK "AUTO_INCREMENT (Target X-Lock FOR UPDATE)"
+        INT user_id FK "NULL, ON DELETE SET NULL, INDEX idx_crew_user"
+        VARCHAR_120 name "NOT NULL"
+        VARCHAR_80 role "NOT NULL"
+        VARCHAR_40 phone "NULL"
+        ENUM status "available, on_job (INDEX idx_crew_status)"
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP"
+        TIMESTAMP updated_at "ON UPDATE CURRENT_TIMESTAMP"
+    }
+
+    events {
+        INT id PK "AUTO_INCREMENT"
+        VARCHAR_180 name "NOT NULL"
+        VARCHAR_80 type "NOT NULL"
+        DATE event_date "NOT NULL"
+        VARCHAR_180 location "NOT NULL"
+        TEXT notes "NULL"
+        ENUM status "pending, survey, deal, running, selesai, cancel (INDEX)"
+        INT client_id FK "NOT NULL, ON DELETE CASCADE, INDEX idx_events_client"
+        DECIMAL_10_2 total_amount "NOT NULL DEFAULT 0"
+        DECIMAL_10_2 dp_amount "NOT NULL DEFAULT 0"
+        DECIMAL_10_2 paid_amount "NOT NULL DEFAULT 0"
+        DECIMAL_10_2 discount_price "NOT NULL DEFAULT 0"
+        DECIMAL_10_2 logistics_price "NOT NULL DEFAULT 0"
+        JSON reference_images "NULL"
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP"
+        TIMESTAMP updated_at "ON UPDATE CURRENT_TIMESTAMP"
+    }
+
+    event_equipment {
+        INT id PK "AUTO_INCREMENT"
+        INT event_id FK "NOT NULL, ON DELETE CASCADE"
+        INT equipment_id FK "NOT NULL, ON DELETE CASCADE"
+        INT quantity "NOT NULL"
+    }
+
+    event_crew {
+        INT id PK "AUTO_INCREMENT"
+        INT event_id FK "NOT NULL, ON DELETE CASCADE"
+        INT crew_id FK "NOT NULL, ON DELETE CASCADE"
+        VARCHAR_120 task "NULL"
+    }
+
+    booking_logs {
+        BIGINT id PK "AUTO_INCREMENT (Audit Log LUA-05)"
+        INT event_id FK "NULL, ON DELETE SET NULL, INDEX idx_booking_logs_event"
+        INT user_id FK "NOT NULL, ON DELETE CASCADE, INDEX idx_booking_logs_user"
+        ENUM action "create, update (INDEX idx_booking_logs_action)"
+        ENUM result "success, conflict, error (INDEX idx_booking_logs_result)"
+        VARCHAR_80 conflict_type "EQUIPMENT_NOT_FOUND, INSUFFICIENT_STOCK, CONFLICT, NOT_FOUND"
+        TEXT error_message "NULL"
+        JSON request_payload "NULL"
+        TIMESTAMP created_at "DEFAULT CURRENT_TIMESTAMP, INDEX"
+    }
+
+    users ||--o{ booking_logs : "audit (user_id)"
+    events |o--o{ booking_logs : "log (event_id)"
+    users ||--o{ events : "memesan (client_id)"
+    users |o--o{ crew : "akun (user_id)"
+    equipment ||--o{ event_equipment : "alokasi (equipment_id)"
+    events ||--o{ event_equipment : "detail (event_id)"
+    events ||--o{ event_crew : "penugasan (event_id)"
+    crew ||--o{ event_crew : "ditugaskan (crew_id)"

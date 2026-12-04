@@ -1,0 +1,1516 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 10407
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F2 15 Tf
+17.25 TL
+0.078 0.137 0.275 rg
+94.0900000000000176 785.1970866141732586 Td
+(NASKAH DEMONSTRASI APLIKASI DASHBOARD ADMIN) Tj
+ET
+BT
+/F2 11.5 Tf
+13.2249999999999996 TL
+0.216 0.255 0.333 rg
+52.4600000000000506 766.7718897637795408 Td
+(Optimasi Alokasi Peralatan & Penjadwalan Event \(Spatio-Temporal + Pessimistic Locking\)) Tj
+ET
+BT
+/F1 9.5 Tf
+10.9249999999999989 TL
+0.392 0.412 0.451 rg
+153.002499999999884 752.5986614173227736 Td
+(Studi Kasus: PT Fortuna Nusa Dream  |  Estimasi Durasi: 8–10 Menit) Tj
+ET
+0.12 0.2 0.39 RG
+1.7007874015748032 w
+56.6929133858267775 741.2600787401574962 m
+538.5870866141731312 741.2600787401574962 l
+S
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.098 0.157 0.294 rg
+56.6929133858267775 707.2443307086614368 Td
+(A. Persiapan Teknis Sebelum Demo) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+56.6929133858267775 701.5750393700786844 m
+538.5870866141731312 701.5750393700786844 l
+S
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 684.5671653543306547 Td
+(Sebelum demo dimulai, pastikan server backend \(port 4000\) dan frontend Next.js \(port 3000\) sudah) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 669.8270078740157487 Td
+(berjalan normal dan terhubung ke database.) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+0.1 0.18 0.33 rg
+0.78 G
+0. w
+0.1 0.18 0.33 rg
+56.6929133858267775 648.0002362204724022 112.922773471686881 -24.523228346456694 re
+f
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+1. g
+63.7795275590551256 633.2636220472440982 Td
+(Komponen) Tj
+ET
+0.1 0.18 0.33 rg
+0.78 G
+0. w
+0.1 0.18 0.33 rg
+169.6156868575136514 648.0002362204724022 141.8030378522162209 -24.523228346456694 re
+f
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+1. g
+176.7023010307420066 633.2636220472440982 Td
+(Alamat / Kredensial) Tj
+ET
+0.1 0.18 0.33 rg
+0.78 G
+0. w
+0.1 0.18 0.33 rg
+311.4187247097298723 648.0002362204724022 227.1683619044432589 -24.523228346456694 re
+f
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+1. g
+318.5053388829581991 633.2636220472440982 Td
+(Keterangan) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+56.6929133858267775 623.477007874015726 112.922773471686881 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+63.7795275590551256 608.7403937007873083 Td
+(Web Dashboard Admin) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+169.6156868575136514 623.477007874015726 141.8030378522162209 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+176.7023010307420066 608.7403937007873083 Td
+(http://localhost:3000) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+311.4187247097298723 623.477007874015726 227.1683619044432589 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+318.5053388829581991 608.7403937007873083 Td
+(Halaman utama dan portal login admin) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+56.6929133858267775 598.953779527558936 112.922773471686881 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+63.7795275590551256 584.217165354330632 Td
+(Login Admin) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+169.6156868575136514 598.953779527558936 141.8030378522162209 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+176.7023010307420066 584.217165354330632 Td
+(admin@fnd.com / password123) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+311.4187247097298723 598.953779527558936 227.1683619044432589 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+318.5053388829581991 584.217165354330632 Td
+(Akses penuh seluruh modul manajemen admin) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+56.6929133858267775 574.4305511811022598 112.922773471686881 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+63.7795275590551256 559.6939370078739557 Td
+(Client \(pemesan contoh\)) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+169.6156868575136514 574.4305511811022598 141.8030378522162209 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+176.7023010307420066 559.6939370078739557 Td
+(Vanelia — client@fnd.com) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+311.4187247097298723 574.4305511811022598 227.1683619044432589 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+318.5053388829581991 559.6939370078739557 Td
+(Dipilih sebagai Klien Pemesan pada form event baru) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+56.6929133858267775 549.9073228346455835 112.922773471686881 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+63.7795275590551256 535.1707086614171658 Td
+(Backend REST API) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+169.6156868575136514 549.9073228346455835 141.8030378522162209 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+176.7023010307420066 535.1707086614171658 Td
+(http://localhost:4000) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+311.4187247097298723 549.9073228346455835 227.1683619044432589 -24.523228346456694 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+318.5053388829581991 535.1707086614171658 Td
+(Server Express.js + transaksi database TiDB/MySQL) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+0.78 G
+0. w
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+BT
+/F3 9.5 Tf
+10.9249999999999989 TL
+0.353 0.373 0.412 rg
+56.6929133858267775 502.7069291338581252 Td
+(Catatan persiapan: pastikan tanggal 20/12/2026 belum dipakai event lain untuk Mesin Haze / Smoke, dan hapus) Tj
+T* (event contoh setelah demo selesai agar data tetap bersih.) Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.098 0.157 0.294 rg
+56.6929133858267775 460.1872440944880509 Td
+(1. Pembukaan & Halaman Autentikasi \(± 1 Menit\)) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+56.6929133858267775 454.5179527559053554 m
+538.5870866141731312 454.5179527559053554 l
+S
+BT
+/F3 9.5 Tf
+10.9249999999999989 TL
+0.353 0.373 0.412 rg
+56.6929133858267775 437.5100787401573257 Td
+(Aksi: Buka http://localhost:3000 lalu klik tombol Masuk menuju http://localhost:3000/auth/login.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 419.0848818897636647 Td
+("Selamat malam, Bu Anita dan rekan-rekan sekalian. Pada kesempatan ini saya akan) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 404.3447244094487019 Td
+(mendemonstrasikan aplikasi Dashboard Admin FND Production yang kami bangun untuk mengelola) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 389.6045669291337958 Td
+(operasional penyewaan peralatan lighting, penjadwalan event, dan penugasan kru di PT Fortuna Nusa) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 374.864409448818833 Td
+(Dream.") Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 353.0376377952756002 Td
+("Aplikasi ini dibuat untuk menggantikan pencatatan manual dan menjawab dua kebutuhan utama di PT) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 338.2974803149606373 Td
+(Fortuna Nusa Dream: pertama, mencegah bentrok stok saat ada permintaan bersamaan menggunakan) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 323.5573228346456744 Td
+(Pessimistic Locking \(SELECT ... FOR UPDATE\); kedua, menangani kondisi tidak normal agar pesanan) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 308.8171653543307684 Td
+(tidak langsung ditolak hanya karena satu barang kurang, melainkan dicarikan solusi estafet antar-event) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 294.0770078740158624 Td
+(berdekatan atau catatan pinjam vendor. Pertama, saya login sebagai admin.") Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.098 0.157 0.294 rg
+56.6929133858267775 260.9116535433072386 Td
+(2. Halaman Utama Dashboard Admin \(/admin\) \(± 1 Menit\)) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+56.6929133858267775 255.2423622047245431 m
+538.5870866141731312 255.2423622047245431 l
+S
+BT
+/F3 9.5 Tf
+10.9249999999999989 TL
+0.353 0.373 0.412 rg
+56.6929133858267775 238.2344881889764565 Td
+(Aksi: Login dengan akun admin@fnd.com hingga masuk ke halaman /admin.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 219.8092913385828524 Td
+("Setelah berhasil login, kita langsung diarahkan ke halaman Dashboard Admin. Di sini admin dapat) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 205.0691338582678327 Td
+(memantau ringkasan kondisi operasional secara langsung, mulai dari jumlah event yang berjalan, total) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 190.3289763779529267 Td
+(pemasukan, status ketersediaan alat lighting, hingga jumlah kru yang sedang bertugas.") Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.098 0.157 0.294 rg
+56.6929133858267775 157.1636220472443028 Td
+(3. Manajemen Event, Request & Kalender \(/admin/events, /admin/request, /admin/calendar\) \(± 3 Menit\)) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+56.6929133858267775 151.4943307086616358 m
+538.5870866141731312 151.4943307086616358 l
+S
+BT
+/F3 9.5 Tf
+10.9249999999999989 TL
+0.353 0.373 0.412 rg
+56.6929133858267775 134.4864566929136345 Td
+(Aksi: Buka menu Request dan Events, lakukan pengisian contoh event baru, lalu buka menu Calendar.) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 116.0612598425200304 Td
+(• Daftar Request & Events: ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+190.7622047244094574 116.0612598425200304 Td
+("Pada menu Request dan Events, admin dapat melihat seluruh daftar acara) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 101.8880314960632631 Td
+(yang masuk beserta statusnya, mulai dari pending, survey, deal, hingga running dan selesai.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 83.4628346456695454 Td
+(• Pengisian Contoh Event Baru \(/admin/events/new\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+312.7622047244095143 83.4628346456695454 Td
+("Selanjutnya saya akan mencontohkan pembuatan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 69.2896062992128918 Td
+(event baru. Saya klik Tambah Event, lalu mengisi data sebagai berikut.") Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.51 0.529 0.569 rg
+56.6929133858267775 28.3464566929134207 Td
+(Naskah Demo Dashboard Admin — FND Production) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.51 0.529 0.569 rg
+474.3270866141731403 28.3464566929134207 Td
+(Halaman 1 dari 3) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 11000
+>>
+stream
+0.8503937007874016 w
+0.82 0.84 0.88 RG
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+0.1 0.18 0.33 rg
+0.78 G
+0. w
+0.1 0.18 0.33 rg
+73.7007874015748143 801.8899999999999864 147.4015748031496287 -22.8224409448818903 re
+f
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+1. g
+79.9370078740157481 788.0037795275590042 Td
+(Field pada Form) Tj
+ET
+0.1 0.18 0.33 rg
+0.78 G
+0. w
+0.1 0.18 0.33 rg
+221.102362204724443 801.8899999999999864 317.4847244094487451 -22.8224409448818903 re
+f
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+1. g
+227.338582677165391 788.0037795275590042 Td
+(Contoh Isian) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 779.0675590551180676 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 765.1813385826771992 Td
+(Nama Event *) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 779.0675590551180676 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 765.1813385826771992 Td
+(Wedding Reza & Nadia) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 756.2451181102361488 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 742.3588976377952804 Td
+(Jenis Event *) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 756.2451181102361488 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 742.3588976377952804 Td
+(Wedding) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 733.4226771653543437 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 719.5364566929133616 Td
+(Tanggal Pelaksanaan *) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 733.4226771653543437 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 719.5364566929133616 Td
+(20/12/2026) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 710.6002362204723113 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 696.7140157480314429 Td
+(Kota / Alamat Lokasi *) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 710.6002362204723113 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 696.7140157480314429 Td
+(Senayan, Jakarta Pusat) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 687.7777952755905062 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 673.8915748031495241 Td
+(Nama Gedung / Venue) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 687.7777952755905062 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 673.8915748031495241 Td
+(Ballroom Hotel Mulia) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 664.9553543307087011 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 651.069133858267719 Td
+(Klien Pemesan) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 664.9553543307087011 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 651.069133858267719 Td
+(Vanelia \(client@fnd.com\)) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 642.1329133858267824 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 628.2466929133858002 Td
+(Total Harga / DP \(Rp\)) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 642.1329133858267824 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 628.2466929133858002 Td
+(15.000.000 / 7.500.000) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 619.3104724409448636 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 605.4242519685038815 Td
+(Alokasi Peralatan) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 619.3104724409448636 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 605.4242519685038815 Td
+(Mesin Haze / Smoke — 6 unit \(seluruh kapasitas\)) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+73.7007874015748143 596.4880314960629448 147.4015748031496287 -22.8224409448818903 re
+B
+BT
+/F2 9 Tf
+10.3499999999999996 TL
+0.314 g
+79.9370078740157481 582.6018110236220764 Td
+(Penugasan Kru) Tj
+ET
+1. g
+0.78 G
+0.2834645669291339 w
+1. g
+221.102362204724443 596.4880314960629448 317.4847244094487451 -22.8224409448818903 re
+B
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+227.338582677165391 582.6018110236220764 Td
+(Muhammad Usman \(Technician\) — tugas: Operator DMX) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+0.78 G
+0. w
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 556.65771653543311 Td
+("Pada bagian Penugasan Kru Produksi, daftar kru menampilkan keterangan Tersedia pada tanggal ini.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 541.9175590551180903 Td
+(Keterangan ini muncul karena sistem sudah mengecek jadwal setiap kru pada tanggal event yang) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 527.1774015748030706 Td
+(dipilih, sehingga admin tidak menugaskan kru yang sedang bertugas di event lain.") Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 505.3506299212598378 Td
+("Setelah saya klik Simpan, muncul notifikasi Transaksi COMMIT: Event berhasil dibuat. Artinya data) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 490.610472440944875 Td
+(event, alokasi alat, dan penugasan kru tersimpan dalam satu transaksi database.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 468.7837007874015285 Td
+(• Uji Kondisi Abnormal \(Live Prediksi Jarak, Waktu & Solusi Alokasi\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+391.3622047244095938 468.7837007874015285 Td
+("Sekarang saya demokan fitur) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 454.610472440944875 Td
+(utama sesuai masukan minggu lalu. Pada tanggal 24/12/2026, seluruh 6 unit Mesin Haze sudah terpakai) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 440.4372440944881646 Td
+(oleh event pagi di Senayan \(08:00–12:00\). Jika ada pesanan baru meminta 2 unit Mesin Haze di) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 426.2640157480314542 Td
+(Kuningan, Jakarta Selatan pukul 15:00, sistem otomatis menghitung jarak Haversine \(4,86 km\), estimasi) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 412.0907874015747439 Td
+(waktu tempuh + bongkar-pasang \(92 menit\), dan melihat jeda 180 menit masih cukup. Maka sistem) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 397.9175590551180903 Td
+(memberi solusi Estafet Antar-Event. Sebaliknya, jika lokasinya jauh ke Bekasi atau waktunya mepet) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 383.74433070866138 Td
+(pukul 12:30, sistem tetap menerima pesanan dengan catatan Pinjam Vendor Eksternal—jadi perusahaan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 369.5711023622046696 Td
+(tidak kehilangan pendapatan.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 351.1459055118110086 Td
+(• Bukti Data Tersimpan \(/admin/events/270007 & /admin/events/270008\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+402.7622047244094006 351.1459055118110086 Td
+("Hasil alokasi estafet dan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 336.9726771653542983 Td
+(pinjam vendor tersebut juga sudah tercatat rapi pada halaman detail event di tab Equipment serta di) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 322.7994488188976447 Td
+(kalender jadwal.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 304.3742519685039269 Td
+(• Kalender Jadwal \(/admin/calendar\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+238.6622047244094063 304.3742519685039269 Td
+("Event yang baru dibuat langsung tampil pada menu Calendar di) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 290.2010236220471597 Td
+(tanggal 20 Desember 2026, sehingga admin dapat melihat tanggal mana saja yang sudah terisi.") Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.098 0.157 0.294 rg
+56.6929133858267775 260.4372440944881646 Td
+(4. Manajemen Inventaris, Kru & Keuangan \(/admin/inventory, /admin/crew, /admin/finance\) \(± 1,5 Menit\)) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+56.6929133858267775 254.7679527559054407 m
+538.5870866141731312 254.7679527559054407 l
+S
+BT
+/F3 9.5 Tf
+10.9249999999999989 TL
+0.353 0.373 0.412 rg
+56.6929133858267775 237.7600787401573825 Td
+(Aksi: Tunjukkan secara singkat halaman Inventory, Crew, Finance, Users, dan Settings.) Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 219.3348818897637784 Td
+(• Inventaris Peralatan \(/admin/inventory\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+258.4622047244093892 219.3348818897637784 Td
+("Di menu Inventory, admin mengelola master data peralatan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 205.1616535433070112 Td
+(lighting, termasuk nama alat, kategori, harga sewa, kapasitas stok total, serta foto peralatan.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 186.7364566929132934 Td
+(• Manajemen Kru \(/admin/crew\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+216.0622047244094404 186.7364566929132934 Td
+("Pada menu Crew, admin mengelola data kru teknis, keahlian, serta) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 172.5632283464566399 Td
+(memantau status ketersediaan kru apakah sedang available atau sedang bertugas \(on_job\).") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 154.1380314960629221 Td
+(• Keuangan \(/admin/finance\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+202.0622047244094404 154.1380314960629221 Td
+("Pada menu Finance, admin dapat memantau status pembayaran tiap) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 139.9648031496062686 Td
+(event—baik DP maupun pelunasan—serta melakukan verifikasi bukti pembayaran.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 121.5396062992125508 Td
+(• Pengguna & Pengaturan \(/admin/users & /admin/settings\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+347.1622047244095484 121.5396062992125508 Td
+("Selain itu tersedia menu Users untuk) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 107.3663779527557836 Td
+(mengelola akun pengguna dan menu Settings untuk pengaturan akun admin.") Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.51 0.529 0.569 rg
+56.6929133858267775 28.3464566929134207 Td
+(Naskah Demo Dashboard Admin — FND Production) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.51 0.529 0.569 rg
+474.3270866141731403 28.3464566929134207 Td
+(Halaman 2 dari 3) Tj
+ET
+endstream
+endobj
+7 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 8 0 R
+>>
+endobj
+8 0 obj
+<<
+/Length 5709
+>>
+stream
+0.8503937007874016 w
+0.82 0.84 0.88 RG
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.098 0.157 0.294 rg
+56.6929133858267775 773.8585039370078675 Td
+(5. Demo Inti Teknis: Laporan & Simulasi Konkurensi \(/admin/reports\) \(± 2,5 Menit\)) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+56.6929133858267775 768.1892125984251152 m
+538.5870866141731312 768.1892125984251152 l
+S
+BT
+/F3 9.5 Tf
+10.9249999999999989 TL
+0.353 0.373 0.412 rg
+56.6929133858267775 751.1813385826771992 Td
+(Aksi: Buka menu Reports \(http://localhost:3000/admin/reports\), arahkan ke panel Simulasi Konkurensi.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 732.7561417322834814 Td
+("Selanjutnya saya masuk ke menu Reports yang sekaligus memuat fitur pengujian utama dari proyek) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 718.0159842519684616 Td
+(ini, yaitu pembuktian pencegahan overbooking saat terjadi pemesanan paralel menggunakan) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 703.2758267716535556 Td
+(Pessimistic Locking \(SELECT ... FOR UPDATE\).") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 681.4490551181102092 Td
+(• Langkah 1 — Pengujian Varian A \(Baseline Tanpa Lock\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+336.1622047244094915 681.4490551181102092 Td
+("Sebagai pembanding, saya pilih peralatan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 667.2758267716535556 Td
+(Mesin Haze / Smoke dengan kapasitas total 6 unit pada tanggal 17/08/2026. Lalu saya jalankan 5) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 653.1025984251967884 Td
+(request paralel secara bersamaan menggunakan Promise.all, masing-masing meminta 3 unit \(total 15) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 638.9293700787401349 Td
+(unit\) dengan mekanisme Varian A: Baseline Tanpa Lock. Hasilnya, kelima transaksi berhasil COMMIT) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 624.7561417322833677 Td
+(\(201\), total unit dialokasikan menjadi 15 unit, dan sisa akhir menjadi -9 unit. Ini membuktikan bahwa) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 610.5829133858267141 Td
+(tanpa penguncian baris, terjadi race condition dan overbooking karena semua transaksi membaca stok) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 596.4096850393700606 Td
+(awal 6 unit secara bersamaan.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 577.9844881889762291 Td
+(• Langkah 2 — Pengujian Varian B \(Pessimistic Lock FOR UPDATE\): ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+386.3622047244094233 577.9844881889762291 Td
+("Berikutnya dengan parameter) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 563.8112598425195756 Td
+(yang sama persis, saya ubah mekanismenya menjadi Varian B: Pessimistic Lock \(FOR UPDATE\). Pada) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 549.6380314960629221 Td
+(kode produksi kami, transaksi dijalankan dengan isolasi READ COMMITTED, mengunci baris peralatan) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 535.4648031496062686 Td
+(dengan urutan ID menaik agar tidak terjadi deadlock, lalu menghitung sisa stok pada tanggal target) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 521.291574803149615 Td
+(secara serial. Hasilnya: hanya 2 transaksi yang berhasil COMMIT \(201\) dengan total 6 unit, sedangkan 3) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 507.1183464566928478 Td
+(transaksi sisanya ditolak otomatis \(ROLLBACK 409 - EQUIPMENT_SCHEDULE_CONFLICT\). Sisa stok) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 492.9451181102361375 Td
+(akhir tepat 0 unit dan tercatat 0 Overbooking.") Tj
+ET
+BT
+/F2 10 Tf
+11.5 TL
+0.118 g
+62.3622047244094517 474.5199212598424197 Td
+(• Langkah 3 — Rekap Solusi Abnormal, Audit Trail & Ekspor Laporan: ) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+393.2622047244095143 474.5199212598424197 Td
+("Pada halaman Reports ini juga) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 460.3466929133857093 Td
+(tampil Rekap Solusi Kondisi Abnormal \(event dengan estafet maupun pinjam vendor\), Log Aktivitas) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.118 g
+73.7007874015748143 446.1734645669289989 Td
+(Transaksi \(booking_logs\) untuk audit COMMIT dan ROLLBACK, serta tombol ekspor PDF dan Excel.") Tj
+ET
+BT
+/F2 12 Tf
+13.7999999999999989 TL
+0.098 0.157 0.294 rg
+56.6929133858267775 416.4096850393699469 Td
+(6. Penutup \(± 30 Detik\)) Tj
+ET
+0.82 0.84 0.88 RG
+0.8503937007874016 w
+56.6929133858267775 410.7403937007872514 m
+538.5870866141731312 410.7403937007872514 l
+S
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 393.7325196850392217 Td
+("Demikian demonstrasi aplikasi Dashboard Admin FND Production yang dapat saya sampaikan.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 378.9923622047243157 Td
+(Seluruh modul manajemen operasional hingga mekanisme transaksi database dengan Pessimistic) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 364.2522047244094097 Td
+(Locking \(SELECT ... FOR UPDATE\) untuk mencegah overbooking telah berjalan sesuai rancangan.) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 349.5120472440944468 Td
+(Terima kasih atas perhatian Bu Anita dan rekan-rekan sekalian. Selanjutnya saya persilakan apabila) Tj
+ET
+BT
+/F1 10.5 Tf
+12.0749999999999993 TL
+0.118 g
+56.6929133858267775 334.7718897637795408 Td
+(ada pertanyaan atau masukan.") Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.51 0.529 0.569 rg
+56.6929133858267775 28.3464566929134207 Td
+(Naskah Demo Dashboard Admin — FND Production) Tj
+ET
+BT
+/F1 8.5 Tf
+9.7749999999999986 TL
+0.51 0.529 0.569 rg
+474.3270866141731403 28.3464566929134207 Td
+(Halaman 3 dari 3) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R 7 0 R ]
+/Count 3
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+21 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+22 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 9 0 R
+/F2 10 0 R
+/F3 11 0 R
+/F4 12 0 R
+/F5 13 0 R
+/F6 14 0 R
+/F7 15 0 R
+/F8 16 0 R
+/F9 17 0 R
+/F10 18 0 R
+/F11 19 0 R
+/F12 20 0 R
+/F13 21 0 R
+/F14 22 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+23 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261202211525+07'00')
+>>
+endobj
+24 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000027700 00000 n 
+0000029533 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000010612 00000 n 
+0000010749 00000 n 
+0000021802 00000 n 
+0000021939 00000 n 
+0000027769 00000 n 
+0000027894 00000 n 
+0000028025 00000 n 
+0000028159 00000 n 
+0000028297 00000 n 
+0000028421 00000 n 
+0000028550 00000 n 
+0000028682 00000 n 
+0000028818 00000 n 
+0000028946 00000 n 
+0000029073 00000 n 
+0000029202 00000 n 
+0000029335 00000 n 
+0000029437 00000 n 
+0000029785 00000 n 
+0000029871 00000 n 
+trailer
+<<
+/Size 25
+/Root 24 0 R
+/Info 23 0 R
+/ID [ <0B456097551842025D23A096ECE588AA> <0B456097551842025D23A096ECE588AA> ]
+>>
+startxref
+29975
+%%EOF

@@ -1,0 +1,202 @@
+================================================================================
+DAFTAR KEKURANGAN, ASUMSI, DAN KLASIFIKASI BUKTI IMPLEMENTASI
+PROYEK PENGEMBANGAN APLIKASI FND PRODUCTION MOBILE
+================================================================================
+
+Judul Laporan : LAPORAN AKHIR PERANCANGAN DAN PENGEMBANGAN APLIKASI MOBILE
+                CLIENT DAN CREW FND PRODUCTION BERBASIS ANDROID MENGGUNAKAN
+                REACT NATIVE DENGAN ARSITEKTUR REST API
+Penulis       : Edisyah Putra Waruwu
+NIM           : 411231179
+Program Studi : Teknik Informatika
+Fakultas      : Teknik dan Informatika
+Universitas   : Universitas Dian Nusantara
+Mata Kuliah   : Pemrograman Mobile
+Dosen Pengampu: Ari Saputro, S.Kom., M.Kom.
+Tahun Laporan : 2026
+
+Dokumen ini disusun sebagai pendamping laporan akhir untuk mendokumentasikan secara
+transparan klasifikasi bukti teknis yang ditemukan pada repositori proyek, daftar
+bagian yang belum memiliki bukti visual/pengujian penuh, serta asumsi teknis yang
+digunakan dalam penyusunan laporan akhir agar bebas dari klaim fiktif.
+
+--------------------------------------------------------------------------------
+1. KLASIFIKASI BUKTI TEKNIS DAN FITUR SISTEM
+--------------------------------------------------------------------------------
+
+Berdasarkan hasil pemeriksaan menyeluruh terhadap kode sumber (backend/, mobile/,
+database/, frontend/) dan riwayat repositori Git (46 komit oleh Edisyah Putra
+Waruwu pada periode 2 Mei 2026 - 1 November 2026), setiap komponen proyek
+diklasifikasikan ke dalam empat kategori berikut:
+
+A. KATEGORI 1 — TERBUKTI (Memiliki Bukti Kode Sumber, Skema, atau Data Aktual)
+   1. Identitas Pelaksana Proyek Individual:
+      - Terbukti dari riwayat Git (`git log --all`) bahwa seluruh 46 komit pada
+        repositori dikerjakan oleh Edisyah Putra Waruwu (akun Git: Ediswar03 /
+        EDISYAH PUTRA WARUWU / waruwu03 / edisyahwaruwu81-commits).
+   2. Lingkungan dan Teknologi Pengembangan Utama:
+      - React Native (v0.84.1) dan Expo SDK (~55.0.8) pada `mobile/package.json`.
+      - TypeScript (~5.9.2) pada `mobile/tsconfig.json` dan seluruh file `.ts/.tsx`.
+      - Redux Toolkit (^2.11.2), React-Redux (^9.2.0), Redux Persist (^6.0.0),
+        serta RTK Query (`mobile/src/services/apiSlice.ts`).
+      - NativeWind (^4.2.3) dan TailwindCSS (^3.4.19) pada `mobile/tailwind.config.js`
+        dan `mobile/global.css`.
+      - Node.js, Express.js (^4.18.4), dan MySQL (`mysql2` ^3.6.0) pada `backend/package.json`.
+      - JSON Web Token (`jsonwebtoken` ^9.0.0) dan `bcryptjs` (^2.4.3) dengan
+        mekanisme rotasi Refresh Token SHA-256 (`backend/utils/authTokens.js` dan
+        `backend/controllers/authController.js`).
+      - Penyimpanan objek Cloudflare R2 / AWS S3 SDK (`@aws-sdk/client-s3` ^3.1000.0)
+        dan Multer (`backend/utils/r2Storage.js` dan `backend/middlewares/upload.js`).
+      - Validasi skema payload menggunakan Zod (`backend/validators/schemas.js`
+        dan `mobile/src/utils/schemas.ts`).
+   3. Struktur Basis Data MySQL (11 Tabel Aktual):
+      - Terbukti pada `database/schema.sql`, `database/migrations/001_production_hardening.sql`,
+        dan `database/migrations/002_booking_logs.sql`:
+        (1) `users`, (2) `refresh_tokens`, (3) `crew`, (4) `equipment`,
+        (5) `events`, (6) `event_equipment`, (7) `event_crew`, (8) `payments`,
+        (9) `event_checkins`, (10) `notifications`, dan (11) `booking_logs`.
+   4. Implementasi Backend REST API dan Pengendalian Konkurensi:
+      - Endpoint autentikasi (`/api/auth/register`, `/api/auth/login`, `/api/auth/refresh`,
+        `/api/auth/logout`, `/api/auth/me`, `/api/auth/profile`, `/api/auth/password`).
+      - Endpoint peralatan/katalog (`/api/equipment`), event & booking (`/api/events`,
+        `/api/events/:id`, `/api/events/:id/checkin`), kru (`/api/crew`,
+        `/api/crew/:id/assignments`), pembayaran (`/api/payments`), dan analitik
+        (`/api/analytics/summary`).
+      - Transaksi ACID dengan Pessimistic Row-Level Locking (`SELECT ... FOR UPDATE`)
+        dengan pengurutan ID deterministik (deadlock prevention) pada
+        `backend/utils/bookingTransaction.js`.
+   5. Implementasi Aplikasi Mobile Client (12 Layar pada `mobile/src/screens/client/`):
+      - `BerandaClientScreen.tsx`, `KatalogLayananScreen.tsx`, `DetailPaketScreen.tsx`,
+        `FormBookingEventScreen.tsx`, `EventSayaScreen.tsx`, `DetailEventTrackerScreen.tsx`,
+        `InvoicePembayaranScreen.tsx`, `RiwayatTransaksiScreen.tsx`, `NotifikasiClientScreen.tsx`,
+        `ProfilClientScreen.tsx`, `EditProfilScreen.tsx`, `UbahPasswordScreen.tsx`.
+   6. Implementasi Aplikasi Mobile Crew (13 Layar pada `mobile/src/screens/crew/`):
+      - `DashboardCrewScreen.tsx`, `JadwalPenugasanScreen.tsx`, `DetailTugasScreen.tsx`,
+        `LokasiVenueScreen.tsx`, `CheckInOutScreen.tsx`, `InventarisAlatScreen.tsx`,
+        `LaporanKerusakanScreen.tsx`, `RiwayatTugasScreen.tsx`, `NotifikasiCrewScreen.tsx`,
+        `ProfilCrewScreen.tsx`, `EditProfilCrewScreen.tsx`, `UbahPasswordCrewScreen.tsx`,
+        `PengaturanNotifikasiScreen.tsx`.
+   7. Fitur Check-In/Check-Out Kru Berbasis GPS & Antrean Offline:
+      - Validasi radius lokasi 500 meter menggunakan rumus Haversine pada
+        `CheckInOutScreen.tsx` serta penyimpanan antrean aksi saat luar jaringan
+        (offline queue) pada `mobile/src/store/slices/syncSlice.ts` dan
+        `mobile/src/hooks/useBackgroundSync.ts`.
+   8. Pengujian Konkurensi dan Beban REST API:
+      - Terbukti melalui skrip uji `backend/test-concurrency.js` dan log hasil
+        pengujian empiris `backend/benchmark-result.csv` (18 skenario kombinasi
+        Virtual Users 10/50/100 dan kapasitas stok 1/5/10 antara kondisi tanpa
+        penguncian vs Pessimistic Locking).
+
+B. KATEGORI 2 — TERIMPLEMENTASI SEBAGIAN (Kode Tersedia Namun Memiliki Batasan Cakupan)
+   1. FR-06 — Notifikasi Penugasan dan Perubahan Status:
+      - Layar `NotifikasiClientScreen.tsx` dan `NotifikasiCrewScreen.tsx` serta
+        tabel `notifications` pada MySQL telah dibuat.
+      - Namun, pada aplikasi mobile saat ini, daftar notifikasi dihitung secara
+        dinamis di sisi klien berdasarkan riwayat perubahan status `events` dan
+        `payments`, dengan status baca disimpan pada `AsyncStorage` lokal
+        (`client_read_notifications` dan `crew_read_notifications`). Sistem belum
+        terintegrasi dengan layanan Push Notification eksternal (Firebase Cloud
+        Messaging / Expo Push Service) di latar belakang saat aplikasi tertutup.
+   2. FR-08 — Checklist Persiapan Peralatan Kru:
+      - Pada `DetailTugasScreen.tsx`, komponen "Task Checklist" (5 tahapan:
+        Persiapan, Setup Alat, Sound Check, Event Berlangsung, Pembongkaran) dan
+        daftar peralatan ("Assigned Equipment") telah diimplementasikan.
+      - Namun, status centang per tahapan checklist masih diturunkan secara
+        otomatis dari tahapan status event (`index < status.step`), dan belum
+        tersimpan sebagai record checklist per item alat secara terpisah pada
+        tabel basis data.
+   3. Laporan Kerusakan Alat (`LaporanKerusakanScreen.tsx`):
+      - Antarmuka pelaporan kerusakan peralatan oleh kru telah terimplementasi
+        pada aplikasi mobile dan terhubung ke alur pelaporan lokal, namun belum
+        memiliki tabel khusus `damage_reports` terpisah pada skema MySQL.
+   4. Desain UI/UX (Figma vs HTML/CSS Interactive Mockup):
+      - Di dalam repositori ditemukan prototipe antarmuka lengkap berbasis
+        HTML/CSS (`frontend/ui-mockup/index.html`) dan gambar rancangan wireframe
+        (`dokumen/aset_gambar_laporan/Gambar_2_8_Wireframe_UI_FND.png`), tetapi
+        tautan proyek Figma eksternal (`.fig` atau URL Figma) tidak tersimpan di
+        dalam konfigurasi proyek.
+   5. Konfigurasi EAS Build:
+      - File `mobile/eas.json` dan `mobile/app.json` telah dikonfigurasi secara
+        lengkap dengan `projectId: "da9c4cad-c952-4873-af79-7d174abc97ab"` dan
+        profil `preview` (`buildType: "apk"`), tetapi file biner `.apk` hasil
+        kompilasi awan Expo belum disertakan di dalam folder repositori lokal.
+
+C. KATEGORI 3 — BELUM TERSEDIA DALAM REPOSITORI
+   1. Tangkapan Layar (Screenshot) Antarmuka Mobile dari Emulator/Perangkat Fisik Android:
+      - Di dalam folder `dokumen/aset_gambar_laporan/` telah tersedia diagram
+        sistem (BPMN, Arsitektur 3-Tier, ERD, Sequence Diagram, Deployment Diagram,
+        Wireframe Mobile) dan screenshot antarmuka web dashboard aktual
+        (`Gambar_3_3_UI_Login_Aktual.png` s.d. `Gambar_3_6_UI_Report_Audit_Aktual.png`),
+        tetapi file gambar tangkapan layar langsung dari layar aplikasi mobile
+        React Native (Client App & Crew App) pada emulator/perangkat Android
+        belum disimpan di repositori.
+      - Oleh karena itu, pada Bab V dan Lampiran diberikan penjelasan berbasis
+        kode sumber aktual (`mobile/src/screens/...`) disertai penanda eksplisit
+        `[PERLU SCREENSHOT IMPLEMENTASI]`.
+   2. Bukti Dokumentasi Eksekusi Black-Box Testing Manual pada Perangkat Android:
+      - Pengujian otomatis pada sisi backend/API (`backend/test-concurrency.js`
+        dan `backend/benchmark-result.csv`) telah tersedia lengkap dengan metrik
+        aktual.
+      - Namun, rekaman tangkapan layar atau berita acara pengujian manual
+        Black-Box per layar pada perangkat Android fisik belum dilampirkan di
+        repositori. Oleh sebab itu, tabel pengujian fungsional aplikasi Client
+        dan Crew pada Bab VI disusun berdasarkan skenario verifikasi kode aktual
+        dan diberi penanda `[PERLU KONFIRMASI HASIL PENGUJIAN]` agar tidak
+        mengklaim persentase kelulusan fiktif.
+
+D. KATEGORI 4 — PERLU KONFIRMASI PENULIS SEBELUM SIDANG / PENGUMPULAN FINAL
+   1. Konfirmasi dan penyisipan screenshot layar aplikasi mobile Android aktual
+      pada bagian yang ditandai `[PERLU SCREENSHOT IMPLEMENTASI]`.
+   2. Konfirmasi hasil eksekusi pengujian Black-Box pada perangkat fisik Android
+      pada tabel Bab VI yang ditandai `[PERLU KONFIRMASI HASIL PENGUJIAN]`.
+   3. Konfirmasi tautan Figma (`[PERLU KONFIRMASI LINK FIGMA JIKA TERSEDIA EKSTERNAL]`)
+      apabila penulis menggunakan workspace Figma daring selain mockup HTML/CSS
+      di folder `frontend/ui-mockup/`.
+   4. Konfirmasi artefak file `.apk` hasil EAS Build (`[PERLU KONFIRMASI ARTEFAK APK EAS BUILD]`)
+      apabila unduhan APK dari dashboard Expo telah disimpan di luar repositori Git.
+
+--------------------------------------------------------------------------------
+2. DAFTAR ASUMSI DAN PENYESUAIAN PENULISAN AKADEMIK
+--------------------------------------------------------------------------------
+
+1. Penyesuaian Identitas Tunggal:
+   - Seluruh referensi terhadap anggota tim lain pada dokumen proposal awal
+     (Rhio Isma Rizky Aziz dan Muhammad Usman) telah dihapus sepenuhnya dari
+     Halaman Judul, Lembar Pengesahan, struktur organisasi proyek, dan tabel
+     pembagian tugas.
+   - Seluruh narasi "tim pengembang" atau "kami" telah diubah menjadi "penulis",
+     "pengembang", atau "pelaksana proyek".
+
+2. Penyesuaian Metodologi Agile/Scrum Individual:
+   - Penerapan kerangka kerja Agile/Scrum pada Bab III disesuaikan dengan
+     konteks pengembangan individual (Solo Scrum / Personal Agile).
+   - Klaim pelaksanaan Daily Stand-up bersama tim, Sprint Review multi-divisi,
+     dan Sprint Retrospective tim dihapus dan diganti dengan mekanisme evaluasi
+     mandiri berbasis pengelolaan Product Backlog, iterasi Sprint mingguan, dan
+     pencatatan komit pada repositori Git.
+
+3. Penyesuaian Realisasi Jadwal Pengembangan:
+   - Proposal awal mencantumkan rencana jadwal 12 minggu. Pada Laporan Akhir
+     (Bab III Subbab 3.7), disajikan perbandingan antara rencana awal (12 minggu)
+     dengan realisasi aktual yang terbukti pada riwayat komit Git (Fase Inisiasi
+     & Prototipe pada Mei 2026, Fase Migrasi Basis Data MySQL & Integrasi API
+     pada Juni 2026, Fase Penyelesaian Antarmuka Mobile Client/Crew & UI Kit
+     pada akhir Juni - Juli 2026, serta Fase Penyempurnaan Transaksi Pessimistic
+     Locking & Pengujian Konkurensi pada Oktober - November 2026).
+
+4. Penyelarasan Diagram ERD dan Skema Basis Data:
+   - Gambar diagram relasi tabel (`Gambar_4_3_Relasi_Tabel_FND.png`) menampilkan
+     7 entitas inti operasional (`users`, `events`, `equipment`, `event_equipment`,
+     `crew`, `event_crew`, `payments`), sedangkan implementasi aktual pada
+     `database/schema.sql` dan migrasi memiliki 11 tabel (ditambah `refresh_tokens`,
+     `event_checkins`, `notifications`, dan `booking_logs`). Kedua fakta ini
+     dijelaskan secara eksplisit pada Bab IV (Subbab 4.8) dan Bab V (Subbab 5.3)
+     agar tidak terjadi kontradiksi antara gambar diagram dan skema SQL.
+
+5. Penggunaan Referensi Ilmiah Terverifikasi:
+   - Seluruh kutipan dan daftar pustaka pada Bab II dan Daftar Pustaka diambil
+     dari katalog jurnal terverifikasi yang tersedia di repositori proyek
+     (`dokumen/referensi_jurnal/KATALOG_22_JURNAL_ACUAN_TA.md`) beserta buku
+     teks rekayasa perangkat lunak standar (Pressman & Maxim; Sommerville;
+     Schwaber & Sutherland) tanpa mengarang judul, nama penulis, atau nomor DOI.
+================================================================================

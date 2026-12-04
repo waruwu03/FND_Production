@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" agent="FND_Production">
+  <diagram id="kerangka-pemikiran-revisi" name="Gambar 2.1 Kerangka Pemikiran">
+    <mxGraphModel dx="1319" dy="877" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" background="light-dark(#FFFFFF,#FBFBFB)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="m1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=light-dark(#C81E1E,#000000);fontSize=14;align=center;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;MASALAH 1 (TEKNIS KONKURENSI)&lt;/span&gt;&lt;br&gt;Akses paralel tanpa penguncian baris menimbulkan &lt;i&gt;race condition&lt;/i&gt; (TOCTOU) dan &lt;i&gt;overbooking&lt;/i&gt; stok peralatan." vertex="1">
+          <mxGeometry height="102.86" width="453.47" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=light-dark(#C81E1E,#000000);fontSize=14;align=center;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;MASALAH 2 (KONDISI ABNORMAL BISNIS)&lt;/span&gt;&lt;br&gt;Penolakan pesanan secara kaku saat stok gudang kurang sebagian atau tanggal sama menyebabkan hilangnya potensi pendapatan." vertex="1">
+          <mxGeometry height="102.86" width="453.47" x="636.53" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=light-dark(#C81E1E,#000000);fontSize=14;align=left;spacingLeft=12;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;LAPISAN 1: PENGENDALIAN KONKURENSI&lt;/span&gt;&lt;br&gt;• Isolasi &lt;code&gt;READ COMMITTED&lt;/code&gt; + &lt;code&gt;BEGIN TRANSACTION&lt;/code&gt;&lt;br&gt;• Pengurutan ID menaik (&lt;i&gt;Sorted IDs Ascending&lt;/i&gt;) cegah &lt;i&gt;deadlock&lt;/i&gt;&lt;br&gt;• &lt;code&gt;SELECT ... FOR UPDATE&lt;/code&gt; pada baris induk &lt;i&gt;equipment&lt;/i&gt; &amp;amp; &lt;i&gt;crew&lt;/i&gt;" vertex="1">
+          <mxGeometry height="137.14" width="453.47" x="80" y="251.43" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=light-dark(#C81E1E,#000000);fontSize=14;align=left;spacingLeft=12;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;LAPISAN 2: DECISION ENGINE KONDISI ABNORMAL&lt;/span&gt;&lt;br&gt;• &lt;span&gt;Formula Haversine:&lt;/span&gt; Prediksi jarak antar-venue (≤ 15 km)&lt;br&gt;• &lt;span&gt;Interval Scheduling:&lt;/span&gt; Cek jeda waktu ≥ bongkar + kirim + pasang (luas venue)&lt;br&gt;• &lt;span&gt;Strategi Sub-Rental:&lt;/span&gt; Catat kekurangan ke &lt;code&gt;vendor_qty&lt;/code&gt; (&lt;i&gt;Pinjam Vendor&lt;/i&gt;)" vertex="1">
+          <mxGeometry height="137.14" width="453.47" x="636.53" y="251.43" as="geometry" />
+        </mxCell>
+        <mxCell id="impl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=light-dark(#C81E1E,#000000);fontSize=14;align=center;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;IMPLEMENTASI TERINTEGRASI (FND PRODUCTION)&lt;/span&gt;&lt;br&gt;Web Admin (Next.js 16) + REST API (Express.js: &lt;code&gt;bookingTransaction.js&lt;/code&gt; &amp;amp; &lt;code&gt;smartAllocation.js&lt;/code&gt;) + TiDB Cloud / MySQL InnoDB" vertex="1">
+          <mxGeometry height="85.71" width="742.04" x="213.98" y="457.14" as="geometry" />
+        </mxCell>
+        <mxCell id="eval" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=light-dark(#C81E1E,#000000);fontSize=14;align=center;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;PENGUJIAN &amp;amp; HASIL EMPIRIS&lt;/span&gt;&lt;br&gt;1. Uji Konkurensi S1–S7 (Varian A vs B): &lt;span&gt;0,0% Overbooking &amp;amp; 0 Deadlock&lt;/span&gt;&lt;br&gt;2. Uji Kondisi Abnormal S8–S9: &lt;span&gt;Estafet (4,86 km) &amp;amp; Sub-Rental Vendor (3 unit) Diterima (HTTP 201)&lt;/span&gt;&lt;br&gt;3. Audit Trail lengkap pada tabel &lt;code&gt;booking_logs&lt;/code&gt;" vertex="1">
+          <mxGeometry height="114.29" width="742.04" x="213.98" y="605.71" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="m1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=light-dark(#C81E1E,#000000);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=14;" target="l1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="m2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=light-dark(#C81E1E,#000000);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=14;" target="l2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="l1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=light-dark(#C81E1E,#000000);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=14;" target="impl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="l2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=light-dark(#C81E1E,#000000);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=14;" target="impl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="impl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;strokeColor=light-dark(#C81E1E,#000000);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=14;" target="eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

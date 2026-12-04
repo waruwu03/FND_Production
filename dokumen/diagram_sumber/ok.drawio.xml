@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Use Case" id="hABwGSy-TZok6h0jjgtF">
+    <mxGraphModel dx="3948" dy="1597" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="CKDR-utktif4NijOJgmq-1" parent="1" style="rounded=0;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);verticalAlign=top;fontStyle=1;fontSize=13;strokeWidth=2;fontColor=light-dark(#000000,#000000);" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Sistem Informasi Penyewaan Peralatan Event — PT Fortuna Nusa Dream&lt;/font&gt;" vertex="1">
+          <mxGeometry height="1264" width="720" x="-330" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-2" parent="1" style="rounded=1;arcSize=2;dashed=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#FFFFFF);verticalAlign=top;align=right;spacingRight=8;spacingTop=2;fontStyle=1;fontSize=13;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);" value="Modul Autentikasi &amp;amp; Otorisasi" vertex="1">
+          <mxGeometry height="90" width="550" x="-168" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-3" parent="1" style="rounded=1;arcSize=2;dashed=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#FFFFFF);verticalAlign=top;align=right;spacingRight=8;spacingTop=2;fontStyle=1;fontSize=13;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);" value="Modul Monitoring, Kalender &amp;amp; Audit (LUA-01..08)" vertex="1">
+          <mxGeometry height="302" width="550" x="-168" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-4" parent="1" style="rounded=1;arcSize=2;dashed=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#FFFFFF);verticalAlign=top;align=right;spacingRight=8;spacingTop=2;fontStyle=1;fontSize=13;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);" value="Modul Transaksi Pemesanan &amp;amp; Konkurensi (Inti TA)" vertex="1">
+          <mxGeometry height="302" width="550" x="-168" y="556" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-5" parent="1" style="rounded=1;arcSize=2;dashed=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#FFFFFF);verticalAlign=top;align=right;spacingRight=8;spacingTop=2;fontStyle=1;fontSize=13;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);" value="Modul Keuangan &amp;amp; Pembayaran" vertex="1">
+          <mxGeometry height="232" width="338" x="-168" y="872" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-6" parent="1" style="rounded=1;arcSize=2;dashed=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#FFFFFF);verticalAlign=top;align=right;spacingRight=8;spacingTop=2;fontStyle=1;fontSize=13;html=1;strokeWidth=2;fontColor=light-dark(#000000,#000000);" value="Modul Master Sumber Daya" vertex="1">
+          <mxGeometry height="232" width="278" x="-168" y="1118" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-7" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Login &amp;amp; Verifikasi Token JWT" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-8" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Lihat Laporan Operasional&lt;br&gt;&amp;amp; Kekurangan Peralatan" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-9" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Monitoring Kalender Event&lt;br&gt;&amp;amp; Penugasan Kru (LUA-03)" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-10" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Audit Log Transaksi&lt;br&gt;Konkurensi&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(booking_logs / LUA-05)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-11" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Lihat Dashboard Utilisasi&lt;br&gt;Kapasitas &amp;amp; Rincian Alokasi&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(LUA-01, 02, 04)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="474" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-12" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Ubah Jadwal /&lt;br&gt;Alokasi Peralatan&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(PUT /api/events/:id)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-63" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-13" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0B4D6A;defaultLabelBackgroundColor=page;strokeWidth=2;" target="CKDR-utktif4NijOJgmq-16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-13" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Tolak Transaksi&lt;br&gt;(ROLLBACK) &amp;amp; Notifikasi&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;Konflik HTTP 409&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-14" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Buat Pemesanan Event Baru&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(POST /api/events)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-15" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Batalkan / Selesaikan Event&lt;br&gt;&amp;amp; Pelepasan Alokasi Otomatis" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-16" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;Validasi Ketersediaan Tanggal&lt;/span&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;sisa(a,t) = S_total(a) − Σ q(a,e)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="88" width="220" x="154" y="601" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-17" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;Eksekusi Pessimistic Locking&lt;/span&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(SELECT … FOR UPDATE)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="68" width="220" x="154" y="726" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-18" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Kalkulasi Potongan DP 20%&lt;br&gt;saat Pembatalan" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="896" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-19" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Catat Pembayaran DP&lt;br&gt;&amp;amp; Pelunasan&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(POST /api/payments)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="966" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-20" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Unggah Bukti Pembayaran&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(POST /api/payments/:id/proof)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="1036" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-21" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Kelola Master Kru Teknis&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(CRUD &amp;amp; Status Penugasan)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="1142" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-22" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Kelola Master Peralatan&lt;br&gt;Lighting&lt;br&gt;&lt;font style=&quot;font-size: 11px;&quot;&gt;(CRUD &amp;amp; Kapasitas Total)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="1212" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-23" parent="1" style="ellipse;html=1;fontSize=13;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontColor=light-dark(#000000,#000000);fontStyle=1" value="Lihat Katalog &amp;amp; Ketersediaan&lt;br&gt;Peralatan per Tanggal" vertex="1">
+          <mxGeometry height="60" width="236" x="-155" y="1282" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-24" parent="1" style="shape=label;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;strokeWidth=2;strokeColor=light-dark(#FFFFFF,#FFFFFF);fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;aspect=fixed;" value="Staf Admin&lt;br&gt;Operasional" vertex="1">
+          <mxGeometry height="140" width="70" x="-460" y="686" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-25" parent="1" style="shape=label;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;strokeWidth=2;strokeColor=light-dark(#FFFFFF,#FFFFFF);fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;aspect=fixed;" value="Pemilik / Manajemen&lt;br&gt;(Owner)" vertex="1">
+          <mxGeometry height="140" width="70" x="-460" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-26" parent="1" style="shape=label;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;strokeWidth=2;strokeColor=light-dark(#FFFFFF,#FFFFFF);fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;whiteSpace=wrap;aspect=fixed;" value="Klien Pemesan&lt;br&gt;(Client)" vertex="1">
+          <mxGeometry height="140" width="70" x="-460" y="992" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-27" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-25" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.4333;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-7" value="">
+          <mxGeometry relative="1" x="0.0005" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-28" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-25" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.4333;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-8" value="">
+          <mxGeometry relative="1" x="-0.0011" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-29" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-25" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.4333;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-9" value="">
+          <mxGeometry relative="1" x="0.0038" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-30" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-25" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.4333;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-10" value="">
+          <mxGeometry relative="1" x="0.0046" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-31" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-25" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.4333;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-11" value="">
+          <mxGeometry relative="1" x="-0.0001" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-32" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-7" value="">
+          <mxGeometry relative="1" x="-0.001" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-33" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-8" value="">
+          <mxGeometry relative="1" x="0.0012" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-34" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-35" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-10" value="">
+          <mxGeometry relative="1" x="0.002" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-36" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-11" value="">
+          <mxGeometry relative="1" x="0.0028" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-37" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-12" value="">
+          <mxGeometry relative="1" x="0.0019" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-38" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-14" value="">
+          <mxGeometry relative="1" x="-0.0021" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-39" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-15" value="">
+          <mxGeometry relative="1" x="-0.0037" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-40" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-19" value="">
+          <mxGeometry relative="1" x="-0.0023" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-41" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-20" value="">
+          <mxGeometry relative="1" x="-0.0011" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-42" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-21" value="">
+          <mxGeometry relative="1" x="0.0001" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-43" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-22" value="">
+          <mxGeometry relative="1" x="-0.0001" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-44" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-24" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-23" value="">
+          <mxGeometry relative="1" x="-0.0015" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-45" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-26" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5667;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-7" value="">
+          <mxGeometry relative="1" x="-0.0003" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-46" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-26" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5667;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-14" value="">
+          <mxGeometry relative="1" x="0.0012" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-47" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-26" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5667;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-20" value="">
+          <mxGeometry relative="1" x="-0.0017" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-48" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-26" style="rounded=0;endArrow=none;html=1;strokeColor=light-dark(#000000,#000000);strokeWidth=2;exitX=1;exitY=0.33;exitPerimeter=0;entryX=0;entryY=0.5667;entryPerimeter=0;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="CKDR-utktif4NijOJgmq-23" value="">
+          <mxGeometry relative="1" x="-0.0024" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-49" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-12" style="edgeStyle=entityRelationEdgeStyle;dashed=1;endArrow=open;endFill=0;html=1;strokeColor=light-dark(#000000,#000000);fontSize=13;labelBackgroundColor=default;strokeWidth=2;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1" target="CKDR-utktif4NijOJgmq-16" value="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;«include»&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.0137" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-50" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-13" style="edgeStyle=entityRelationEdgeStyle;dashed=1;endArrow=open;endFill=0;html=1;strokeColor=light-dark(#000000,#000000);fontSize=13;labelBackgroundColor=default;strokeWidth=2;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1" target="CKDR-utktif4NijOJgmq-16" value="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;«extend»&lt;br&gt;[sisa(a,t) &amp;lt; diminta]&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.0137" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-51" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-14" style="edgeStyle=entityRelationEdgeStyle;dashed=1;endArrow=open;endFill=0;html=1;strokeColor=light-dark(#000000,#000000);fontSize=13;labelBackgroundColor=default;strokeWidth=2;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1" target="CKDR-utktif4NijOJgmq-16" value="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;«include»&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.0012" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-52" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-16" style="edgeStyle=entityRelationEdgeStyle;dashed=1;endArrow=open;endFill=0;html=1;strokeColor=light-dark(#000000,#000000);fontSize=13;labelBackgroundColor=default;strokeWidth=2;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1" target="CKDR-utktif4NijOJgmq-17" value="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;«include»&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.0057" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-53" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-15" style="edgeStyle=entityRelationEdgeStyle;dashed=1;endArrow=open;endFill=0;html=1;strokeColor=light-dark(#000000,#000000);fontSize=13;labelBackgroundColor=default;strokeWidth=2;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1" target="CKDR-utktif4NijOJgmq-18" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-54" edge="1" parent="1" source="CKDR-utktif4NijOJgmq-19" style="edgeStyle=entityRelationEdgeStyle;dashed=1;endArrow=open;endFill=0;html=1;strokeColor=light-dark(#000000,#000000);fontSize=13;labelBackgroundColor=default;exitX=1;exitY=0.5;exitPerimeter=0;strokeWidth=2;fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1" target="CKDR-utktif4NijOJgmq-14" value="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(255, 255, 255));&quot;&gt;«extend»&lt;/span&gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-68" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="68" width="40" x="-450" y="357" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-71" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="68" width="40" x="-445" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="CKDR-utktif4NijOJgmq-73" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=13;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fillColor=light-dark(transparent,#FFFFFF);fontColor=light-dark(#000000,#000000);fontStyle=1;" value="" vertex="1">
+          <mxGeometry height="68" width="40" x="-450" y="1022" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" agent="FND_Production">
+  <diagram id="flowchart-tahapan-penelitian-revisi" name="Gambar 3.5 Diagram Alir Tahapan Penelitian (Revisi)">
+    <mxGraphModel dx="2275" dy="1513" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="1280" background="light-dark(#FFFFFF,#FFFFFF)" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;1. MULAI&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40.42" width="170" x="395" y="92.35" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;2. Identifikasi Masalah&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Risiko &lt;i&gt;race condition&lt;/i&gt; (TOCTOU) &amp;amp; &lt;i&gt;overbooking&lt;/i&gt; pada akses pemesanan paralel tanpa penguncian baris&lt;br&gt;• Penolakan pesanan secara kaku pada kondisi abnormal (stok kurang sebagian atau tanggal sama berdekatan)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="74.1" width="720" x="120" y="157.47" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;3. Studi Literatur&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Mengkaji &lt;i&gt;Database Transaction (ACID)&lt;/i&gt;, &lt;i&gt;Pessimistic Locking (SELECT ... FOR UPDATE)&lt;/i&gt;, &amp;amp; isolasi &lt;code&gt;READ COMMITTED&lt;/code&gt;&lt;br&gt;• Mengkaji Formula &lt;i&gt;Haversine&lt;/i&gt;, &lt;i&gt;Interval Scheduling Spatio-Temporal&lt;/i&gt;, &amp;amp; Strategi &lt;i&gt;Sub-Rental (Graceful Degradation)&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76.35" width="720" x="120" y="256.27" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=20;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=22;spacingRight=22;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;4. Pengumpulan Data (Input Penelitian)&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Observasi proses bisnis &amp;amp; wawancara pemilik PT Fortuna Nusa Dream (Bapak Victor)&lt;br&gt;• Dokumentasi data inventaris alat, histori jadwal, serta parameter jarak, waktu tempuh, &amp;amp; luas venue&lt;/div&gt;" vertex="1">
+          <mxGeometry height="76.35" width="748" x="106" y="357.32" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;5. Analisis Proses Bisnis &amp;amp; Kebutuhan Sistem&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Merumuskan SKPL &amp;amp; model stok berbasis tanggal: sisa(a, t) = S_total(a) - Σ q(a, e)&lt;br&gt;• Merumuskan atribut &lt;i&gt;spatio-temporal&lt;/i&gt; (&lt;code&gt;start_time, end_time, latitude, longitude, venue_area_m2&lt;/code&gt;) serta aturan Estafet &amp;amp; Sub-Rental&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80.84" width="720" x="120" y="458.37" as="geometry" />
+        </mxCell>
+        <mxCell id="s6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;6. Perancangan Sistem &amp;amp; Perangkat Lunak&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Merancang model UML (&lt;i&gt;Use Case, Activity, Sequence&lt;/i&gt;) &amp;amp; skema ERD 11 tabel (&lt;code&gt;events, event_equipment, booking_logs&lt;/code&gt;)&lt;br&gt;• Merancang flowchart dua lapis (&lt;code&gt;bookingTransaction.js&lt;/code&gt; + &lt;code&gt;smartAllocation.js&lt;/code&gt;) &amp;amp; antarmuka Web Admin Next.js&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80.84" width="720" x="120" y="563.91" as="geometry" />
+        </mxCell>
+        <mxCell id="s7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;7. Implementasi Sistem&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Pengembangan Web Admin Next.js 16 &amp;amp; Backend Express.js terintegrasi TiDB Cloud Serverless / MySQL InnoDB&lt;br&gt;• Implementasi &lt;i&gt;Pessimistic Locking&lt;/i&gt; (&lt;code&gt;READ COMMITTED&lt;/code&gt;, &lt;i&gt;Sorted IDs Ascending&lt;/i&gt;, &lt;code&gt;SELECT ... FOR UPDATE&lt;/code&gt;)&lt;br&gt;• Implementasi &lt;i&gt;Decision Engine&lt;/i&gt;: Formula &lt;i&gt;Haversine&lt;/i&gt; (≤ 15 km), &lt;i&gt;Interval Scheduling&lt;/i&gt;, &amp;amp; Catatan &lt;i&gt;Sub-Rental Vendor&lt;/i&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="96.56" width="720" x="120" y="669.45" as="geometry" />
+        </mxCell>
+        <mxCell id="s8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;8. Pengujian Sistem (S1–S9 &amp;amp; Black-Box)&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Pengujian fungsional &lt;i&gt;Black-Box&lt;/i&gt; serta eksperimen konkurensi paralel S1–S7 (Varian A Tanpa Lock vs Varian B &lt;code&gt;FOR UPDATE&lt;/code&gt;)&lt;br&gt;• Pengujian skenario kondisi abnormal: &lt;span&gt;S8 (Estafet Antar-Event Berdekatan)&lt;/span&gt; &amp;amp; &lt;span&gt;S9 (Strategi Sub-Rental Vendor)&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80.84" width="720" x="120" y="790.71" as="geometry" />
+        </mxCell>
+        <mxCell id="s9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;9. Analisis Hasil &amp;amp; Evaluasi&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Verifikasi 0% &lt;i&gt;overbooking&lt;/i&gt; &amp;amp; 0 &lt;i&gt;deadlock&lt;/i&gt;, analisis waktu respons, &lt;i&gt;throughput&lt;/i&gt;, serta ketepatan keputusan Estafet/Vendor&lt;br&gt;• Verifikasi kelengkapan audit trail &lt;code&gt;booking_logs&lt;/code&gt; serta evaluasi aspek kegunaan (&lt;i&gt;System Usability Scale / SUS&lt;/i&gt;)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80.84" width="720" x="120" y="896.25" as="geometry" />
+        </mxCell>
+        <mxCell id="s10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;spacingLeft=10;spacingRight=10;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;10. Kesimpulan dan Saran&lt;/span&gt;&lt;hr size=&quot;1&quot;&gt;&lt;div align=&quot;left&quot;&gt;• Menyusun kesimpulan efektivitas integrasi &lt;i&gt;Pessimistic Locking&lt;/i&gt;, &lt;i&gt;Spatio-Temporal (Haversine &amp;amp; Interval Scheduling)&lt;/i&gt;, &amp;amp; &lt;i&gt;Sub-Rental&lt;/i&gt;&lt;br&gt;• Menyusun saran pengembangan sistem (integrasi peta dinamis, modul master vendor, &amp;amp; otomatisasi lanjutan)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80.84" width="720" x="120" y="1001.79" as="geometry" />
+        </mxCell>
+        <mxCell id="s11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fillColor=light-dark(transparent,#FFFFFF);strokeColor=light-dark(#000000,#000000);strokeWidth=2;fontFamily=Times New Roman;fontSize=13;fontColor=light-dark(#000000,#000000);fontStyle=1" value="&lt;span&gt;11. SELESAI&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40.42" width="170" x="395" y="1109.58" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s1" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="s2" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="s3" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="s4" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="s5" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="s6" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="s7" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="s8" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="s9" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="s10" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=light-dark(#000000,#000000);fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontStyle=1;fontSize=13;" target="s11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

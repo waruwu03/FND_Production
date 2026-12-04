@@ -129,21 +129,38 @@ function backendHeaders(request: NextRequest, accessToken?: string | null) {
   return headers
 }
 
-async function refreshAccessToken(request: NextRequest) {
+// Deduplikasi refresh yang sedang berjalan: request paralel dengan refresh token
+// yang sama cukup memicu satu panggilan /auth/refresh ke backend.
+const inflightRefresh = new Map<string, Promise<AuthResponse | null>>()
+
+async function refreshAccessToken(request: NextRequest): Promise<AuthResponse | null> {
   const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value
   if (!refreshToken) return null
 
-  const response = await fetch(`${BACKEND_API_URL}/auth/refresh`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ refreshToken }),
-    cache: "no-store",
+  const existing = inflightRefresh.get(refreshToken)
+  if (existing) return existing
+
+  const promise = (async () => {
+    try {
+      const response = await fetch(`${BACKEND_API_URL}/auth/refresh`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refreshToken }),
+        cache: "no-store",
+      })
+      const data = await response.json().catch(() => null)
+      if (!response.ok || !data?.success) return null
+      return data as AuthResponse
+    } catch {
+      return null
+    }
+  })()
+
+  inflightRefresh.set(refreshToken, promise)
+  promise.finally(() => {
+    setTimeout(() => inflightRefresh.delete(refreshToken), 5000)
   })
-
-  const data = await response.json().catch(() => null)
-  if (!response.ok || !data?.success) return null
-
-  return data
+  return promise
 }
 
 async function handleProxy(request: NextRequest, context: ProxyContext) {
@@ -169,14 +186,33 @@ async function handleProxy(request: NextRequest, context: ProxyContext) {
       cache: "no-store",
     })
 
-  let backendResponse = await makeRequest(accessToken)
+  let backendResponse: Response
+  try {
+    backendResponse = await makeRequest(accessToken)
+  } catch (err) {
+    console.error("Proxy backend request failed:", err)
+    return NextResponse.json(
+      { success: false, error: "Backend API sedang tidak dapat dijangkau. Silakan muat ulang." },
+      { status: 502 }
+    )
+  }
   let refreshedData: AuthResponse | null = null
+  let refreshFailed = false
 
   if (backendResponse.status === 401 && !path.startsWith("auth/login") && !path.startsWith("auth/refresh")) {
     refreshedData = await refreshAccessToken(request)
+    refreshFailed = !refreshedData && Boolean(refreshToken)
     const nextAccessToken = refreshedData?.data?.accessToken || refreshedData?.data?.token
     if (nextAccessToken) {
-      backendResponse = await makeRequest(nextAccessToken)
+      try {
+        backendResponse = await makeRequest(nextAccessToken)
+      } catch (err) {
+        console.error("Proxy retry request failed:", err)
+        return NextResponse.json(
+          { success: false, error: "Backend API sedang tidak dapat dijangkau. Silakan muat ulang." },
+          { status: 502 }
+        )
+      }
     }
   }
 
@@ -190,6 +226,9 @@ async function handleProxy(request: NextRequest, context: ProxyContext) {
 
   if (refreshedData) {
     setAuthCookies(response, refreshedData)
+  } else if (refreshFailed) {
+    // Refresh token sudah tidak valid: hapus cookie agar tidak terus dicoba ulang
+    clearAuthCookies(response)
   }
 
   if (contentType.includes("application/json")) {

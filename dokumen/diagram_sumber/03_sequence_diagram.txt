@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    actor Admin as 👤 Staf Admin Operasional
+    actor Client as 👤 Klien Pemesan
+    participant FE as :Halaman Pemesanan<br/>(Next.js 16 UI)
+    participant CTRL as :EventsController<br/>(Express REST API)
+    participant TX as :BookingTransaction<br/>(Pessimistic Lock)
+    participant DB as :MySQL InnoDB<br/>(Database Engine)
+
+    Admin->>FE: <<Create>> InputFormEvent(eventDate, alat[], kru[])
+    Client->>FE: <<Create>> InputFormEvent(eventDate, alat[], kru[])
+    FE->>CTRL: POST /api/events (Bearer JWT + Payload)
+    CTRL->>TX: createEventWithLocking(pool, params)
+    TX->>DB: BEGIN TRANSACTION ()
+
+    Note over TX,DB: Tahap 1 — Pessimistic Locking pada Baris Master Sumber Daya
+    TX->>TX: SortIDsAscending() (Urutkan ID Alat & Kru Menaik)
+    TX->>DB: SELECT * FROM equipment & crew WHERE id IN (sortedIds) FOR UPDATE
+    DB-->>TX: LockedMasterRows (X-Lock Baris Induk Aktif)
+
+    Note over TX,DB: Tahap 2 — Pengambilan Data Alokasi & Validasi Ganda (Alat + Kru)
+    TX->>DB: SELECT SUM(quantity) & Cek Penugasan Kru (WHERE event_date = ? AND status Aktif)
+    DB-->>TX: TotalAlokasiAlat & TotalPenugasanKru
+    TX->>TX: ValidasiKapasitasAlat() [SisaAlat = S_total − Σ q]
+    TX->>TX: ValidasiKetersediaanKru() [SisaKru = KruTotal − Σ tugas]
+
+    alt [SisaAlat >= KebutuhanAlat DAN SisaKru >= KebutuhanKru]
+        TX->>DB: INSERT INTO events, event_equipment, event_crew
+        TX->>DB: INSERT INTO booking_logs (result = 'success')
+        TX->>DB: COMMIT TRANSACTION (Permanenkan & Lepas X-Lock)
+        TX-->>CTRL: Return {success: true, eventId}
+        CTRL-->>FE: Response HTTP 201 Created {eventId}
+        FE-->>Admin: Tampilkan Notifikasi Pemesanan Berhasil
+        FE-->>Client: Tampilkan Notifikasi Pemesanan Berhasil
+    else [Terjadi Konflik: SisaAlat < KebutuhanAlat ATAU Jadwal Kru Bentrok]
+        TX->>DB: ROLLBACK TRANSACTION (Batalkan & Lepas X-Lock)
+        TX-->>CTRL: Return {success: false, conflictType, sisaUnit}
+        CTRL->>DB: writeBookingLog (result = 'conflict') [Transaksi Terpisah]
+        CTRL-->>FE: Response HTTP 409 Conflict {error, sisaUnit}
+        FE-->>Admin: Tampilkan Alert Konflik Kapasitas Alat / Kru
+        FE-->>Client: Tampilkan Alert Konflik Kapasitas Alat / Kru
+    end

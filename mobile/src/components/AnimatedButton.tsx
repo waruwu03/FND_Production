@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Pressable, PressableProps, Animated, StyleSheet } from 'react-native';
+import { Pressable, PressableProps, Animated, View, StyleSheet } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
 interface AnimatedButtonProps extends Omit<PressableProps, 'style'> {
@@ -11,7 +11,7 @@ interface AnimatedButtonProps extends Omit<PressableProps, 'style'> {
 
 export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   children,
-  scaleTo = 0.95,
+  scaleTo = 0.97,
   style,
   onPress,
   disabled,
@@ -26,7 +26,7 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     Animated.parallel([
       Animated.spring(scale, { toValue: scaleTo, damping: 15, stiffness: 250, useNativeDriver: true }),
-      Animated.timing(opacity, { toValue: 0.8, duration: 100, useNativeDriver: true }),
+      Animated.timing(opacity, { toValue: 0.88, duration: 100, useNativeDriver: true }),
     ]).start();
   };
 
@@ -46,11 +46,10 @@ export const AnimatedButton: React.FC<AnimatedButtonProps> = ({
       disabled={disabled}
       {...props}
     >
-      <Animated.View
-        className={className}
-        style={[{ transform: [{ scale }], opacity }, style, disabled && styles.disabled]}
-      >
-        {children}
+      <Animated.View style={[{ transform: [{ scale }], opacity }, disabled && styles.disabled]}>
+        <View className={className} style={style}>
+          {children}
+        </View>
       </Animated.View>
     </Pressable>
   );
