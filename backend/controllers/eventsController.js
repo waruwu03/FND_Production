@@ -648,7 +648,7 @@ export async function simulateConcurrency(req, res) {
 
     const totalCapacity = Number(eq.total_stock) > 0 ? Number(eq.total_stock) : Number(eq.available_stock)
     const [bookedBeforeRows] = await pool.query(
-      `SELECT COALESCE(SUM(ee.quantity), 0) AS total_booked
+      `SELECT COALESCE(SUM(GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0)), 0) AS total_booked
        FROM event_equipment ee
        JOIN events e ON ee.event_id = e.id
        WHERE ee.equipment_id = ?
@@ -842,7 +842,7 @@ export async function analyzeAllocation(req, res) {
       const excludeClause = excludeIdNum ? ' AND e.id != ?' : ''
       const bookedParams = excludeIdNum ? [eqId, eventDate, excludeIdNum] : [eqId, eventDate]
       const [bookedRows] = await pool.query(
-        `SELECT COALESCE(SUM(ee.quantity), 0) AS total_booked
+        `SELECT COALESCE(SUM(GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0)), 0) AS total_booked
          FROM event_equipment ee
          JOIN events e ON ee.event_id = e.id
          WHERE ee.equipment_id = ?
@@ -854,12 +854,14 @@ export async function analyzeAllocation(req, res) {
 
       const [sameDateRows] = await pool.query(
         `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
-                e.latitude, e.longitude, e.venue_area_m2, ee.quantity
+                e.latitude, e.longitude, e.venue_area_m2,
+                GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) AS quantity
          FROM event_equipment ee
          JOIN events e ON ee.event_id = e.id
          WHERE ee.equipment_id = ?
            AND e.event_date = ?
            AND e.status NOT IN ('cancel', 'selesai')${excludeClause}
+           AND GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) > 0
          ORDER BY e.end_time ASC`,
         bookedParams
       )

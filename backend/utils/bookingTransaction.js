@@ -136,10 +136,10 @@ export async function createEventWithLocking(pool, params) {
         }
       }
 
-      // Hitung akumulasi pemakaian pada tanggal eventDate di seluruh event aktif
-      // Persamaan (2.1): sisa(a, t) = S_total(a) - SUM_{e in E_aktif(t)} q(a, e)
+      // Hitung akumulasi pemakaian pada tanggal eventDate di seluruh event aktif (kecualikan pinjam vendor)
+      // Persamaan (2.1): sisa(a, t) = S_total(a) - SUM_{e in E_aktif(t)} q_internal(a, e)
       const [bookedRows] = await connection.query(
-        `SELECT COALESCE(SUM(ee.quantity), 0) AS total_booked,
+        `SELECT COALESCE(SUM(GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0)), 0) AS total_booked,
                 GROUP_CONCAT(DISTINCT e.name SEPARATOR ', ') AS event_names
          FROM event_equipment ee
          JOIN events e ON ee.event_id = e.id
@@ -165,15 +165,17 @@ export async function createEventWithLocking(pool, params) {
           }
         }
 
-        // Ambil kandidat event pada tanggal sama untuk cek peluang Estafet Antar-Event
+        // Ambil kandidat event pada tanggal sama untuk cek peluang Estafet Antar-Event (hanya unit internal, bukan vendor)
         const [sameDateRows] = await connection.query(
           `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
-                  e.latitude, e.longitude, e.venue_area_m2, ee.quantity
+                  e.latitude, e.longitude, e.venue_area_m2,
+                  GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) AS quantity
            FROM event_equipment ee
            JOIN events e ON ee.event_id = e.id
            WHERE ee.equipment_id = ?
              AND e.event_date = ?
              AND e.status NOT IN ('cancel', 'selesai')
+             AND GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) > 0
            ORDER BY e.end_time ASC`,
           [item.equipmentId, eventDate]
         )
@@ -429,7 +431,7 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
         }
 
         const [conflictRows] = await connection.query(
-          `SELECT COALESCE(SUM(ee.quantity), 0) AS total_booked
+          `SELECT COALESCE(SUM(GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0)), 0) AS total_booked
            FROM event_equipment ee
            JOIN events e ON ee.event_id = e.id
            WHERE ee.equipment_id = ?
@@ -453,13 +455,15 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
 
           const [sameDateRows] = await connection.query(
             `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
-                    e.latitude, e.longitude, e.venue_area_m2, ee.quantity
+                    e.latitude, e.longitude, e.venue_area_m2,
+                    GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) AS quantity
              FROM event_equipment ee
              JOIN events e ON ee.event_id = e.id
              WHERE ee.equipment_id = ?
                AND e.event_date = ?
                AND e.id != ?
                AND e.status NOT IN ('cancel', 'selesai')
+               AND GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) > 0
              ORDER BY e.end_time ASC`,
             [item.equipmentId, effectiveDate, eventId]
           )

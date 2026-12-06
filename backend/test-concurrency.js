@@ -1,231 +1,413 @@
 /**
  * test-concurrency.js
  * ─────────────────────────────────────────────────────────────────────────────
- * Skrip pengujian konkurensi untuk membuktikan Pessimistic Locking dan
- * Database Transaction bekerja mencegah overbooking.
+ * Pengujian E2E API HTTP untuk memverifikasi seluruh skenario topik TA:
+ *   - T1 (S1)   : Booking normal jadwal kosong -> 201
+ *   - T2 (S2)   : Konflik berurutan pada tanggal sama (mode ketat) -> 201 lalu 409
+ *   - T3 (S3)   : 5 request konkuren bersamaan pada stok 5 unit (q=2) -> 2×201, 3×409, 0 overbooking
+ *   - T4 (S7)   : Isolasi berbasis tanggal berbeda -> 2×201
+ *   - T5 (S5)   : Konflik jadwal kru (berurutan & bersamaan) -> 1×201, 1×409 CREW_SCHEDULE_CONFLICT
+ *   - T6 (Life) : Siklus Reschedule (PUT /api/events/:id) & Cancel (PUT /api/events/:id/status)
+ *   - T7 (S8)   : Decision Engine Estafet (Haversine <= 15 km + Interval Scheduling) + GET detail
+ *   - T8 (S9)   : Decision Engine Sub-Rental Vendor Fallback + GET detail
+ *   - T9 (Sim)  : Endpoint simulator dashboard (POST /api/events/simulate-concurrency)
  *
  * Cara menjalankan:
- *   1. Pastikan backend sudah berjalan  (npm run dev  di folder backend)
- *   2. Set variabel BASE_URL & TOKEN di bawah
- *   3. node test-concurrency.js
+ *   BASE_URL=http://localhost:4000 node backend/test-concurrency.js
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import http from 'http'
+const BASE_URL = process.env.BASE_URL || 'http://localhost:4000'
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@fnd.com'
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'password123'
 
-// ── Konfigurasi ──────────────────────────────────────────────────────────────
-const BASE_URL   = 'http://localhost:4000'   // URL backend
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'GANTI_DENGAN_TOKEN_ADMIN'
-// Ubah sesuai data di database kamu:
-const EQUIPMENT_ID = 1   // ID equipment yang akan diuji (pastikan available_stock >= 1)
-const CREW_ID      = 1   // ID crew yang akan diuji
-const EVENT_DATE   = '2026-12-15'   // Tanggal yang dipakai semua skenario bertabrakan
-// ────────────────────────────────────────────────────────────────────────────
-
-const DELAY_MS = 100  // Jeda antar batch pengujian (ms)
-
+let token = process.env.ADMIN_TOKEN || ''
 let passed = 0
 let failed = 0
 
-// ── Util: request HTTP ───────────────────────────────────────────────────────
-function postJSON(path, body, token = ADMIN_TOKEN) {
-  return new Promise((resolve) => {
-    const data = JSON.stringify(body)
-    const url  = new URL(path, BASE_URL)
-    const options = {
-      hostname: url.hostname,
-      port:     url.port || 4000,
-      path:     url.pathname,
-      method:   'POST',
-      headers: {
-        'Content-Type':  'application/json',
-        'Content-Length': Buffer.byteLength(data),
-        'Authorization': `Bearer ${token}`,
-      },
-    }
-
-    const req = http.request(options, (res) => {
-      let raw = ''
-      res.on('data', (chunk) => { raw += chunk })
-      res.on('end', () => {
-        try { resolve({ status: res.statusCode, body: JSON.parse(raw) }) }
-        catch { resolve({ status: res.statusCode, body: raw }) }
-      })
-    })
-    req.on('error', (e) => resolve({ status: 0, body: { error: e.message } }))
-    req.write(data)
-    req.end()
-  })
-}
-
-function sleep(ms) { return new Promise((r) => setTimeout(r, ms)) }
+const createdEventIds = []
+let tempEquipmentId = null
+let tempCrewId = null
 
 function log(tag, ok, msg) {
   const icon = ok ? '✅' : '❌'
   console.log(`  ${icon} [${tag}] ${msg}`)
-  ok ? passed++ : failed++
+  if (ok) passed++
+  else failed++
 }
 
-// ── Payload pembuat event ────────────────────────────────────────────────────
-function makeEventPayload(suffix, equipQty = 1, withCrew = false) {
+async function apiRequest(method, apiPath, body = null, authToken = token) {
+  const headers = { 'Content-Type': 'application/json' }
+  if (authToken) headers.Authorization = `Bearer ${authToken}`
+
+  try {
+    const res = await fetch(`${BASE_URL}${apiPath}`, {
+      method,
+      headers,
+      body: body !== null ? JSON.stringify(body) : undefined,
+    })
+    const text = await res.text()
+    try {
+      return { status: res.status, body: JSON.parse(text) }
+    } catch {
+      return { status: res.status, body: text }
+    }
+  } catch (err) {
+    return { status: 0, body: { error: err.message } }
+  }
+}
+
+async function loginAdmin() {
+  if (token) return
+  const res = await apiRequest('POST', '/api/auth/login', {
+    email: ADMIN_EMAIL,
+    password: ADMIN_PASSWORD,
+  }, '')
+  const loginToken = res.body?.data?.token || res.body?.data?.accessToken || res.body?.token
+  if (res.status !== 200 || !loginToken) {
+    throw new Error(`Login admin gagal (${res.status}): ${JSON.stringify(res.body)}`)
+  }
+  token = loginToken
+}
+
+async function setupFixtures() {
+  const eqRes = await apiRequest('POST', '/api/equipment', {
+    name: '__TEST_API_BEAM_230__',
+    category: 'Lighting',
+    totalStock: 5,
+    availableStock: 5,
+    description: 'Fixture sementara pengujian E2E S1-S9',
+  })
+  const eqId = eqRes.body?.data?.equipmentId || eqRes.body?.data?.id
+  if (eqRes.status !== 201 || !eqId) {
+    throw new Error(`Gagal membuat temp equipment (${eqRes.status}): ${JSON.stringify(eqRes.body)}`)
+  }
+  tempEquipmentId = Number(eqId)
+
+  const crewRes = await apiRequest('POST', '/api/crew', {
+    name: '__TEST_API_CREW_TECH__',
+    role: 'Lighting Technician',
+    phone: '081999999999',
+  })
+  const crId = crewRes.body?.data?.crewId || crewRes.body?.data?.id
+  if (crewRes.status !== 201 || !crId) {
+    throw new Error(`Gagal membuat temp crew (${crewRes.status}): ${JSON.stringify(crewRes.body)}`)
+  }
+  tempCrewId = Number(crId)
+}
+
+async function cleanupFixtures() {
+  for (const id of createdEventIds) {
+    try {
+      await apiRequest('DELETE', `/api/events/${id}`)
+    } catch {}
+  }
+  if (tempEquipmentId) {
+    try {
+      await apiRequest('DELETE', `/api/equipment/${tempEquipmentId}`)
+    } catch {}
+  }
+  if (tempCrewId) {
+    try {
+      await apiRequest('DELETE', `/api/crew/${tempCrewId}`)
+    } catch {}
+  }
+}
+
+function trackCreated(res) {
+  if (res.status === 201 && res.body?.data?.eventId) {
+    createdEventIds.push(Number(res.body.data.eventId))
+  }
+  return res
+}
+
+function basePayload(suffix, overrides = {}) {
   return {
-    name:      `TEST Concurrent Event ${suffix}`,
-    type:      'Konser',
-    eventDate: EVENT_DATE,
-    location:  `Venue Test ${suffix}`,
-    notes:     'Auto-generated by test-concurrency.js',
-    totalAmount: 5000000,
-    dpAmount:    2500000,
-    equipment: [{ equipmentId: EQUIPMENT_ID, quantity: equipQty }],
-    crew: withCrew ? [{ crewId: CREW_ID, task: 'Operator' }] : [],
+    name: `__TEST_API_EVT_${suffix}__`,
+    type: 'Konser',
+    eventDate: '2027-07-10',
+    location: 'Venue Test Jakarta',
+    notes: 'Auto-generated by test-concurrency.js',
+    allowSmartFallback: false,
+    equipment: [{ equipmentId: tempEquipmentId, quantity: 1 }],
+    crew: [],
+    ...overrides,
   }
 }
 
-// ── Skenario Pengujian ───────────────────────────────────────────────────────
-
-/**
- * S1: Pemesanan pada jadwal kosong → HARUS BERHASIL
- */
-async function testS1_NormalBooking() {
-  console.log('\n── S1: Pemesanan normal (jadwal kosong) ──')
-  const uniqueDate = '2027-01-10'
-  const payload = { ...makeEventPayload('S1'), eventDate: uniqueDate, equipment: [], crew: [] }
-  const res = await postJSON('/api/events', payload)
-  log('S1', res.status === 201, `Status ${res.status} — ${res.body?.message || res.body?.error}`)
+async function testT1_NormalBooking() {
+  console.log('\n── T1 (S1): Pemesanan normal pada jadwal kosong ──')
+  const res = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T1', { eventDate: '2027-07-10', equipment: [] }))
+  )
+  log('T1', res.status === 201, `Status ${res.status} — ${res.body?.message || res.body?.error}`)
 }
 
-/**
- * S2: Pemesanan dengan jadwal bertabrakan secara berurutan → KEDUA harus benar
- *     Request 1: berhasil
- *     Request 2: ditolak (konflik)
- */
-async function testS2_SequentialConflict() {
-  console.log('\n── S2: Pemesanan berurutan dengan konflik jadwal equipment ──')
-  const uniqueDate = '2027-02-20'
+async function testT2_SequentialConflict() {
+  console.log('\n── T2 (S2): Pemesanan berurutan dengan konflik stok 5/5 pada tanggal sama ──')
+  const date = '2027-07-11'
+  const r1 = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T2-A', { eventDate: date, equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }] }))
+  )
+  log('T2-A', r1.status === 201, `Req-1 (5/5 unit) -> Status ${r1.status}`)
 
-  // Req-1 harus berhasil
-  const r1 = await postJSON('/api/events', { ...makeEventPayload('S2-A'), eventDate: uniqueDate })
-  log('S2-A', r1.status === 201, `Req-1 → Status ${r1.status} — ${r1.body?.message || r1.body?.error}`)
-
-  // Req-2 harus ditolak karena equipment sama di tanggal sama
-  const r2 = await postJSON('/api/events', { ...makeEventPayload('S2-B'), eventDate: uniqueDate })
-  const isConflict = r2.status === 409 && r2.body?.type?.includes('CONFLICT')
-  log('S2-B', isConflict, `Req-2 → Status ${r2.status} — ${r2.body?.error}`)
+  const r2 = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T2-B', { eventDate: date, equipment: [{ equipmentId: tempEquipmentId, quantity: 1 }] }))
+  )
+  const isConflict = r2.status === 409 && r2.body?.type === 'EQUIPMENT_SCHEDULE_CONFLICT'
+  log('T2-B', isConflict, `Req-2 (+1 unit, strict) -> Status ${r2.status} (${r2.body?.type})`)
 }
 
-/**
- * S3: Dua admin memesan equipment SAMA secara BERSAMAAN
- *     (Promise.all = dikirim serentak)
- *     Harapan: tepat 1 berhasil, 1 ditolak
- */
-async function testS3_ConcurrentSameEquipment() {
-  console.log('\n── S3: Dua admin memesan equipment sama secara bersamaan ──')
-  const uniqueDate = '2027-03-10'
+async function testT3_ConcurrentSameEquipment() {
+  console.log('\n── T3 (S3): 5 request konkuren bersamaan memperebutkan stok 5 unit (q=2) ──')
+  const date = '2027-07-12'
+  const responses = await Promise.all(
+    Array.from({ length: 5 }, (_, i) =>
+      apiRequest('POST', '/api/events', basePayload(`T3-${i + 1}`, {
+        eventDate: date,
+        equipment: [{ equipmentId: tempEquipmentId, quantity: 2 }],
+      })).then(trackCreated)
+    )
+  )
+  const successCount = responses.filter((r) => r.status === 201).length
+  const conflictCount = responses.filter((r) => r.status === 409).length
+  log(
+    'T3',
+    successCount === 2 && conflictCount === 3,
+    `Berhasil: ${successCount} (4 unit), Ditolak 409: ${conflictCount} — Harapan: 2 COMMIT, 3 ROLLBACK`
+  )
+}
 
+async function testT4_DistinctDateIsolation() {
+  console.log('\n── T4 (S7): Isolasi kapasitas berbasis tanggal berbeda (5/5 unit di 2 tanggal) ──')
   const [r1, r2] = await Promise.all([
-    postJSON('/api/events', { ...makeEventPayload('S3-A'), eventDate: uniqueDate }),
-    postJSON('/api/events', { ...makeEventPayload('S3-B'), eventDate: uniqueDate }),
+    apiRequest('POST', '/api/events', basePayload('T4-A', {
+      eventDate: '2027-07-13',
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }],
+    })).then(trackCreated),
+    apiRequest('POST', '/api/events', basePayload('T4-B', {
+      eventDate: '2027-07-14',
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }],
+    })).then(trackCreated),
   ])
-
-  const successCount = [r1, r2].filter((r) => r.status === 201).length
-  const conflictCount = [r1, r2].filter((r) => r.status === 409).length
-
-  console.log(`     R1: ${r1.status} — ${r1.body?.message || r1.body?.error}`)
-  console.log(`     R2: ${r2.status} — ${r2.body?.message || r2.body?.error}`)
-
-  log('S3', successCount === 1 && conflictCount === 1,
-    `Berhasil: ${successCount}, Ditolak: ${conflictCount} — Harapan: 1 berhasil, 1 ditolak`)
+  log('T4', r1.status === 201 && r2.status === 201, `Tgl 13: ${r1.status}, Tgl 14: ${r2.status} — Harapan: keduanya 201`)
 }
 
-/**
- * S4: Dua admin memesan equipment BERBEDA di tanggal sama
- *     → KEDUANYA harus berhasil
- */
-async function testS4_ConcurrentDifferentEquipment() {
-  console.log('\n── S4: Dua admin memesan equipment BERBEDA di tanggal sama ──')
-  const uniqueDate = '2027-04-05'
+async function testT5_CrewConflict() {
+  console.log('\n── T5 (S5): Konflik jadwal kru (berurutan & bersamaan, valid payload tanpa alat) ──')
+  const r1 = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T5-SEQ-A', {
+      eventDate: '2027-07-15',
+      equipment: [],
+      crew: [{ crewId: tempCrewId, task: 'Operator' }],
+    }))
+  )
+  const r2 = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T5-SEQ-B', {
+      eventDate: '2027-07-15',
+      equipment: [],
+      crew: [{ crewId: tempCrewId, task: 'Operator' }],
+    }))
+  )
+  log(
+    'T5-Seq',
+    r1.status === 201 && r2.status === 409 && r2.body?.type === 'CREW_SCHEDULE_CONFLICT',
+    `Req-1=${r1.status}, Req-2=${r2.status} (${r2.body?.type})`
+  )
 
-  const payload1 = makeEventPayload('S4-A')
-  const payload2 = makeEventPayload('S4-B')
-  // Pastikan equipment yang dipakai berbeda (update manual jika perlu)
-  // Untuk demo: gunakan equipment yang sama tapi kurangi test ini jika stock < 2
-  payload1.eventDate = uniqueDate
-  payload2.eventDate = uniqueDate
-  payload2.equipment = []  // Skenario: R2 tidak pakai equipment, hanya beda event
-
-  const [r1, r2] = await Promise.all([
-    postJSON('/api/events', payload1),
-    postJSON('/api/events', payload2),
+  const [c1, c2] = await Promise.all([
+    apiRequest('POST', '/api/events', basePayload('T5-PAR-A', {
+      eventDate: '2027-07-16',
+      equipment: [],
+      crew: [{ crewId: tempCrewId, task: 'Operator' }],
+    })).then(trackCreated),
+    apiRequest('POST', '/api/events', basePayload('T5-PAR-B', {
+      eventDate: '2027-07-16',
+      equipment: [],
+      crew: [{ crewId: tempCrewId, task: 'Operator' }],
+    })).then(trackCreated),
   ])
-
-  const successCount = [r1, r2].filter((r) => r.status === 201).length
-  console.log(`     R1: ${r1.status} — ${r1.body?.message || r1.body?.error}`)
-  console.log(`     R2: ${r2.status} — ${r2.body?.message || r2.body?.error}`)
-
-  log('S4', successCount === 2, `Berhasil: ${successCount} — Harapan: keduanya berhasil`)
+  const okCount = [c1, c2].filter((r) => r.status === 201).length
+  const rejectCount = [c1, c2].filter((r) => r.status === 409).length
+  log('T5-Par', okCount === 1 && rejectCount === 1, `Paralel kru -> 201:${okCount}, 409:${rejectCount}`)
 }
 
-/**
- * S5: Konflik jadwal kru
- *     Req-1 berhasil assign crew, Req-2 harus ditolak
- */
-async function testS5_CrewConflict() {
-  console.log('\n── S5: Konflik jadwal kru ──')
-  const uniqueDate = '2027-05-20'
+async function testT6_LifecycleRescheduleAndCancel() {
+  console.log('\n── T6 (Siklus Hidup): Reschedule (PUT) dan Cancel melepas kapasitas ──')
+  const cr = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T6-ORIG', {
+      eventDate: '2027-07-17',
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }],
+    }))
+  )
+  const evId = cr.body?.data?.eventId
+  const upd = await apiRequest('PUT', `/api/events/${evId}`, { eventDate: '2027-07-18' })
+  const freedOldDate = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T6-REUSE-OLD', {
+      eventDate: '2027-07-17',
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }],
+    }))
+  )
+  log(
+    'T6-Resched',
+    cr.status === 201 && upd.status === 200 && freedOldDate.status === 201,
+    `Create=${cr.status}, PUT move->18=${upd.status}, Rebook tgl 17=${freedOldDate.status}`
+  )
 
-  const r1 = await postJSON('/api/events', { ...makeEventPayload('S5-A', 1, true), eventDate: uniqueDate })
-  log('S5-A', r1.status === 201, `Req-1 → Status ${r1.status} — ${r1.body?.message || r1.body?.error}`)
-
-  const r2 = await postJSON('/api/events', { ...makeEventPayload('S5-B', 0, true), eventDate: uniqueDate })
-  const isConflict = r2.status === 409 && r2.body?.type === 'CREW_SCHEDULE_CONFLICT'
-  log('S5-B', isConflict, `Req-2 → Status ${r2.status} — ${r2.body?.error}`)
+  const cancelRes = await apiRequest('PUT', `/api/events/${evId}/status`, { status: 'cancel' })
+  const rebookNewDate = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T6-AFTER-CANCEL', {
+      eventDate: '2027-07-18',
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }],
+    }))
+  )
+  log(
+    'T6-Cancel',
+    cancelRes.status === 200 && rebookNewDate.status === 201,
+    `Cancel=${cancelRes.status}, Rebook tgl 18 pasca-cancel=${rebookNewDate.status}`
+  )
 }
 
-/**
- * S6: Simultaneous crew conflict (dikirim bersamaan)
- */
-async function testS6_ConcurrentCrewConflict() {
-  console.log('\n── S6: Dua admin memesan kru sama secara bersamaan ──')
-  const uniqueDate = '2027-06-15'
+async function testT7_And_T8_SpatioTemporalRelayAndVendor() {
+  console.log('\n── T7 (S8) & T8 (S9): Decision Engine Estafet Haversine & Sub-Rental Vendor ──')
+  const testDate = '2027-07-20'
 
-  const [r1, r2] = await Promise.all([
-    postJSON('/api/events', { ...makeEventPayload('S6-A', 0, true), eventDate: uniqueDate }),
-    postJSON('/api/events', { ...makeEventPayload('S6-B', 0, true), eventDate: uniqueDate }),
-  ])
+  const morning = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T7-MORNING', {
+      eventDate: testDate,
+      startTime: '08:00',
+      endTime: '12:00',
+      location: 'Hotel Mulia Senayan, Jakarta Pusat',
+      venueAreaM2: 350,
+      allowSmartFallback: false,
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }],
+    }))
+  )
+  const morningId = morning.body?.data?.eventId
+  log('T7-Seed', morning.status === 201, `Morning event 5/5 unit (Senayan 08:00-12:00) -> Status ${morning.status}`)
 
-  const successCount = [r1, r2].filter((r) => r.status === 201).length
-  const conflictCount = [r1, r2].filter((r) => r.status === 409).length
+  // S8 Analyze + Create Estafet (Kuningan 15:00-21:00)
+  const analyzeRelay = await apiRequest('POST', '/api/events/analyze-allocation', {
+    eventDate: testDate,
+    startTime: '15:00',
+    endTime: '21:00',
+    location: 'Ballroom Kuningan, Jakarta Selatan',
+    venueAreaM2: 250,
+    equipment: [{ equipmentId: tempEquipmentId, quantity: 4 }],
+  })
+  const relayPlanPred = analyzeRelay.body?.data?.plans?.[0]
+  log(
+    'T7-Analyze',
+    analyzeRelay.status === 200 && relayPlanPred?.sourceType === 'relay' && relayPlanPred?.relayDetails?.distanceKm <= 15,
+    `Prediksi: source=${relayPlanPred?.sourceType}, jarak=${relayPlanPred?.relayDetails?.distanceKm} km`
+  )
 
-  console.log(`     R1: ${r1.status} — ${r1.body?.message || r1.body?.error}`)
-  console.log(`     R2: ${r2.status} — ${r2.body?.message || r2.body?.error}`)
+  const relayCreate = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T7-RELAY', {
+      type: 'Wedding',
+      eventDate: testDate,
+      startTime: '15:00',
+      endTime: '21:00',
+      location: 'Ballroom Kuningan, Jakarta Selatan',
+      venueAreaM2: 250,
+      allowSmartFallback: true,
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 4 }],
+    }))
+  )
+  const relayId = relayCreate.body?.data?.eventId
+  const relayDetail = relayId ? await apiRequest('GET', `/api/events/${relayId}`) : { status: 0 }
+  const relayEq = relayDetail.body?.data?.equipment?.[0]
+  log(
+    'T7-Estafet',
+    relayCreate.status === 201 && relayEq?.source_type === 'relay' && Number(relayEq?.relay_from_event_id) === Number(morningId) && Number(relayEq?.vendor_qty) === 0,
+    `Status=${relayCreate.status}, source_type=${relayEq?.source_type}, from_event=${relayEq?.relay_from_event_id}, vendor_qty=${relayEq?.vendor_qty}`
+  )
 
-  log('S6', successCount === 1 && conflictCount === 1,
-    `Berhasil: ${successCount}, Ditolak: ${conflictCount} — Harapan: 1 berhasil, 1 ditolak`)
+  // S9 Analyze + Create Sub-Rental Vendor (Bekasi 12:30-18:30, jauh & jeda tidak cukup)
+  const analyzeVendor = await apiRequest('POST', '/api/events/analyze-allocation', {
+    eventDate: testDate,
+    startTime: '12:30',
+    endTime: '18:30',
+    location: 'Summarecon Mall Bekasi, Bekasi',
+    venueAreaM2: 650,
+    equipment: [{ equipmentId: tempEquipmentId, quantity: 3 }],
+  })
+  const vendorPlanPred = analyzeVendor.body?.data?.plans?.[0]
+  log(
+    'T8-Analyze',
+    analyzeVendor.status === 200 && vendorPlanPred?.sourceType === 'vendor' && Number(vendorPlanPred?.vendorQty) === 3,
+    `Prediksi: source=${vendorPlanPred?.sourceType}, vendorQty=${vendorPlanPred?.vendorQty}`
+  )
+
+  const vendorCreate = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T8-VENDOR', {
+      type: 'Festival Musik',
+      eventDate: testDate,
+      startTime: '12:30',
+      endTime: '18:30',
+      location: 'Summarecon Mall Bekasi, Bekasi',
+      venueAreaM2: 650,
+      allowSmartFallback: true,
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 3 }],
+    }))
+  )
+  const vendorId = vendorCreate.body?.data?.eventId
+  const vendorDetail = vendorId ? await apiRequest('GET', `/api/events/${vendorId}`) : { status: 0 }
+  const vendorEq = vendorDetail.body?.data?.equipment?.[0]
+  log(
+    'T8-Vendor',
+    vendorCreate.status === 201 && vendorEq?.source_type === 'vendor' && Number(vendorEq?.vendor_qty) === 3 && Boolean(vendorDetail.body?.data?.allocation_notes),
+    `Status=${vendorCreate.status}, source_type=${vendorEq?.source_type}, vendor_qty=${vendorEq?.vendor_qty}`
+  )
 }
 
-// ── Runner ───────────────────────────────────────────────────────────────────
+async function testT9_SimulateConcurrencyEndpoint() {
+  console.log('\n── T9 (Simulator): Endpoint /api/events/simulate-concurrency (Mode Pessimistic) ──')
+  const simRes = await apiRequest('POST', '/api/events/simulate-concurrency', {
+    equipmentId: tempEquipmentId,
+    eventDate: '2027-07-25',
+    concurrentRequests: 5,
+    quantityPerRequest: 3,
+    mode: 'pessimistic',
+    cleanupAfter: true,
+  })
+  const d = simRes.body?.data
+  log(
+    'T9',
+    simRes.status === 200 && d?.acceptedCount === 1 && d?.rejectedCount === 4 && d?.overbookingOccurred === false,
+    `accepted=${d?.acceptedCount}, rejected=${d?.rejectedCount}, overbookingOccurred=${d?.overbookingOccurred}, elapsedMs=${d?.elapsedMs}`
+  )
+}
+
 async function runAll() {
-  console.log('═══════════════════════════════════════════════════════════════')
-  console.log(' Pengujian Konkurensi — Pessimistic Locking & DB Transaction')
-  console.log(`  Target   : ${BASE_URL}`)
-  console.log(`  Equipment: ID=${EQUIPMENT_ID}  Crew: ID=${CREW_ID}`)
-  console.log('═══════════════════════════════════════════════════════════════')
+  console.log('══════════════════════════════════════════════════════════════════════')
+  console.log(' Pengujian E2E Konkurensi, Spatio-Temporal & Sub-Rental (S1–S9)')
+  console.log(` Target API: ${BASE_URL}`)
+  console.log('══════════════════════════════════════════════════════════════════════')
 
-  await testS1_NormalBooking();        await sleep(DELAY_MS)
-  await testS2_SequentialConflict();   await sleep(DELAY_MS)
-  await testS3_ConcurrentSameEquipment(); await sleep(DELAY_MS)
-  await testS4_ConcurrentDifferentEquipment(); await sleep(DELAY_MS)
-  await testS5_CrewConflict();         await sleep(DELAY_MS)
-  await testS6_ConcurrentCrewConflict()
+  try {
+    await loginAdmin()
+    await setupFixtures()
 
-  console.log('\n═══════════════════════════════════════════════════════════════')
-  console.log(` HASIL: ${passed} lulus / ${passed + failed} total`)
-  if (failed > 0) {
-    console.log(` ⚠️  ${failed} skenario GAGAL — periksa log di atas.`)
-  } else {
-    console.log(' 🎉 Semua skenario LULUS!')
+    await testT1_NormalBooking()
+    await testT2_SequentialConflict()
+    await testT3_ConcurrentSameEquipment()
+    await testT4_DistinctDateIsolation()
+    await testT5_CrewConflict()
+    await testT6_LifecycleRescheduleAndCancel()
+    await testT7_And_T8_SpatioTemporalRelayAndVendor()
+    await testT9_SimulateConcurrencyEndpoint()
+  } catch (err) {
+    console.error('❌ Fatal error saat menjalankan pengujian:', err)
+    failed++
+  } finally {
+    await cleanupFixtures()
   }
-  console.log('═══════════════════════════════════════════════════════════════')
+
+  console.log('\n══════════════════════════════════════════════════════════════════════')
+  console.log(` HASIL: ${passed} lulus / ${passed + failed} total`)
+  console.log('══════════════════════════════════════════════════════════════════════')
+  process.exit(failed > 0 ? 1 : 0)
 }
 
 runAll()

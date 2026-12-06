@@ -98,6 +98,37 @@ export async function createEventWithoutLocking(pool, params = {}) {
       }
     }
 
+    // 2b. Cek jadwal crew TANPA kunci eksklusif baris (Varian A)
+    if (crew.length > 0) {
+      const crewIds = crew.map((c) => Number(c.crewId)).filter(Boolean)
+      if (crewIds.length > 0) {
+        const placeholders = crewIds.map(() => '?').join(',')
+        const [busyCrew] = await connection.query(
+          `SELECT c.id, c.name AS crew_name, e.name AS event_name
+           FROM event_crew ec
+           JOIN crew c ON ec.crew_id = c.id
+           JOIN events e ON ec.event_id = e.id
+           WHERE ec.crew_id IN (${placeholders})
+             AND e.event_date = ?
+             AND e.status NOT IN ('cancel', 'selesai')`,
+          [...crewIds, eventDate]
+        )
+
+        if (interleavingDelayMs > 0) {
+          await new Promise((r) => setTimeout(r, interleavingDelayMs))
+        }
+
+        if (busyCrew.length > 0) {
+          await connection.rollback()
+          return {
+            success: false,
+            type: 'CREW_SCHEDULE_CONFLICT',
+            error: `Konflik Jadwal Kru: "${busyCrew[0].crew_name}" sudah bertugas di event "${busyCrew[0].event_name}" pada tanggal ${eventDate}.`,
+          }
+        }
+      }
+    }
+
     // 3. Simpan event & alokasi
     const [eventResult] = await connection.query(
       `INSERT INTO events
@@ -128,7 +159,7 @@ export async function createEventWithoutLocking(pool, params = {}) {
         [eventId, item.equipmentId, item.quantity]
       )
       await connection.query(
-        'UPDATE equipment SET available_stock = available_stock - ? WHERE id = ?',
+        'UPDATE equipment SET available_stock = GREATEST(available_stock - ?, 0) WHERE id = ?',
         [item.quantity, item.equipmentId]
       )
     }

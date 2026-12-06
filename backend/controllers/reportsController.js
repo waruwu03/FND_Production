@@ -22,16 +22,20 @@ export async function exportEventsExcel(req, res) {
       { header: 'ID', key: 'id', width: 10 },
       { header: 'Nama Event', key: 'name', width: 30 },
       { header: 'Tanggal', key: 'event_date', width: 15 },
+      { header: 'Jam Acara', key: 'schedule_time', width: 16 },
       { header: 'Client', key: 'client_name', width: 30 },
       { header: 'Lokasi', key: 'location', width: 30 },
       { header: 'Status', key: 'status', width: 15 },
+      { header: 'Solusi Alokasi', key: 'allocation_notes', width: 42 },
       { header: 'Total Amount', key: 'total_amount', width: 20 },
     ]
 
     events.forEach(e => {
       worksheet.addRow({
         ...e,
-        event_date: new Date(e.event_date).toLocaleDateString('id-ID')
+        event_date: new Date(e.event_date).toLocaleDateString('id-ID'),
+        schedule_time: e.start_time && e.end_time ? `${e.start_time} - ${e.end_time}` : '-',
+        allocation_notes: e.allocation_notes || 'Stok Internal',
       })
     })
 
@@ -55,7 +59,7 @@ export async function exportEventsPDF(req, res) {
       ORDER BY e.event_date DESC
     `)
 
-    const doc = new jsPDF()
+    const doc = new jsPDF({ orientation: 'landscape' })
     
     doc.setFontSize(20)
     doc.text("Laporan Performa & Keuangan", 14, 22)
@@ -65,14 +69,17 @@ export async function exportEventsPDF(req, res) {
     const tableData = events.map(e => [
       e.name,
       new Date(e.event_date).toLocaleDateString('id-ID'),
+      e.start_time && e.end_time ? `${e.start_time} - ${e.end_time}` : '-',
       e.client_name,
       e.status.toUpperCase(),
+      e.allocation_notes || 'Stok Internal',
       `Rp ${Number(e.total_amount).toLocaleString('id-ID')}`
     ])
 
     autoTable(doc, {
       startY: 40,
-      head: [['Nama Event', 'Tanggal', 'Client', 'Status', 'Total']],
+      styles: { fontSize: 8 },
+      head: [['Nama Event', 'Tanggal', 'Jam', 'Client', 'Status', 'Solusi Alokasi', 'Total']],
       body: tableData,
     })
 

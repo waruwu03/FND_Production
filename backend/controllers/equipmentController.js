@@ -28,7 +28,7 @@ export async function fetchEquipment(req, res) {
 
       const [bookedRows] = await pool.query(
         `SELECT ee.equipment_id,
-                COALESCE(SUM(ee.quantity), 0) AS total_booked,
+                COALESCE(SUM(GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0)), 0) AS total_booked,
                 GROUP_CONCAT(DISTINCT e.name SEPARATOR ', ') AS event_names
          FROM event_equipment ee
          JOIN events e ON ee.event_id = e.id

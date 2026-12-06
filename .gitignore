@@ -39,3 +39,7 @@ Thumbs.db
 ~$*
 Laporan_Akhir_FND_Production_Mobile_Edisyah_Putra_Waruwu.pdf
 dokumen/laporan_utama/Laporan_Akhir_FND_Production_Mobile_Edisyah_Putra_Waruwu.pdf
+
+# Runtime query logs
+query_log.txt
+backend/query_log.txt
