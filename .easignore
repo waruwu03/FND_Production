@@ -1,0 +1,42 @@
+# Dependencies & VCS
+node_modules/
+**/node_modules/
+.git/
+.vscode/
+
+# Non-mobile workspace folders
+backend/
+database/
+dokumen/
+frontend/
+temp_det_tpl/
+uploads/
+
+# Expo / build / local env artifacts
+.expo/
+**/.expo/
+.next/
+dist/
+build/
+out/
+mobile/dist/
+mobile/web-build/
+mobile/android/
+mobile/ios/
+mobile/.env
+.env
+.env.local
+.env.*.local
+
+# Large documents, logs, and OS junk
+*.docx
+*.pptx
+*.pdf
+*.xlsx
+*.zip
+*.sqlite
+*.log
+query_log.txt
+.DS_Store
+Thumbs.db
+~$*
