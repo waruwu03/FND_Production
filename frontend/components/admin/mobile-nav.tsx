@@ -49,10 +49,10 @@ export function AdminMobileNav() {
         <img
           src="/logo.png"
           alt="FND Production"
-          className="h-8 w-8 rounded-full object-cover ring-1 ring-amber-400/30"
+          className="h-8 w-8 rounded-full object-cover ring-1 ring-[#D4A017]/50"
         />
         <span>
-          <span className="text-primary">F</span>ND
+          <span className="text-foreground">FND</span>
           <span className="ml-2 text-xs font-medium text-muted-foreground">PRODUCTION</span>
         </span>
       </Link>
@@ -69,7 +69,7 @@ export function AdminMobileNav() {
               <img
                 src="/logo.png"
                 alt="FND Production"
-                className="h-9 w-9 rounded-full object-cover ring-1 ring-amber-400/30"
+                className="h-9 w-9 rounded-full object-cover ring-1 ring-[#D4A017]/50"
               />
               <SheetTitle>FND Production</SheetTitle>
             </div>

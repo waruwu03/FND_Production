@@ -21,6 +21,10 @@ import {
   Lock,
   Unlock,
   Activity,
+  Ticket,
+  Navigation,
+  Clock,
+  Building2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -64,6 +68,19 @@ export default function AdminReportsPage() {
   const [simRunning, setSimRunning] = useState(false)
   const [simResult, setSimResult] = useState<any>(null)
 
+  // Simulator Decision Engine Spatio-Temporal (S8 Estafet & S9 Pinjam Vendor)
+  const [spatioConfig, setSpatioConfig] = useState({
+    equipmentId: "12",
+    eventDate: "2026-12-24",
+    startTime: "15:00",
+    endTime: "21:00",
+    location: "Balai Kartini Kuningan, Jakarta Selatan",
+    venueAreaM2: 250,
+    quantity: 4,
+  })
+  const [spatioRunning, setSpatioRunning] = useState(false)
+  const [spatioResult, setSpatioResult] = useState<any>(null)
+
   useEffect(() => {
     fetchReportData()
     fetchBookingLogs()
@@ -81,7 +98,12 @@ export default function AdminReportsPage() {
       if (eqRes.success && Array.isArray(eqRes.data)) {
         setEquipmentList(eqRes.data)
         if (eqRes.data.length > 0) {
+          const hazeItem = eqRes.data.find((item: any) =>
+            String(item.name || "").toLowerCase().includes("haze")
+          )
+          const spatioDefaultId = String((hazeItem || eqRes.data[0]).id)
           setSimConfig((prev) => ({ ...prev, equipmentId: String(eqRes.data[0].id) }))
+          setSpatioConfig((prev) => ({ ...prev, equipmentId: spatioDefaultId }))
         }
       }
 
@@ -203,6 +225,64 @@ export default function AdminReportsPage() {
     }
   }
 
+  async function runSpatioTemporalCheck(overrideConfig?: typeof spatioConfig) {
+    const cfg = overrideConfig || spatioConfig
+    setSpatioRunning(true)
+    const toastId = toast.loading("Mengevaluasi Haversine, Interval Scheduling & fallback vendor...")
+    try {
+      const res = await fetchAPI<any>("/events/analyze-allocation", {
+        method: "POST",
+        body: JSON.stringify({
+          eventDate: cfg.eventDate,
+          startTime: cfg.startTime,
+          endTime: cfg.endTime,
+          location: cfg.location,
+          venueAreaM2: Number(cfg.venueAreaM2) || 250,
+          equipment: [{ equipmentId: Number(cfg.equipmentId), quantity: Number(cfg.quantity) || 1 }],
+        }),
+      })
+      if (res.success) {
+        setSpatioResult(res.data)
+        toast.success("Evaluasi Spatio-Temporal selesai", { id: toastId })
+      } else {
+        toast.error(res.error || "Gagal mengevaluasi alokasi", { id: toastId })
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Gagal mengevaluasi alokasi", { id: toastId })
+    } finally {
+      setSpatioRunning(false)
+    }
+  }
+
+  function applySpatioPreset(preset: "S8" | "S9") {
+    const hazeItem = equipmentList.find((item: any) =>
+      String(item.name || "").toLowerCase().includes("haze")
+    )
+    const eqId = String((hazeItem || equipmentList[0])?.id || spatioConfig.equipmentId || "12")
+    const nextCfg =
+      preset === "S8"
+        ? {
+            equipmentId: eqId,
+            eventDate: "2026-12-24",
+            startTime: "15:00",
+            endTime: "21:00",
+            location: "Balai Kartini Kuningan, Jakarta Selatan",
+            venueAreaM2: 250,
+            quantity: 4,
+          }
+        : {
+            equipmentId: eqId,
+            eventDate: "2026-12-24",
+            startTime: "12:30",
+            endTime: "18:30",
+            location: "Summarecon Mall Bekasi, Bekasi",
+            venueAreaM2: 300,
+            quantity: 3,
+          }
+    setSpatioConfig(nextCfg)
+    runSpatioTemporalCheck(nextCfg)
+  }
+
   async function exportToPDF() {
     try {
       window.open("/api/proxy/reports/export/pdf", "_blank", "noopener,noreferrer")
@@ -241,10 +321,10 @@ export default function AdminReportsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-foreground">
-            Reports &amp; Evaluasi Pessimistic Locking
+            Reports &amp; Evaluasi Algoritma (Locking + Spatio-Temporal)
           </h1>
           <p className="text-muted-foreground">
-            Analisa performa operasional, keuangan, simulasi konkurensi, dan audit log transaksi (
+            Analisa performa operasional, uji S1–S9 (Pessimistic Locking, Haversine &amp; Sub-Rental), serta audit log transaksi (
             <code className="text-xs font-mono">booking_logs</code>)
           </p>
         </div>
@@ -268,8 +348,8 @@ export default function AdminReportsPage() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Calendar className="h-5 w-5 text-primary" />
+              <div className="h-10 w-10 rounded-lg bg-[#FEF8E7] flex items-center justify-center">
+                <Ticket className="h-5 w-5 text-[#C8962E]" />
               </div>
               <div>
                 <p className="text-sm text-muted-foreground">Total Event</p>
@@ -376,6 +456,180 @@ export default function AdminReportsPage() {
                   >
                     Lihat Detail →
                   </a>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      {/* Simulasi Decision Engine Spatio-Temporal (S8 Estafet & S9 Pinjam Vendor) */}
+      <Card className="border-[#D4A017]/30 shadow-sm">
+        <CardHeader className="bg-muted/30 border-b">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <div>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <Navigation className="h-5 w-5 text-[#C8962E]" />
+                Simulasi Uji Algoritma Spatio-Temporal &amp; Sub-Rental (S8 &amp; S9)
+              </CardTitle>
+              <p className="text-xs text-muted-foreground mt-1">
+                Uji langsung Formula Haversine (batas &le; 15 km), Interval Scheduling (waktu bongkar + kirim + pasang), dan fallback pinjam vendor tanpa mengotori database.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button type="button" size="sm" variant="outline" onClick={() => applySpatioPreset("S8")} disabled={spatioRunning}>
+                Preset S8: Estafet (&le; 15 km)
+              </Button>
+              <Button type="button" size="sm" variant="outline" onClick={() => applySpatioPreset("S9")} disabled={spatioRunning}>
+                Preset S9: Sub-Rental Vendor
+              </Button>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent className="pt-6 space-y-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 items-end">
+            <div className="space-y-1.5 min-w-0 sm:col-span-2 lg:col-span-3">
+              <Label className="text-xs">Peralatan Uji</Label>
+              <Select
+                value={spatioConfig.equipmentId}
+                onValueChange={(v) => setSpatioConfig({ ...spatioConfig, equipmentId: v })}
+              >
+                <SelectTrigger className="w-full min-w-0">
+                  <SelectValue placeholder="Pilih peralatan..." />
+                </SelectTrigger>
+                <SelectContent>
+                  {equipmentList.map((eq) => (
+                    <SelectItem key={String(eq.id)} value={String(eq.id)}>
+                      {eq.name} ({eq.total_stock} unit)
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1.5 min-w-0 lg:col-span-2">
+              <Label className="text-xs">Tanggal Target</Label>
+              <Input
+                type="date"
+                value={spatioConfig.eventDate}
+                onChange={(e) => setSpatioConfig({ ...spatioConfig, eventDate: e.target.value })}
+              />
+            </div>
+
+            <div className="space-y-1.5 min-w-0 lg:col-span-2">
+              <Label className="text-xs">Jam Mulai - Selesai</Label>
+              <div className="flex items-center gap-1">
+                <Input
+                  type="time"
+                  value={spatioConfig.startTime}
+                  onChange={(e) => setSpatioConfig({ ...spatioConfig, startTime: e.target.value })}
+                />
+                <Input
+                  type="time"
+                  value={spatioConfig.endTime}
+                  onChange={(e) => setSpatioConfig({ ...spatioConfig, endTime: e.target.value })}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5 min-w-0 lg:col-span-3">
+              <Label className="text-xs">Lokasi Venue Target</Label>
+              <Input
+                value={spatioConfig.location}
+                onChange={(e) => setSpatioConfig({ ...spatioConfig, location: e.target.value })}
+                placeholder="Mis. Kuningan / Bekasi Barat"
+              />
+            </div>
+
+            <div className="space-y-1.5 min-w-0 lg:col-span-1">
+              <Label className="text-xs">Luas (m2)</Label>
+              <Input
+                type="number"
+                min={50}
+                value={spatioConfig.venueAreaM2}
+                onChange={(e) => setSpatioConfig({ ...spatioConfig, venueAreaM2: Number(e.target.value || 250) })}
+              />
+            </div>
+
+            <div className="space-y-1.5 min-w-0 lg:col-span-1">
+              <Label className="text-xs">Qty</Label>
+              <Input
+                type="number"
+                min={1}
+                value={spatioConfig.quantity}
+                onChange={(e) => setSpatioConfig({ ...spatioConfig, quantity: Number(e.target.value || 1) })}
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t">
+            <p className="text-xs text-muted-foreground">
+              Memanggil <code className="font-mono">POST /api/events/analyze-allocation</code> (<code className="font-mono">smartAllocation.js</code>) secara read-only.
+            </p>
+            <Button onClick={() => runSpatioTemporalCheck()} disabled={spatioRunning}>
+              {spatioRunning ? (
+                <>
+                  <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+                  Menganalisis Rute &amp; Jeda...
+                </>
+              ) : (
+                <>
+                  <Play className="mr-2 h-4 w-4" />
+                  Uji Spatio-Temporal
+                </>
+              )}
+            </Button>
+          </div>
+
+          {spatioResult && (
+            <div className="space-y-3 pt-4 border-t">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                <span>
+                  Koordinat Venue:{" "}
+                  <strong>
+                    {spatioResult.coordinates
+                      ? `${spatioResult.coordinates.lat}, ${spatioResult.coordinates.lng} (${spatioResult.coordinates.matchedArea || spatioResult.coordinates.source})`
+                      : "Tidak terdeteksi"}
+                  </strong>
+                </span>
+                <Badge variant={spatioResult.hasAbnormalCondition ? "secondary" : "outline"}>
+                  {spatioResult.hasAbnormalCondition ? "Kondisi Abnormal Terdeteksi (Estafet / Vendor)" : "Stok Gudang Internal Cukup"}
+                </Badge>
+              </div>
+
+              {(spatioResult.plans || []).map((plan: any) => (
+                <div key={plan.equipmentId} className="rounded-lg border bg-card p-4 space-y-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-sm">{plan.equipmentName} (Diminta: {plan.requestedQty} unit)</span>
+                    <div className="flex items-center gap-1.5">
+                      {plan.sourceType === "internal" && (
+                        <Badge className="bg-emerald-600 text-white">Gudang Internal ({plan.internalQty})</Badge>
+                      )}
+                      {plan.sourceType === "relay" && (
+                        <Badge className="bg-blue-600 text-white">Estafet Event ({plan.relayQty})</Badge>
+                      )}
+                      {plan.sourceType === "vendor" && (
+                        <Badge className="bg-amber-600 text-white">Sub-Rental Vendor ({plan.vendorQty})</Badge>
+                      )}
+                    </div>
+                  </div>
+                  <p className="text-amber-950 font-medium">{plan.note}</p>
+                  {plan.relayDetails && (
+                    <div className="grid gap-2 sm:grid-cols-3 pt-2 border-t text-muted-foreground">
+                      <span className="flex items-center gap-1">
+                        <Navigation className="h-3.5 w-3.5 text-blue-600" />
+                        Jarak Haversine: <strong>{plan.relayDetails.distanceKm} km</strong>
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5 text-amber-600" />
+                        Jeda: <strong>{plan.relayDetails.availableGapMinutes} mnt</strong> (butuh {plan.relayDetails.requiredGapMinutes} mnt)
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Building2 className="h-3.5 w-3.5 text-slate-600" />
+                        Bongkar {plan.relayDetails.teardownMinutes}m + Kirim {plan.relayDetails.travelMinutes}m + Pasang {plan.relayDetails.setupMinutes}m
+                      </span>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>

@@ -12,7 +12,7 @@ import { CrewStatus } from "@/components/admin/crew-status"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { Calendar, DollarSign, Package, RefreshCw, Users } from "lucide-react"
+import { CalendarClock, DollarSign, Package, RefreshCw, Ticket, Users } from "lucide-react"
 import { EventStatus } from "@/lib/types"
 import { fetchAPI } from "@/lib/api"
 
@@ -204,11 +204,11 @@ export default function AdminDashboard() {
         ) : (
           <>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-              <StatsCard title="Total Event" value={data.stats.totalEvents} icon={Calendar} iconColor="text-primary" iconBgColor="bg-primary/10" />
-              <StatsCard title="Event Hari Ini" value={data.stats.eventsToday} icon={Calendar} iconColor="text-primary" iconBgColor="bg-primary/10" />
-              <StatsCard title="Total Revenue" value={revenueLabel} icon={DollarSign} iconColor="text-green-600" iconBgColor="bg-green-100" />
-              <StatsCard title="Alat Tersedia" value={data.stats.availableEquipment} subtitle={`dari total ${data.stats.totalEquipment} unit`} icon={Package} iconColor="text-blue-600" iconBgColor="bg-blue-100" />
-              <StatsCard title="Crew Tersedia" value={data.stats.availableCrew} subtitle={`dari total ${data.stats.totalCrew} crew`} icon={Users} iconColor="text-orange-600" iconBgColor="bg-orange-100" />
+              <StatsCard title="Total Event" value={data.stats.totalEvents} icon={Ticket} iconColor="text-[#C8962E]" iconBgColor="bg-[#FEF8E7]" />
+              <StatsCard title="Event Hari Ini" value={data.stats.eventsToday} icon={CalendarClock} iconColor="text-[#C8962E]" iconBgColor="bg-[#FEF8E7]" />
+              <StatsCard title="Total Revenue" value={revenueLabel} icon={DollarSign} iconColor="text-[#C8962E]" iconBgColor="bg-[#FEF8E7]" />
+              <StatsCard title="Alat Tersedia" value={data.stats.availableEquipment} subtitle={`dari total ${data.stats.totalEquipment} unit`} icon={Package} iconColor="text-[#2563EB]" iconBgColor="bg-[#EFF6FF]" />
+              <StatsCard title="Crew Tersedia" value={data.stats.availableCrew} subtitle={`dari total ${data.stats.totalCrew} crew`} icon={Users} iconColor="text-[#C8962E]" iconBgColor="bg-[#FEF8E7]" />
             </div>
 
             <div className="mt-6 grid gap-6 lg:grid-cols-3">

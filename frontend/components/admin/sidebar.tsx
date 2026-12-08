@@ -55,20 +55,20 @@ export function AdminSidebar({ user: initialUser }: SidebarProps) {
   }
 
   return (
-    <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col bg-slate-950 text-slate-300 font-sans border-r border-slate-800 lg:flex">
+    <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col bg-[#0F172A] text-slate-300 font-sans border-r border-slate-800/80 lg:flex">
       {/* Logo */}
       <div className="flex h-20 items-center px-6 border-b border-slate-800/60">
         <div className="flex items-center gap-3">
           <img
             src="/logo.png"
             alt="FND Production"
-            className="h-11 w-11 rounded-full object-cover ring-1 ring-amber-400/30 shadow-md shrink-0"
+            className="h-11 w-11 rounded-full object-cover ring-1 ring-[#D4A017]/50 shadow-md shrink-0"
           />
           <div className="flex flex-col">
             <span className="text-2xl font-black tracking-tight text-white">
-              <span className="text-orange-500">F</span>ND
+              FND
             </span>
-            <span className="text-[10px] tracking-[0.25em] text-slate-500 font-medium mt-0.5">PRODUCTION</span>
+            <span className="text-[10px] tracking-[0.26em] text-slate-400 font-medium mt-0.5">PRODUCTION</span>
           </div>
         </div>
       </div>
@@ -86,14 +86,14 @@ export function AdminSidebar({ user: initialUser }: SidebarProps) {
               className={cn(
                 "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-all duration-300 ease-out",
                 isActive
-                  ? "bg-orange-500/10 text-orange-500"
+                  ? "bg-[#D4A017]/15 text-[#E5B83B]"
                   : "text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
               )}
             >
               {isActive && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-orange-500" />
+                <div className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-1 rounded-r-full bg-[#E5B83B]" />
               )}
-              <item.icon className={cn("h-4 w-4 transition-colors", isActive ? "text-orange-500" : "text-slate-500 group-hover:text-slate-300")} />
+              <item.icon className={cn("h-4 w-4 transition-colors", isActive ? "text-[#E5B83B]" : "text-slate-500 group-hover:text-slate-300")} />
               <span className="tracking-wide">{item.label}</span>
             </Link>
           )
@@ -103,9 +103,9 @@ export function AdminSidebar({ user: initialUser }: SidebarProps) {
       {/* User Profile */}
       <div className="border-t border-slate-800/60 p-4 bg-slate-950/50">
         <div className="flex items-center gap-3 mb-4 px-2">
-          <Avatar className="h-9 w-9 border border-slate-800 ring-2 ring-transparent transition-all hover:ring-orange-500/30">
+          <Avatar className="h-9 w-9 border border-slate-800 ring-2 ring-transparent transition-all hover:ring-[#D4A017]/40">
             <AvatarImage src={getAssetUrl(user?.avatar_url)} />
-            <AvatarFallback className="bg-orange-500 text-white text-xs font-bold">
+            <AvatarFallback className="bg-[#D4A017] text-slate-950 text-xs font-bold">
               {user?.name?.charAt(0) || "A"}
             </AvatarFallback>
           </Avatar>
@@ -120,7 +120,7 @@ export function AdminSidebar({ user: initialUser }: SidebarProps) {
         </div>
         <button 
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-slate-900 border border-slate-800 px-3 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition-all"
+          className="flex w-full items-center justify-center gap-2 rounded-md border border-red-900/60 bg-red-950/30 px-3 py-2 text-xs font-medium text-red-400 hover:bg-red-950/60 hover:text-red-300 transition-all"
         >
           <LogOut className="h-3.5 w-3.5" />
           Sign Out

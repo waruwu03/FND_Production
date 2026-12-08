@@ -247,7 +247,20 @@ export default function EventsPage() {
                             )}
                           </div>
                           <div>
-                            <div className="font-medium">{event.name}</div>
+                            <div className="font-medium flex flex-wrap items-center gap-1.5">
+                              <span>{event.name}</span>
+                              {String((event as any).allocation_notes || "").toLowerCase().includes("estafet") && (
+                                <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 text-[10px] px-1.5 py-0">
+                                  Estafet
+                                </Badge>
+                              )}
+                              {(String((event as any).allocation_notes || "").toLowerCase().includes("vendor") ||
+                                String((event as any).allocation_notes || "").toLowerCase().includes("pinjam")) && (
+                                <Badge variant="outline" className="bg-amber-50 text-amber-800 border-amber-300 text-[10px] px-1.5 py-0">
+                                  Sub-Rental Vendor
+                                </Badge>
+                              )}
+                            </div>
                             <div className="text-sm text-muted-foreground">{event.event_type}</div>
                           </div>
                         </div>

@@ -9,12 +9,12 @@ interface StatusChartProps {
 }
 
 const STATUS_COLORS: Record<EventStatus, string> = {
-  pending: "#6B7280",
-  survey: "#F59E0B",
-  deal: "#3B82F6",
-  running: "#F97316",
-  selesai: "#22C55E",
-  cancel: "#EF4444",
+  pending: "#64748B",
+  survey: "#EAB308",
+  deal: "#2563EB",
+  running: "#B47B17",
+  selesai: "#94A3B8",
+  cancel: "#BE123C",
 }
 
 export function StatusChart({ data, total }: StatusChartProps) {
