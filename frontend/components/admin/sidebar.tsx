@@ -57,12 +57,19 @@ export function AdminSidebar({ user: initialUser }: SidebarProps) {
   return (
     <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 flex-col bg-slate-950 text-slate-300 font-sans border-r border-slate-800 lg:flex">
       {/* Logo */}
-      <div className="flex h-20 items-center px-8 border-b border-slate-800/60">
-        <div className="flex flex-col">
-          <span className="text-2xl font-black tracking-tight text-white">
-            <span className="text-orange-500">F</span>ND
-          </span>
-          <span className="text-[10px] tracking-[0.25em] text-slate-500 font-medium mt-0.5">PRODUCTION</span>
+      <div className="flex h-20 items-center px-6 border-b border-slate-800/60">
+        <div className="flex items-center gap-3">
+          <img
+            src="/logo.png"
+            alt="FND Production"
+            className="h-11 w-11 rounded-full object-cover ring-1 ring-amber-400/30 shadow-md shrink-0"
+          />
+          <div className="flex flex-col">
+            <span className="text-2xl font-black tracking-tight text-white">
+              <span className="text-orange-500">F</span>ND
+            </span>
+            <span className="text-[10px] tracking-[0.25em] text-slate-500 font-medium mt-0.5">PRODUCTION</span>
+          </div>
         </div>
       </div>
 

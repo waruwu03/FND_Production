@@ -76,9 +76,12 @@ export const CrewDrawerContent = (props: any) => {
         <View className="px-6 pb-6 pt-5">
           {/* Logo and Branding */}
           <View className="mb-7 flex-row items-center">
-            <View className="mr-3 h-10 w-10 items-center justify-center rounded-xl bg-crewAccent" style={{ shadowColor: '#F97316', shadowOpacity: 0.3, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 4 }}>
-              <Text className="text-sm font-black text-white">FND</Text>
-            </View>
+            <Image
+              source={require('../../assets/icon.png')}
+              className="mr-3 h-11 w-11 rounded-full"
+              style={{ borderWidth: 1, borderColor: 'rgba(251, 191, 36, 0.35)' }}
+              resizeMode="cover"
+            />
             <View>
               <Text className="text-sm font-black tracking-wider text-white">FND Production</Text>
               <Text className="text-[8px] font-semibold tracking-widest text-slate-400">EVENT SPECIALIST</Text>

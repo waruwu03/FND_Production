@@ -1,6 +1,6 @@
 import { PremiumAlert as Alert } from "../../components/PremiumAlert";
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity, Animated, StatusBar } from 'react-native';
+import { View, Text, Image, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity, Animated, StatusBar } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { useDispatch } from 'react-redux';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -98,11 +98,18 @@ export const LoginScreen = ({ navigation, route }: any) => {
 
             {/* Logo / Header */}
             <View style={{ alignItems: 'center', marginBottom: 40 }}>
-              <View style={{ flexDirection: 'row', alignItems: 'baseline', marginBottom: 8 }}>
-                <Text style={{ fontSize: 42, fontWeight: '900', color: '#3B82F6', letterSpacing: -1.5, textShadowColor: 'rgba(59, 130, 246, 0.4)', textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 12 }}>F</Text>
-                <Text style={{ fontSize: 42, fontWeight: '900', color: '#FFFFFF', letterSpacing: -1.5, textShadowColor: 'rgba(255, 255, 255, 0.2)', textShadowOffset: { width: 0, height: 4 }, textShadowRadius: 12 }}>ND</Text>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: '#94A3B8', marginLeft: 8, letterSpacing: 2.5 }}>PRODUCTION</Text>
-              </View>
+              <Image
+                source={require('../../../assets/icon.png')}
+                style={{
+                  width: 96,
+                  height: 96,
+                  borderRadius: 48,
+                  marginBottom: 14,
+                  borderWidth: 1.5,
+                  borderColor: 'rgba(251, 191, 36, 0.35)',
+                }}
+                resizeMode="cover"
+              />
               <Text style={{ color: '#FFFFFF', fontSize: 26, fontWeight: '800', letterSpacing: -0.5, marginBottom: 8 }}>
                 Selamat Datang!
               </Text>

@@ -251,9 +251,11 @@ export const ClientDashboardScreen = ({ navigation }: any) => {
       <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
         <View style={styles.headerTopRow}>
           <View style={styles.brandRow}>
-            <View style={styles.brandLogoBadge}>
-              <Text style={styles.brandLogoText}>FND</Text>
-            </View>
+            <Image
+              source={require('../../../assets/icon.png')}
+              style={styles.brandLogoImage}
+              resizeMode="cover"
+            />
             <View>
               <Text style={styles.brandTitle}>FND PRODUCTION</Text>
               <Text style={styles.brandSubtitle}>EVENT & EQUIPMENT RENTAL</Text>
@@ -674,6 +676,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+  },
+  brandLogoImage: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(251, 191, 36, 0.35)',
   },
   brandLogoBadge: {
     width: 36,

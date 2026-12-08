@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, Animated, Easing, Dimensions } from 'react-native';
+import { View, Text, Image, Animated, Easing, Dimensions } from 'react-native';
 
 const { width } = Dimensions.get('window');
 
@@ -149,24 +149,27 @@ export const SplashScreen = ({ navigation }: any) => {
         >
           <View
             style={{
-              width: 100,
-              height: 100,
-              borderRadius: 28,
-              backgroundColor: '#1D4ED8',
+              width: 124,
+              height: 124,
+              borderRadius: 62,
+              backgroundColor: '#09090B',
               alignItems: 'center',
               justifyContent: 'center',
-              shadowColor: '#2563EB',
-              shadowOffset: { width: 0, height: 12 },
-              shadowOpacity: 0.6,
+              shadowColor: '#FBBF24',
+              shadowOffset: { width: 0, height: 10 },
+              shadowOpacity: 0.45,
               shadowRadius: 24,
               elevation: 20,
-              borderWidth: 1,
-              borderColor: 'rgba(99,179,237,0.3)',
+              borderWidth: 1.5,
+              borderColor: 'rgba(251, 191, 36, 0.35)',
+              overflow: 'hidden',
             }}
           >
-            <Text style={{ color: '#FFFFFF', fontSize: 36, fontWeight: '900', letterSpacing: -1 }}>
-              FND
-            </Text>
+            <Image
+              source={require('../../../assets/icon.png')}
+              style={{ width: 124, height: 124 }}
+              resizeMode="cover"
+            />
           </View>
         </Animated.View>
 

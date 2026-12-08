@@ -45,9 +45,16 @@ export function AdminMobileNav() {
 
   return (
     <div className="sticky top-0 z-50 flex h-14 items-center justify-between border-b bg-background px-4 lg:hidden">
-      <Link href="/admin" className="font-bold tracking-tight">
-        <span className="text-primary">F</span>ND
-        <span className="ml-2 text-xs font-medium text-muted-foreground">PRODUCTION</span>
+      <Link href="/admin" className="flex items-center gap-2.5 font-bold tracking-tight">
+        <img
+          src="/logo.png"
+          alt="FND Production"
+          className="h-8 w-8 rounded-full object-cover ring-1 ring-amber-400/30"
+        />
+        <span>
+          <span className="text-primary">F</span>ND
+          <span className="ml-2 text-xs font-medium text-muted-foreground">PRODUCTION</span>
+        </span>
       </Link>
 
       <Sheet>
@@ -58,7 +65,14 @@ export function AdminMobileNav() {
         </SheetTrigger>
         <SheetContent side="left" className="w-80 p-0">
           <SheetHeader className="border-b px-5 py-4 text-left">
-            <SheetTitle>FND Production</SheetTitle>
+            <div className="flex items-center gap-3">
+              <img
+                src="/logo.png"
+                alt="FND Production"
+                className="h-9 w-9 rounded-full object-cover ring-1 ring-amber-400/30"
+              />
+              <SheetTitle>FND Production</SheetTitle>
+            </div>
           </SheetHeader>
           <nav className="space-y-1 p-3">
             {menuItems.map((item) => {

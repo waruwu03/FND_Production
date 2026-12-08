@@ -225,9 +225,16 @@ export const CrewDashboardScreen = () => {
           <TouchableOpacity onPress={openDrawer} style={styles.iconBtn}>
             <Ionicons name="menu-outline" size={22} color="#FFFFFF" />
           </TouchableOpacity>
-          <View style={{ alignItems: 'center' }}>
-            <Text style={styles.brandTitle}>FND PRODUCTION</Text>
-            <Text style={styles.brandSubtitle}>CREW OPERATIONS</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Image
+              source={require('../../../assets/icon.png')}
+              style={{ width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(251, 191, 36, 0.35)' }}
+              resizeMode="cover"
+            />
+            <View>
+              <Text style={styles.brandTitle}>FND PRODUCTION</Text>
+              <Text style={styles.brandSubtitle}>CREW OPERATIONS</Text>
+            </View>
           </View>
           <TouchableOpacity onPress={openNotifications} style={styles.iconBtn}>
             <Ionicons name="notifications-outline" size={20} color="#FFFFFF" />

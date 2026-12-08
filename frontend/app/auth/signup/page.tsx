@@ -93,10 +93,11 @@ export default function SignupPage() {
       {/* Main Container */}
       <div className="relative z-10 w-full max-w-xl">
         <div className="mb-8 text-center">
-          <div className="inline-flex items-center justify-center p-3 mb-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl">
-            <span className="text-4xl font-black tracking-tighter text-primary">F</span>
-            <span className="text-4xl font-black tracking-tighter text-white">ND</span>
-          </div>
+          <img
+            src="/logo.png"
+            alt="FND Production"
+            className="h-20 w-20 mx-auto mb-5 rounded-full object-cover ring-2 ring-amber-400/30 shadow-2xl"
+          />
           <h1 className="text-3xl font-bold text-white tracking-tight">Daftar Akun Admin</h1>
           <p className="mt-2 text-slate-400">Buat akun administrator untuk mengelola sistem FND Production</p>
         </div>

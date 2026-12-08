@@ -20,9 +20,16 @@ export default function HomePage() {
 
         {/* Navbar */}
         <nav className="relative z-10 flex items-center justify-between px-6 py-8 sm:px-12">
-          <div className="flex items-center">
-            <span className="text-2xl font-black tracking-tighter text-primary">F</span>
-            <span className="text-2xl font-black tracking-tighter text-white">ND</span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo.png"
+              alt="FND Production"
+              className="h-10 w-10 rounded-full object-cover ring-1 ring-amber-400/30 shadow-md"
+            />
+            <div className="flex items-center">
+              <span className="text-2xl font-black tracking-tighter text-primary">F</span>
+              <span className="text-2xl font-black tracking-tighter text-white">ND</span>
+            </div>
           </div>
           <div className="hidden sm:flex items-center gap-8">
             <a href="#features" className="text-sm font-medium text-slate-400 hover:text-white transition-colors scroll-smooth">Fitur</a>

@@ -72,10 +72,11 @@ export default function LoginPage() {
       {/* Main Container */}
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-8 text-center sm:mb-12">
-          <div className="inline-flex items-center justify-center p-3 mb-6 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl">
-            <span className="text-4xl font-black tracking-tighter text-primary">F</span>
-            <span className="text-4xl font-black tracking-tighter text-white">ND</span>
-          </div>
+          <img
+            src="/logo.png"
+            alt="FND Production"
+            className="h-24 w-24 mx-auto mb-5 rounded-full object-cover ring-2 ring-amber-400/30 shadow-2xl"
+          />
           <h1 className="text-4xl font-bold text-white tracking-tight">Selamat Datang</h1>
           <p className="mt-2 text-slate-400">Masuk untuk akses sistem FND Production</p>
         </div>
