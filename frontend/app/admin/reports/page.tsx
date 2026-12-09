@@ -60,7 +60,7 @@ export default function AdminReportsPage() {
   // Simulator Konkurensi Pessimistic Locking
   const [simConfig, setSimConfig] = useState({
     equipmentId: "1",
-    eventDate: "2026-08-17",
+    eventDate: "2026-12-22",
     concurrentRequests: 5,
     quantityPerRequest: 3,
     mode: "pessimistic" as "pessimistic" | "nolock",
@@ -71,7 +71,7 @@ export default function AdminReportsPage() {
   // Simulator Decision Engine Spatio-Temporal (S8 Estafet & S9 Pinjam Vendor)
   const [spatioConfig, setSpatioConfig] = useState({
     equipmentId: "12",
-    eventDate: "2026-12-24",
+    eventDate: "2026-12-20",
     startTime: "15:00",
     endTime: "21:00",
     location: "Balai Kartini Kuningan, Jakarta Selatan",
@@ -263,7 +263,7 @@ export default function AdminReportsPage() {
       preset === "S8"
         ? {
             equipmentId: eqId,
-            eventDate: "2026-12-24",
+            eventDate: "2026-12-20",
             startTime: "15:00",
             endTime: "21:00",
             location: "Balai Kartini Kuningan, Jakarta Selatan",
@@ -272,7 +272,7 @@ export default function AdminReportsPage() {
           }
         : {
             equipmentId: eqId,
-            eventDate: "2026-12-24",
+            eventDate: "2026-12-20",
             startTime: "12:30",
             endTime: "18:30",
             location: "Summarecon Mall Bekasi, Bekasi",
