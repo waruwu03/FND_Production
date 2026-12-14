@@ -8,9 +8,8 @@
  *   - T4 (S7)   : Isolasi berbasis tanggal berbeda -> 2×201
  *   - T5 (S5)   : Konflik jadwal kru (berurutan & bersamaan) -> 1×201, 1×409 CREW_SCHEDULE_CONFLICT
  *   - T6 (Life) : Siklus Reschedule (PUT /api/events/:id) & Cancel (PUT /api/events/:id/status)
- *   - T7 (S8)   : Decision Engine Estafet (Haversine <= 15 km + Interval Scheduling) + GET detail
- *   - T8 (S9)   : Decision Engine Sub-Rental Vendor Fallback + GET detail
- *   - T9 (Sim)  : Endpoint simulator dashboard (POST /api/events/simulate-concurrency)
+ *   - T7 (S8)   : Pencatatan Sewa Vendor (vendor_qty) saat stok gudang kurang + GET detail
+ *   - T8 (Sim)  : Endpoint simulator dashboard (POST /api/events/simulate-concurrency)
  *
  * Cara menjalankan:
  *   BASE_URL=http://localhost:4000 node backend/test-concurrency.js
@@ -76,7 +75,7 @@ async function setupFixtures() {
     category: 'Lighting',
     totalStock: 5,
     availableStock: 5,
-    description: 'Fixture sementara pengujian E2E S1-S9',
+    description: 'Fixture sementara pengujian E2E S1-S8',
   })
   const eqId = eqRes.body?.data?.equipmentId || eqRes.body?.data?.id
   if (eqRes.status !== 201 || !eqId) {
@@ -268,85 +267,48 @@ async function testT6_LifecycleRescheduleAndCancel() {
   )
 }
 
-async function testT7_And_T8_SpatioTemporalRelayAndVendor() {
-  console.log('\n── T7 (S8) & T8 (S9): Decision Engine Estafet Haversine & Sub-Rental Vendor ──')
+async function testT7_VendorFallbackScenario() {
+  console.log('\n── T7 (S8): Pencatatan Sewa Vendor (vendor_qty) Saat Stok Gudang Kurang ──')
   const testDate = '2027-07-20'
 
-  const morning = trackCreated(
-    await apiRequest('POST', '/api/events', basePayload('T7-MORNING', {
+  const seed = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T7-SEED', {
       eventDate: testDate,
-      startTime: '08:00',
-      endTime: '12:00',
-      location: 'Hotel Mulia Senayan, Jakarta Pusat',
-      venueAreaM2: 350,
+      location: 'Jakarta',
       allowSmartFallback: false,
       equipment: [{ equipmentId: tempEquipmentId, quantity: 5 }],
     }))
   )
-  const morningId = morning.body?.data?.eventId
-  log('T7-Seed', morning.status === 201, `Morning event 5/5 unit (Senayan 08:00-12:00) -> Status ${morning.status}`)
+  log('T7-Seed', seed.status === 201, `Seed event 5/5 unit (stok gudang habis) -> Status ${seed.status}`)
 
-  // S8 Analyze + Create Estafet (Kuningan 15:00-21:00)
-  const analyzeRelay = await apiRequest('POST', '/api/events/analyze-allocation', {
-    eventDate: testDate,
-    startTime: '15:00',
-    endTime: '21:00',
-    location: 'Ballroom Kuningan, Jakarta Selatan',
-    venueAreaM2: 250,
-    equipment: [{ equipmentId: tempEquipmentId, quantity: 4 }],
-  })
-  const relayPlanPred = analyzeRelay.body?.data?.plans?.[0]
-  log(
-    'T7-Analyze',
-    analyzeRelay.status === 200 && relayPlanPred?.sourceType === 'relay' && relayPlanPred?.relayDetails?.distanceKm <= 15,
-    `Prediksi: source=${relayPlanPred?.sourceType}, jarak=${relayPlanPred?.relayDetails?.distanceKm} km`
-  )
-
-  const relayCreate = trackCreated(
-    await apiRequest('POST', '/api/events', basePayload('T7-RELAY', {
-      type: 'Wedding',
+  // Pastikan mode ketat menolak saat stok kurang
+  const strictReject = trackCreated(
+    await apiRequest('POST', '/api/events', basePayload('T7-STRICT-REJECT', {
       eventDate: testDate,
-      startTime: '15:00',
-      endTime: '21:00',
-      location: 'Ballroom Kuningan, Jakarta Selatan',
-      venueAreaM2: 250,
-      allowSmartFallback: true,
-      equipment: [{ equipmentId: tempEquipmentId, quantity: 4 }],
+      location: 'Jakarta',
+      allowSmartFallback: false,
+      equipment: [{ equipmentId: tempEquipmentId, quantity: 3 }],
     }))
   )
-  const relayId = relayCreate.body?.data?.eventId
-  const relayDetail = relayId ? await apiRequest('GET', `/api/events/${relayId}`) : { status: 0 }
-  const relayEq = relayDetail.body?.data?.equipment?.[0]
-  log(
-    'T7-Estafet',
-    relayCreate.status === 201 && relayEq?.source_type === 'relay' && Number(relayEq?.relay_from_event_id) === Number(morningId) && Number(relayEq?.vendor_qty) === 0,
-    `Status=${relayCreate.status}, source_type=${relayEq?.source_type}, from_event=${relayEq?.relay_from_event_id}, vendor_qty=${relayEq?.vendor_qty}`
-  )
+  log('T7-Strict', strictReject.status === 409, `Mode ketat saat stok 0 -> Status ${strictReject.status}`)
 
-  // S9 Analyze + Create Sub-Rental Vendor (Bekasi 12:30-18:30, jauh & jeda tidak cukup)
+  // Analisis alokasi sewa vendor (S8)
   const analyzeVendor = await apiRequest('POST', '/api/events/analyze-allocation', {
     eventDate: testDate,
-    startTime: '12:30',
-    endTime: '18:30',
-    location: 'Summarecon Mall Bekasi, Bekasi',
-    venueAreaM2: 650,
     equipment: [{ equipmentId: tempEquipmentId, quantity: 3 }],
   })
   const vendorPlanPred = analyzeVendor.body?.data?.plans?.[0]
   log(
-    'T8-Analyze',
+    'T7-Analyze',
     analyzeVendor.status === 200 && vendorPlanPred?.sourceType === 'vendor' && Number(vendorPlanPred?.vendorQty) === 3,
     `Prediksi: source=${vendorPlanPred?.sourceType}, vendorQty=${vendorPlanPred?.vendorQty}`
   )
 
   const vendorCreate = trackCreated(
-    await apiRequest('POST', '/api/events', basePayload('T8-VENDOR', {
+    await apiRequest('POST', '/api/events', basePayload('T7-VENDOR', {
       type: 'Festival Musik',
       eventDate: testDate,
-      startTime: '12:30',
-      endTime: '18:30',
-      location: 'Summarecon Mall Bekasi, Bekasi',
-      venueAreaM2: 650,
+      location: 'Bekasi',
       allowSmartFallback: true,
       equipment: [{ equipmentId: tempEquipmentId, quantity: 3 }],
     }))
@@ -355,14 +317,14 @@ async function testT7_And_T8_SpatioTemporalRelayAndVendor() {
   const vendorDetail = vendorId ? await apiRequest('GET', `/api/events/${vendorId}`) : { status: 0 }
   const vendorEq = vendorDetail.body?.data?.equipment?.[0]
   log(
-    'T8-Vendor',
+    'T7-Vendor',
     vendorCreate.status === 201 && vendorEq?.source_type === 'vendor' && Number(vendorEq?.vendor_qty) === 3 && Boolean(vendorDetail.body?.data?.allocation_notes),
     `Status=${vendorCreate.status}, source_type=${vendorEq?.source_type}, vendor_qty=${vendorEq?.vendor_qty}`
   )
 }
 
-async function testT9_SimulateConcurrencyEndpoint() {
-  console.log('\n── T9 (Simulator): Endpoint /api/events/simulate-concurrency (Mode Pessimistic) ──')
+async function testT8_SimulateConcurrencyEndpoint() {
+  console.log('\n── T8 (Simulator): Endpoint /api/events/simulate-concurrency (Mode Pessimistic) ──')
   const simRes = await apiRequest('POST', '/api/events/simulate-concurrency', {
     equipmentId: tempEquipmentId,
     eventDate: '2027-07-25',
@@ -373,7 +335,7 @@ async function testT9_SimulateConcurrencyEndpoint() {
   })
   const d = simRes.body?.data
   log(
-    'T9',
+    'T8',
     simRes.status === 200 && d?.acceptedCount === 1 && d?.rejectedCount === 4 && d?.overbookingOccurred === false,
     `accepted=${d?.acceptedCount}, rejected=${d?.rejectedCount}, overbookingOccurred=${d?.overbookingOccurred}, elapsedMs=${d?.elapsedMs}`
   )
@@ -381,7 +343,7 @@ async function testT9_SimulateConcurrencyEndpoint() {
 
 async function runAll() {
   console.log('══════════════════════════════════════════════════════════════════════')
-  console.log(' Pengujian E2E Konkurensi, Spatio-Temporal & Sub-Rental (S1–S9)')
+  console.log(' Pengujian E2E Pessimistic Locking & Pencatatan Sewa Vendor (S1–S8)')
   console.log(` Target API: ${BASE_URL}`)
   console.log('══════════════════════════════════════════════════════════════════════')
 
@@ -395,8 +357,8 @@ async function runAll() {
     await testT4_DistinctDateIsolation()
     await testT5_CrewConflict()
     await testT6_LifecycleRescheduleAndCancel()
-    await testT7_And_T8_SpatioTemporalRelayAndVendor()
-    await testT9_SimulateConcurrencyEndpoint()
+    await testT7_VendorFallbackScenario()
+    await testT8_SimulateConcurrencyEndpoint()
   } catch (err) {
     console.error('❌ Fatal error saat menjalankan pengujian:', err)
     failed++

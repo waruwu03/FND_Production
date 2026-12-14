@@ -16,7 +16,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { evaluateItemAllocation, resolveCoordinates } from './smartAllocation.js'
+import { evaluateItemAllocation } from './smartAllocation.js'
 
 /**
  * Jalankan booking event dalam satu transaksi dengan pessimistic locking.
@@ -108,7 +108,7 @@ export async function createEventWithLocking(pool, params) {
     }
 
     // ── 4. Validasi kapasitas fisik & ketersediaan berbasis tanggal (Persamaan 2.1)
-    //       + Decision Engine (Estafet Jarak/Waktu & Catatan Pinjam Vendor)
+    //       + Pencatatan kebutuhan sewa vendor (vendor_qty) bila stok internal kurang
     const allocationPlans = []
 
     for (const item of equipment) {
@@ -165,27 +165,10 @@ export async function createEventWithLocking(pool, params) {
           }
         }
 
-        // Ambil kandidat event pada tanggal sama untuk cek peluang Estafet Antar-Event (hanya unit internal, bukan vendor)
-        const [sameDateRows] = await connection.query(
-          `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
-                  e.latitude, e.longitude, e.venue_area_m2,
-                  GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) AS quantity
-           FROM event_equipment ee
-           JOIN events e ON ee.event_id = e.id
-           WHERE ee.equipment_id = ?
-             AND e.event_date = ?
-             AND e.status NOT IN ('cancel', 'selesai')
-             AND GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) > 0
-           ORDER BY e.end_time ASC`,
-          [item.equipmentId, eventDate]
-        )
-
         const plan = evaluateItemAllocation({
           equipment: eq,
           requestedQty: Number(item.quantity),
           remainingInternal: remainingOnDate,
-          sameDateAllocations: sameDateRows,
-          targetEvent: { location, latitude, longitude, startTime, endTime, venueAreaM2 },
         })
         allocationPlans.push(plan)
       } else {
@@ -194,11 +177,8 @@ export async function createEventWithLocking(pool, params) {
           equipmentName: eq.name,
           requestedQty: Number(item.quantity),
           internalQty: Number(item.quantity),
-          relayQty: 0,
           vendorQty: 0,
           sourceType: 'internal',
-          relayFromEventId: null,
-          relayDetails: null,
           note: `Stok internal mencukupi (${item.quantity} unit dari gudang).`,
         })
       }
@@ -232,7 +212,6 @@ export async function createEventWithLocking(pool, params) {
     }
 
     // ── 6. Simpan event induk ───────────────────────────────────────────────
-    const resolvedCoords = resolveCoordinates(location, latitude, longitude)
     const fallbackNotes = allocationPlans
       .filter((p) => p.sourceType !== 'internal')
       .map((p) => `${p.equipmentName}: ${p.note}`)
@@ -251,8 +230,8 @@ export async function createEventWithLocking(pool, params) {
         startTime || null,
         endTime || null,
         location,
-        resolvedCoords?.lat ?? null,
-        resolvedCoords?.lng ?? null,
+        latitude ?? null,
+        longitude ?? null,
         venueAreaM2 ? Number(venueAreaM2) : null,
         fallbackNotes || null,
         notes,
@@ -283,7 +262,7 @@ export async function createEventWithLocking(pool, params) {
           plan.equipmentId,
           plan.requestedQty,
           plan.sourceType,
-          plan.relayFromEventId || null,
+          null,
           plan.vendorQty || 0,
           plan.note || null,
         ]
@@ -360,12 +339,6 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
     const effectiveStartTime = updates.startTime !== undefined ? updates.startTime : existing.start_time
     const effectiveEndTime = updates.endTime !== undefined ? updates.endTime : existing.end_time
     const effectiveLocation = updates.location ?? existing.location
-    const effectiveArea = updates.venueAreaM2 !== undefined ? updates.venueAreaM2 : existing.venue_area_m2
-    const effectiveCoords = resolveCoordinates(
-      effectiveLocation,
-      updates.latitude !== undefined ? updates.latitude : existing.latitude,
-      updates.longitude !== undefined ? updates.longitude : existing.longitude
-    )
     const allowSmartFallback = Boolean(updates.allowSmartFallback)
     let updatedAllocationNotes = existing.allocation_notes ?? null
     const allocationPlans = []
@@ -406,7 +379,7 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
       await connection.query('DELETE FROM event_equipment WHERE event_id = ?', [eventId])
 
       // Validasi kapasitas fisik & ketersediaan berbasis tanggal (Persamaan 2.1)
-      // + Decision Engine (Estafet Jarak/Waktu & Catatan Pinjam Vendor)
+      // + Pencatatan kebutuhan sewa vendor (vendor_qty) bila stok internal kurang
       for (const item of newEquipment) {
         if (!item.equipmentId || !item.quantity) continue
 
@@ -453,34 +426,10 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
             }
           }
 
-          const [sameDateRows] = await connection.query(
-            `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
-                    e.latitude, e.longitude, e.venue_area_m2,
-                    GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) AS quantity
-             FROM event_equipment ee
-             JOIN events e ON ee.event_id = e.id
-             WHERE ee.equipment_id = ?
-               AND e.event_date = ?
-               AND e.id != ?
-               AND e.status NOT IN ('cancel', 'selesai')
-               AND GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) > 0
-             ORDER BY e.end_time ASC`,
-            [item.equipmentId, effectiveDate, eventId]
-          )
-
           const plan = evaluateItemAllocation({
             equipment: eq,
             requestedQty: Number(item.quantity),
             remainingInternal: remainingOnDate,
-            sameDateAllocations: sameDateRows,
-            targetEvent: {
-              location: effectiveLocation,
-              latitude: effectiveCoords?.lat ?? null,
-              longitude: effectiveCoords?.lng ?? null,
-              startTime: effectiveStartTime,
-              endTime: effectiveEndTime,
-              venueAreaM2: effectiveArea,
-            },
           })
           allocationPlans.push(plan)
         } else {
@@ -489,11 +438,8 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
             equipmentName: eq.name,
             requestedQty: Number(item.quantity),
             internalQty: Number(item.quantity),
-            relayQty: 0,
             vendorQty: 0,
             sourceType: 'internal',
-            relayFromEventId: null,
-            relayDetails: null,
             note: `Stok internal mencukupi (${item.quantity} unit dari gudang).`,
           })
         }
@@ -618,9 +564,9 @@ export async function updateEventWithLocking(pool, eventId, updates, newEquipmen
         effectiveStartTime || null,
         effectiveEndTime || null,
         effectiveLocation,
-        effectiveCoords?.lat ?? null,
-        effectiveCoords?.lng ?? null,
-        effectiveArea ? Number(effectiveArea) : null,
+        existing.latitude ?? null,
+        existing.longitude ?? null,
+        existing.venue_area_m2 ?? null,
         updatedAllocationNotes,
         notes          ?? existing.notes,
         updatedStatus,

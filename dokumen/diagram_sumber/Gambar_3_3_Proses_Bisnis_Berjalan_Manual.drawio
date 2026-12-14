@@ -19,7 +19,7 @@
         <mxCell id="lane2" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);fontStyle=1;fontSize=13;startSize=38;fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);strokeWidth=2;" value="ADMIN OPERASIONAL" vertex="1">
           <mxGeometry height="310" width="1490" x="30" y="250" as="geometry" />
         </mxCell>
-        <mxCell id="a1" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontColor=light-dark(#000000,#000000);fontSize=13;" value="&lt;span&gt;Cek Kalender &amp;amp; Catatan&lt;br&gt;Excel Secara Manual&lt;/span&gt;&lt;br&gt;&lt;i&gt;(Rata-rata 15–30 mnt s.d. 1 jam)&lt;/i&gt;" vertex="1">
+        <mxCell id="a1" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontColor=light-dark(#000000,#000000);fontSize=13;" value="&lt;span&gt;Cek Kalender &amp;amp; Chat&lt;br&gt;WhatsApp Secara Manual&lt;/span&gt;&lt;br&gt;&lt;i&gt;(Rata-rata 15–30 mnt s.d. 1 jam)&lt;/i&gt;" vertex="1">
           <mxGeometry height="85" width="220" x="170" y="45" as="geometry" />
         </mxCell>
         <mxCell id="a2" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontColor=light-dark(#000000,#000000);fontSize=13;" value="&lt;span&gt;Hitung Manual Sisa Alat&lt;/span&gt;&lt;br&gt;Tanpa Penguncian / Sinkronisasi&lt;br&gt;&lt;span&gt;[Risiko Race / Salah Hitung]&lt;/span&gt;" vertex="1">
@@ -37,7 +37,7 @@
         <mxCell id="a_rej" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontColor=light-dark(#000000,#000000);fontSize=13;" value="&lt;span&gt;Tolak / Cari Vendor Luar&lt;/span&gt;&lt;br&gt;(Sub-rental Darurat / Penawaran Ulang)" vertex="1">
           <mxGeometry height="80" width="220" x="880" y="180" as="geometry" />
         </mxCell>
-        <mxCell id="a4" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontColor=light-dark(#000000,#000000);fontSize=13;" value="&lt;span&gt;Catat Status &quot;Deal&quot; ke&lt;br&gt;Buku &amp;amp; Spreadsheet&lt;/span&gt;" vertex="1">
+        <mxCell id="a4" parent="lane2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);strokeWidth=2;fontFamily=Times New Roman;fontStyle=1;fontColor=light-dark(#000000,#000000);fontSize=13;" value="&lt;span&gt;Catat Status &quot;Deal&quot; ke&lt;br&gt;Kalender &amp;amp; Catatan Manual&lt;/span&gt;" vertex="1">
           <mxGeometry height="80" width="215" x="1175" y="47" as="geometry" />
         </mxCell>
         <mxCell id="a_end" parent="lane2" style="ellipse;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FBFBFB);strokeColor=light-dark(#334155,#000000);strokeWidth=2;fontStyle=1;fontFamily=Times New Roman;fontColor=light-dark(#000000,#000000);fontSize=13;" value="Selesai" vertex="1">

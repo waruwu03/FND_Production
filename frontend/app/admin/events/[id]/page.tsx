@@ -549,7 +549,7 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
             <CardContent>
               {(event as any)?.allocation_notes && (
                 <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
-                  <p className="font-semibold mb-1">Catatan Solusi Alokasi (Estafet / Pinjam Vendor):</p>
+                  <p className="font-semibold mb-1">Catatan Kebutuhan Sewa Vendor (vendor_qty):</p>
                   <p className="whitespace-pre-line">{(event as any).allocation_notes}</p>
                 </div>
               )}
@@ -565,14 +565,9 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="font-medium">{item.equipment.name}</p>
-                          {item.source_type === "relay" && (
-                            <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200 text-[10px]">
-                              Estafet Event
-                            </Badge>
-                          )}
                           {item.source_type === "vendor" && (
                             <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200 text-[10px]">
-                              Pinjam Vendor ({item.vendor_qty} unit)
+                              Sewa Vendor ({item.vendor_qty} unit)
                             </Badge>
                           )}
                         </div>

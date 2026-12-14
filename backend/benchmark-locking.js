@@ -1,10 +1,10 @@
 /**
- * Automated Concurrency, Pessimistic Locking & Spatio-Temporal Benchmark Runner (Skenario S1 - S9)
+ * Automated Concurrency, Pessimistic Locking & Vendor Shortfall Benchmark Runner (Skenario S1 - S8)
  * PT Fortuna Nusa Dream — Sistem Manajemen Produksi Event FND Production
  *
  * Skrip ini mengeksekusi pengujian empiris terotomasi untuk membandingkan:
  *   - Varian A (Tanpa Pessimistic Locking / Baseline: createEventWithoutLocking)
- *   - Varian B (Pessimistic Locking READ COMMITTED + SELECT ... FOR UPDATE + Decision Engine Spatio-Temporal & Sub-Rental)
+ *   - Varian B (Pessimistic Locking READ COMMITTED + SELECT ... FOR UPDATE + Pencatatan Sewa Vendor vendor_qty)
  *
  * Skenario yang diuji (selaras dengan Tabel 3.7 & Tabel 3.8 Proposal TA):
  *   - S1         : N = 2 request paralel, stok = 5 unit, q = 1 (beban rendah di bawah kapasitas)
@@ -15,8 +15,7 @@
  *   - S5_Crew    : N = 2 request paralel memperebutkan 1 kru pada tanggal sama
  *   - S6_Fault   : Injeksi kegagalan di tengah transaksi (verifikasi atomisitas ROLLBACK & 0 orphan row)
  *   - S7_Dates   : N = 2 request pada tanggal berbeda (2027-01-10 & 2027-01-11), masing-masing 5/5 unit
- *   - S8_Relay   : Kondisi abnormal stok gudang 0 -> Estafet Antar-Event (Haversine <= 15 km & jeda waktu cukup)
- *   - S9_Vendor  : Kondisi abnormal stok gudang 0 & jarak jauh / jeda tidak cukup -> Sub-Rental Vendor
+ *   - S8_Vendor  : Kondisi stok gudang 0 & allowSmartFallback = true -> Pencatatan Sewa Vendor (vendor_qty = 3)
  *
  * Cara menjalankan:
  *   node backend/benchmark-locking.js
@@ -67,7 +66,7 @@ async function setupBenchmarkFixture(totalStock) {
   } else {
     const [ins] = await pool.query(
       'INSERT INTO equipment (name, category, total_stock, available_stock, description) VALUES (?, ?, ?, ?, ?)',
-      [BENCHMARK_EQ_NAME, 'Lighting', totalStock, totalStock, 'Fixture sementara untuk benchmark TA S1-S9']
+      [BENCHMARK_EQ_NAME, 'Lighting', totalStock, totalStock, 'Fixture sementara untuk benchmark TA S1-S8']
     )
     equipmentId = Number(ins.insertId)
   }
@@ -287,66 +286,60 @@ async function runConcurrencyScenario({
   })
 }
 
-async function runSpatioTemporalScenario(clientId, scenarioCode) {
+async function runVendorFallbackScenario(clientId) {
   const { equipmentId } = await setupBenchmarkFixture(5)
-  const testDate = scenarioCode === 'S8_Relay' ? '2027-08-21' : '2027-08-22'
+  const testDate = '2027-08-22'
 
-  // Seed event pagi (08:00-12:00 di Senayan) memakai penuh 5/5 unit gudang
-  const morningRes = await createEventWithLocking(pool, {
+  // Seed event pertama memakai penuh 5/5 unit gudang sehingga sisa internal = 0
+  const seedRes = await createEventWithLocking(pool, {
     clientId,
-    name: `${BENCHMARK_EVENT_PREFIX}${scenarioCode}_Morning`,
+    name: `${BENCHMARK_EVENT_PREFIX}S8_Vendor_Seed`,
     type: 'Corporate Event',
     eventDate: testDate,
-    startTime: '08:00',
-    endTime: '12:00',
-    location: 'Hotel Mulia Senayan, Jakarta Pusat',
-    venueAreaM2: 350,
+    location: 'Jakarta',
     allowSmartFallback: false,
     equipment: [{ equipmentId, quantity: 5 }],
     crew: [],
   })
-  if (!morningRes.success) {
-    throw new Error(`Gagal membuat morning seed event untuk ${scenarioCode}: ${morningRes.error}`)
+  if (!seedRes.success) {
+    throw new Error(`Gagal membuat seed event untuk S8_Vendor: ${seedRes.error}`)
   }
 
-  const isRelay = scenarioCode === 'S8_Relay'
   const t0 = performance.now()
   const res = await createEventWithLocking(pool, {
     clientId,
-    name: `${BENCHMARK_EVENT_PREFIX}${scenarioCode}_Target`,
-    type: isRelay ? 'Wedding' : 'Festival Musik',
+    name: `${BENCHMARK_EVENT_PREFIX}S8_Vendor_Target`,
+    type: 'Festival Musik',
     eventDate: testDate,
-    startTime: isRelay ? '15:00' : '12:30',
-    endTime: isRelay ? '21:00' : '18:30',
-    location: isRelay ? 'Ballroom Kuningan, Jakarta Selatan' : 'Summarecon Mall Bekasi, Bekasi',
-    venueAreaM2: isRelay ? 250 : 650,
+    location: 'Bekasi',
     allowSmartFallback: true,
-    equipment: [{ equipmentId, quantity: isRelay ? 4 : 3 }],
+    equipment: [{ equipmentId, quantity: 3 }],
     crew: [],
   })
   const latencyMs = performance.now() - t0
 
   const plan = res.allocationPlans?.[0] || {}
   const sourceType = plan.sourceType || 'unknown'
+  const internalQty = Number(plan.internalQty || 0)
   const vendorQty = Number(plan.vendorQty || 0)
-  const expectedSource = isRelay ? 'relay' : 'vendor'
   const passedCheck = Boolean(
     res.success &&
-    sourceType === expectedSource &&
-    (isRelay ? plan.relayFromEventId === morningRes.eventId && vendorQty === 0 : vendorQty === 3)
+    sourceType === 'vendor' &&
+    internalQty === 0 &&
+    vendorQty === 3
   )
 
   return buildMetrics({
-    scenarioCode,
-    variantName: 'Varian_B_DecisionEngine',
+    scenarioCode: 'S8_Vendor',
+    variantName: 'Varian_B_ForUpdate',
     concurrencyN: 1,
     totalStock: 5,
-    qtyPerRequest: isRelay ? 4 : 3,
+    qtyPerRequest: 3,
     successCount: res.success ? 1 : 0,
     rejectedCount: res.success ? 0 : 1,
-    allocatedUnits: isRelay ? 4 : 3,
+    allocatedUnits: 3,
     overbookingUnits: passedCheck ? 0 : 1,
-    maxValidUnits: isRelay ? 4 : 3,
+    maxValidUnits: 3,
     latencies: [latencyMs],
     totalBatchMs: latencyMs,
     deadlocks: 0,
@@ -358,7 +351,7 @@ async function runSpatioTemporalScenario(clientId, scenarioCode) {
 
 async function main() {
   console.log('================================================================================')
-  console.log(' BENCHMARK KONKURENSI, LOCKING & SPATIO-TEMPORAL (S1 - S9) — PT FORTUNA NUSA DREAM')
+  console.log(' BENCHMARK KONKURENSI, PESSIMISTIC LOCKING & SEWA VENDOR (S1 - S8) — FND PRODUCTION')
   console.log('================================================================================\n')
 
   const clientId = await getValidClientId()
@@ -398,9 +391,8 @@ async function main() {
       allResults.push(resB)
     }
 
-    // Skenario S8 (Estafet Haversine & Interval Scheduling) & S9 (Sub-Rental Vendor)
-    allResults.push(await runSpatioTemporalScenario(clientId, 'S8_Relay'))
-    allResults.push(await runSpatioTemporalScenario(clientId, 'S9_Vendor'))
+    // Skenario S8 (Pencatatan Sewa Vendor / vendor_qty saat stok gudang 0)
+    allResults.push(await runVendorFallbackScenario(clientId))
 
     console.table(
       allResults.map((r) => ({
@@ -470,7 +462,7 @@ async function main() {
 
     const csvPath = path.join(__dirname, 'benchmark-result.csv')
     fs.writeFileSync(csvPath, csvLines.join('\n') + '\n', 'utf8')
-    console.log(`\n[OK] Hasil benchmark S1-S9 disimpan ke: ${csvPath}`)
+    console.log(`\n[OK] Hasil benchmark S1-S8 disimpan ke: ${csvPath}`)
 
     // Verifikasi kriteria mutlak Varian B
     const failedB = allResults.filter(
@@ -494,4 +486,4 @@ if (isDirectRun) {
   })
 }
 
-export { runConcurrencyScenario, runSpatioTemporalScenario }
+export { runConcurrencyScenario, runVendorFallbackScenario }

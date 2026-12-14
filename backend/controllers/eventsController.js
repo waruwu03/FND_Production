@@ -1,6 +1,6 @@
 import { pool } from '../config/db.js'
 import { createEventWithLocking, updateEventWithLocking, writeBookingLog } from '../utils/bookingTransaction.js'
-import { evaluateItemAllocation, resolveCoordinates } from '../utils/smartAllocation.js'
+import { evaluateItemAllocation } from '../utils/smartAllocation.js'
 import { toPublicUploadUrl } from '../middlewares/upload.js'
 
 // Bug Fix #1: Dideklarasikan di awal agar bisa dipakai oleh semua fungsi di bawah
@@ -197,7 +197,7 @@ export async function createEvent(req, res) {
         allocationNotes: result.allocationNotes || null,
       },
       message: result.allocationNotes
-        ? 'Event berhasil dibuat dengan catatan solusi alokasi (Estafet / Pinjam Vendor)'
+        ? 'Event berhasil dibuat dengan catatan kebutuhan sewa vendor (vendor_qty)'
         : 'Event berhasil dibuat',
     })
   } catch (error) {
@@ -804,19 +804,13 @@ export async function simulateConcurrency(req, res) {
 
 /**
  * POST /api/events/analyze-allocation
- * Memprediksi koordinat lokasi, jarak antar-event (Haversine), estimasi waktu tempuh
- * & bongkar-pasang, peluang estafet alat, serta kebutuhan pinjam vendor.
+ * Memeriksa sisa kapasitas gudang berbasis tanggal serta menghitung kekurangan unit
+ * yang perlu dicatat sebagai kebutuhan sewa vendor eksternal (vendor_qty).
  */
 export async function analyzeAllocation(req, res) {
   try {
     const {
       eventDate,
-      startTime = null,
-      endTime = null,
-      location = '',
-      latitude = null,
-      longitude = null,
-      venueAreaM2 = null,
       excludeEventId = null,
       equipment = [],
     } = req.body
@@ -825,7 +819,6 @@ export async function analyzeAllocation(req, res) {
       return res.status(400).json({ success: false, error: 'Tanggal event wajib diisi untuk analisis' })
     }
 
-    const resolvedCoords = resolveCoordinates(location, latitude, longitude)
     const plans = []
     const excludeIdNum = excludeEventId ? Number(excludeEventId) : null
 
@@ -852,40 +845,25 @@ export async function analyzeAllocation(req, res) {
       )
       const remainingInternal = totalCapacity - Number(bookedRows[0]?.total_booked ?? 0)
 
-      const [sameDateRows] = await pool.query(
-        `SELECT e.id AS event_id, e.name AS event_name, e.location, e.start_time, e.end_time,
-                e.latitude, e.longitude, e.venue_area_m2,
-                GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) AS quantity
-         FROM event_equipment ee
-         JOIN events e ON ee.event_id = e.id
-         WHERE ee.equipment_id = ?
-           AND e.event_date = ?
-           AND e.status NOT IN ('cancel', 'selesai')${excludeClause}
-           AND GREATEST(ee.quantity - COALESCE(ee.vendor_qty, 0), 0) > 0
-         ORDER BY e.end_time ASC`,
-        bookedParams
-      )
-
       const plan = evaluateItemAllocation({
         equipment: eq,
         requestedQty,
         remainingInternal,
-        sameDateAllocations: sameDateRows,
-        targetEvent: { location, latitude, longitude, startTime, endTime, venueAreaM2 },
       })
       plans.push(plan)
     }
 
+    const hasVendorShortfall = plans.some((p) => p.sourceType === 'vendor')
     res.json({
       success: true,
       data: {
-        coordinates: resolvedCoords,
         plans,
-        hasAbnormalCondition: plans.some((p) => p.sourceType !== 'internal'),
+        hasVendorShortfall,
+        hasAbnormalCondition: hasVendorShortfall,
       },
     })
   } catch (error) {
     console.error('analyzeAllocation error:', error)
-    res.status(500).json({ success: false, error: 'Gagal menganalisis prediksi alokasi' })
+    res.status(500).json({ success: false, error: 'Gagal menganalisis kebutuhan alokasi dan sewa vendor' })
   }
 }

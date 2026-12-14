@@ -99,7 +99,6 @@ export default function AdminCalendarPage() {
                 <div className="space-y-3">
                   {selectedDateEvents.map((event) => {
                     const hasFallback = Boolean(event.allocation_notes)
-                    const isRelay = hasFallback && String(event.allocation_notes).toLowerCase().includes("estafet")
                     return (
                       <Link
                         key={event.id}
@@ -108,11 +107,7 @@ export default function AdminCalendarPage() {
                       >
                         <div
                           className={`absolute left-0 top-0 bottom-0 w-1 ${
-                            hasFallback
-                              ? isRelay
-                                ? "bg-blue-500"
-                                : "bg-amber-500"
-                              : "bg-primary"
+                            hasFallback ? "bg-amber-500" : "bg-primary"
                           }`}
                         />
                         <div className="pl-2 space-y-2.5">
@@ -125,13 +120,9 @@ export default function AdminCalendarPage() {
                                 {hasFallback && (
                                   <Badge
                                     variant="outline"
-                                    className={
-                                      isRelay
-                                        ? "bg-blue-50 text-blue-700 border-blue-200 text-[10px]"
-                                        : "bg-amber-50 text-amber-700 border-amber-200 text-[10px]"
-                                    }
+                                    className="bg-amber-50 text-amber-700 border-amber-200 text-[10px]"
                                   >
-                                    {isRelay ? "Estafet Event" : "Pinjam Vendor"}
+                                    Sewa Vendor
                                   </Badge>
                                 )}
                               </div>

@@ -56,8 +56,8 @@ export default function NewEventPage() {
   const [conflictBanner, setConflictBanner] = useState<{ type: string; message: string } | null>(null)
   const [allowSmartFallback, setAllowSmartFallback] = useState(true)
   const [allocationPreview, setAllocationPreview] = useState<{
-    coordinates: { lat: number; lng: number; source: string; matchedArea?: string } | null
     plans: any[]
+    hasVendorShortfall?: boolean
     hasAbnormalCondition: boolean
   } | null>(null)
   const [analyzingAllocation, setAnalyzingAllocation] = useState(false)
@@ -70,9 +70,6 @@ export default function NewEventPage() {
     end_time: "20:00",
     location: "",
     venue_name: "",
-    venue_area_m2: "250",
-    latitude: "",
-    longitude: "",
     requirements: "",
     client_id: "",
     total_price: "",
@@ -119,12 +116,6 @@ export default function NewEventPage() {
           method: "POST",
           body: JSON.stringify({
             eventDate: formData.event_date,
-            startTime: formData.start_time,
-            endTime: formData.end_time,
-            location: formData.venue_name ? `${formData.venue_name}, ${formData.location}` : formData.location,
-            latitude: formData.latitude ? Number(formData.latitude) : null,
-            longitude: formData.longitude ? Number(formData.longitude) : null,
-            venueAreaM2: formData.venue_area_m2 ? Number(formData.venue_area_m2) : 250,
             equipment: selectedEquipment.map((eq) => ({
               equipmentId: Number(eq.id),
               quantity: Number(eq.quantity) || 1,
@@ -143,13 +134,6 @@ export default function NewEventPage() {
     return () => clearTimeout(timer)
   }, [
     formData.event_date,
-    formData.start_time,
-    formData.end_time,
-    formData.location,
-    formData.venue_name,
-    formData.venue_area_m2,
-    formData.latitude,
-    formData.longitude,
     selectedEquipment,
   ])
 
@@ -280,9 +264,6 @@ export default function NewEventPage() {
         startTime: formData.start_time || null,
         endTime: formData.end_time || null,
         location: combinedLocation,
-        latitude: formData.latitude ? Number(formData.latitude) : null,
-        longitude: formData.longitude ? Number(formData.longitude) : null,
-        venueAreaM2: formData.venue_area_m2 ? Number(formData.venue_area_m2) : null,
         allowSmartFallback,
         notes: combinedNotes,
         totalAmount: parseFloat(formData.total_price) || 0,
@@ -522,38 +503,6 @@ export default function NewEventPage() {
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <div className="space-y-1.5">
-                  <Label htmlFor="venue_area_m2" className="text-xs">Luas Venue (m²)</Label>
-                  <Input
-                    id="venue_area_m2"
-                    type="number"
-                    min={10}
-                    placeholder="250"
-                    value={formData.venue_area_m2}
-                    onChange={(e) => setFormData({ ...formData, venue_area_m2: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="latitude" className="text-xs">Latitude (Opsional)</Label>
-                  <Input
-                    id="latitude"
-                    placeholder="Otomatis dari alamat"
-                    value={formData.latitude}
-                    onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="longitude" className="text-xs">Longitude (Opsional)</Label>
-                  <Input
-                    id="longitude"
-                    placeholder="Otomatis dari alamat"
-                    value={formData.longitude}
-                    onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
-                  />
-                </div>
-              </div>
-
               <div className="space-y-2">
                 <Label htmlFor="client_id">Klien Pemesan</Label>
                 <Select
@@ -658,10 +607,10 @@ export default function NewEventPage() {
                     />
                     <div className="text-xs">
                       <p className="font-semibold text-amber-950">
-                        Mode Solusi Cerdas (Estafet Jarak/Waktu &amp; Catatan Pinjam Vendor)
+                        Aktifkan Pencatatan Sewa Vendor (vendor_qty)
                       </p>
                       <p className="text-amber-800 mt-0.5">
-                        Jika stok gudang kurang, pesanan tetap diterima dengan catatan estafet dari event berdekatan atau pinjam vendor lain (tidak langsung ditolak).
+                        Jika stok gudang kurang, pesanan tetap diterima dengan mencatat kekurangan unit ke vendor eksternal (stok internal tetap &ge; 0).
                       </p>
                     </div>
                   </label>
@@ -720,17 +669,11 @@ export default function NewEventPage() {
                     <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3 space-y-2 text-xs">
                       <div className="flex items-center justify-between">
                         <p className="font-semibold text-blue-950">
-                          Prediksi Alamat, Jarak, Waktu &amp; Solusi Alokasi
+                          Ringkasan Cek Stok Tanggal &amp; Kebutuhan Sewa Vendor
                         </p>
-                        {allocationPreview?.coordinates && (
-                          <Badge variant="outline" className="bg-white text-blue-800 border-blue-200">
-                            {allocationPreview.coordinates.matchedArea || "Koordinat"} (
-                            {allocationPreview.coordinates.lat.toFixed(3)}, {allocationPreview.coordinates.lng.toFixed(3)})
-                          </Badge>
-                        )}
                       </div>
                       {analyzingAllocation ? (
-                        <p className="text-blue-700">Menghitung jarak (Haversine) &amp; jeda waktu antar-event...</p>
+                        <p className="text-blue-700">Memeriksa sisa stok tanggal dan kebutuhan sewa vendor...</p>
                       ) : (
                         allocationPreview?.plans.map((p) => (
                           <div
@@ -738,9 +681,7 @@ export default function NewEventPage() {
                             className={`rounded border p-2 ${
                               p.sourceType === "internal"
                                 ? "bg-emerald-50 border-emerald-200 text-emerald-950"
-                                : p.sourceType === "relay"
-                                  ? "bg-blue-100/70 border-blue-300 text-blue-950"
-                                  : "bg-amber-50 border-amber-300 text-amber-950"
+                                : "bg-amber-50 border-amber-300 text-amber-950"
                             }`}
                           >
                             <div className="flex items-center justify-between font-medium">
@@ -748,9 +689,7 @@ export default function NewEventPage() {
                               <Badge variant="secondary" className="text-[10px]">
                                 {p.sourceType === "internal"
                                   ? "Gudang Internal"
-                                  : p.sourceType === "relay"
-                                    ? "Estafet Antar-Event"
-                                    : "Perlu Pinjam Vendor"}
+                                  : "Perlu Sewa Vendor"}
                               </Badge>
                             </div>
                             <p className="mt-1 opacity-90">{p.note}</p>
@@ -859,50 +798,6 @@ export default function NewEventPage() {
                       </div>
                     )
                   })}
-
-                  {(analyzingAllocation || allocationPreview) && (
-                    <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3 space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
-                        <p className="font-semibold text-blue-950">
-                          Prediksi Alamat, Jarak, Waktu &amp; Solusi Alokasi
-                        </p>
-                        {allocationPreview?.coordinates && (
-                          <Badge variant="outline" className="bg-white text-blue-800 border-blue-200">
-                            {allocationPreview.coordinates.matchedArea || "Koordinat"} (
-                            {allocationPreview.coordinates.lat.toFixed(3)}, {allocationPreview.coordinates.lng.toFixed(3)})
-                          </Badge>
-                        )}
-                      </div>
-                      {analyzingAllocation ? (
-                        <p className="text-blue-700">Menghitung jarak (Haversine) &amp; jeda waktu antar-event...</p>
-                      ) : (
-                        allocationPreview?.plans.map((p) => (
-                          <div
-                            key={p.equipmentId}
-                            className={`rounded border p-2 ${
-                              p.sourceType === "internal"
-                                ? "bg-emerald-50 border-emerald-200 text-emerald-950"
-                                : p.sourceType === "relay"
-                                  ? "bg-blue-100/70 border-blue-300 text-blue-950"
-                                  : "bg-amber-50 border-amber-300 text-amber-950"
-                            }`}
-                          >
-                            <div className="flex items-center justify-between font-medium">
-                              <span>{p.equipmentName} ({p.requestedQty} unit)</span>
-                              <Badge variant="secondary" className="text-[10px]">
-                                {p.sourceType === "internal"
-                                  ? "Gudang Internal"
-                                  : p.sourceType === "relay"
-                                    ? "Estafet Antar-Event"
-                                    : "Perlu Pinjam Vendor"}
-                              </Badge>
-                            </div>
-                            <p className="mt-1 opacity-90">{p.note}</p>
-                          </div>
-                        ))
-                      )}
-                    </div>
-                  )}
                 </div>
               )}
             </CardContent>
